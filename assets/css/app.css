@@ -550,3 +550,15 @@
 .animate__slow_slow {
   --animate-duration: 5s;
 }
+
+/* WPH: on the TV the cloud's words are very large and the library's fixed 8-16px gap
+   makes neighbours read as one word ("patienceservice"). Space words in proportion to
+   their own size, on the presenter view only. */
+#word-cloud [phx-hook="WordCloud"] {
+  /* the library sizes words to this box; padding leaves room for the margins below */
+  padding-inline: 6vw;
+  box-sizing: border-box;
+}
+#word-cloud [phx-hook="WordCloud"] span {
+  margin-inline: 0.09em;
+}
