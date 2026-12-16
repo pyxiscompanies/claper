@@ -56,6 +56,23 @@ defmodule ClaperWeb.EventLive.PresenterVisibilityTest do
     refute has_element?(manager, "#tv-answers-toggle")
   end
 
+  test "a vote landing after the slide changed does not put the old poll on the TV", %{
+    conn: conn,
+    presentation_file: file,
+    event: event
+  } do
+    poll = poll_fixture(%{presentation_file_id: file.id, title: "Old slide poll", position: 0})
+    {:ok, presenter, _} = live(conn, ~p"/e/#{event.code}/presenter")
+    assert has_element?(presenter, "#poll")
+
+    {:ok, _} = Presentations.update_presentation_state(presentation_state(file), %{position: 1})
+    refute has_element?(presenter, "#poll")
+
+    [option | _] = poll.poll_opts
+    {:ok, _} = Claper.Polls.vote("late-attendee", event.uuid, [option], poll.id)
+    refute has_element?(presenter, "#poll")
+  end
+
   test "visible wall entries reveal answers and hidden entries do not", %{
     conn: conn,
     presentation_file: file,

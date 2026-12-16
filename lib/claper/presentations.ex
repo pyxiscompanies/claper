@@ -284,8 +284,13 @@ defmodule Claper.Presentations do
   def has_responses?(%Claper.Quizzes.Quiz{id: id}),
     do: Repo.exists?(from r in Claper.Quizzes.QuizResponse, where: r.quiz_id == ^id)
 
-  def has_responses?(%Claper.WordClouds.WordCloud{} = cloud),
-    do: Claper.WordClouds.list_visible_answers(cloud) != []
+  # Runs on every TV and manage render: an indexed EXISTS, not the answer list.
+  def has_responses?(%Claper.WordClouds.WordCloud{id: id, hidden_words: hidden}),
+    do:
+      Repo.exists?(
+        from e in Claper.WordClouds.Entry,
+          where: e.word_cloud_id == ^id and e.normalized_content not in ^(hidden || [])
+      )
 
   def has_responses?(_), do: false
 

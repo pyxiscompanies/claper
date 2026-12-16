@@ -165,15 +165,20 @@ defmodule ClaperWeb.EventLive.Presenter do
   end
 
   @impl true
+  # A vote can land just after the host changes slide: only the poll on the current slide may
+  # be shown, or the old poll's panel covers the new slide.
   def handle_info({:poll_updated, poll}, socket) do
-    if poll.enabled do
-      {:noreply,
-       socket
-       |> update(:current_poll, fn _current_poll -> poll end)}
-    else
-      {:noreply,
-       socket
-       |> update(:current_poll, fn _current_poll -> nil end)}
+    current = socket.assigns.current_poll
+
+    cond do
+      poll.enabled and poll.position == socket.assigns.state.position ->
+        {:noreply, assign(socket, :current_poll, poll)}
+
+      current && current.id == poll.id ->
+        {:noreply, assign(socket, :current_poll, nil)}
+
+      true ->
+        {:noreply, socket}
     end
   end
 
@@ -232,9 +237,18 @@ defmodule ClaperWeb.EventLive.Presenter do
 
   @impl true
   def handle_info({:quiz_updated, quiz}, socket) do
-    {:noreply,
-     socket
-     |> update(:current_quiz, fn _current_quiz -> quiz end)}
+    current = socket.assigns.current_quiz
+
+    cond do
+      Map.get(quiz, :enabled, true) and quiz.position == socket.assigns.state.position ->
+        {:noreply, assign(socket, :current_quiz, quiz)}
+
+      current && current.id == quiz.id ->
+        {:noreply, assign(socket, :current_quiz, nil)}
+
+      true ->
+        {:noreply, socket}
+    end
   end
 
   @impl true
