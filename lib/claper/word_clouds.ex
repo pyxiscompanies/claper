@@ -224,13 +224,13 @@ defmodule Claper.WordClouds do
   end
 
   @doc """
-  Returns up to 100 visible answers, newest first.
+  Returns up to 500 visible answers, newest first (5 answers each from 100 people).
   """
   def list_visible_answers(%WordCloud{id: id, hidden_words: hidden_words}) do
     from(e in Entry,
       where: e.word_cloud_id == ^id and e.normalized_content not in ^hidden_words,
       order_by: [desc: e.id],
-      limit: 100
+      limit: 500
     )
     |> Repo.all()
   end

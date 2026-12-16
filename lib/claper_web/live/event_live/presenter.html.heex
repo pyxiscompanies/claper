@@ -123,6 +123,7 @@
         <div
           id="answer-wall"
           phx-hook="AnswerWall"
+          data-wall-id={@current_word_cloud.id}
           class="min-h-0 flex-1 overflow-y-auto"
           data-more-label={gettext("and %{count} more", count: "{count}")}
         >

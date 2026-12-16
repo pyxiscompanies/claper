@@ -59,7 +59,12 @@ Hooks.AnswerWall = {
     window.addEventListener("resize", this.refresh);
     this.startWall();
   },
-  updated() { this.startWall(); },
+  // A new answer must not restart the scroll (answers arrive every few seconds while people
+  // type, and each restart jumped to the top and paused). The running tick reads the new
+  // bounds every frame. A different wall, or reduced motion, still starts over.
+  updated() {
+    if (this.motion.matches || this.el.dataset.wallId !== this.wallId) this.startWall();
+  },
   destroyed() {
     cancelAnimationFrame(this.frame);
     window.removeEventListener("resize", this.refresh);
@@ -67,6 +72,7 @@ Hooks.AnswerWall = {
   },
   startWall() {
     cancelAnimationFrame(this.frame);
+    this.wallId = this.el.dataset.wallId;
     const cards = [...this.el.querySelectorAll(".answer-card")];
     const more = this.el.parentElement.querySelector("[data-wall-more]");
     cards.forEach(card => { card.style.display = ""; });
@@ -89,6 +95,7 @@ Hooks.AnswerWall = {
     let previous = null, pauseUntil = performance.now() + 3000, direction = 1, position = 0;
     const tick = now => {
       const max = this.el.scrollHeight - this.el.clientHeight;
+      if (max <= 0) { position = 0; direction = 1; }
       if (max > 0 && now >= pauseUntil && previous !== null) {
         position = Math.max(0, Math.min(max, position + direction * Math.min(now - previous, 100) * 0.025));
         this.el.scrollTop = position;
