@@ -177,7 +177,8 @@ defmodule Claper.PresentationsTest do
     test "create_presentation_state/1 with valid data creates a presentation_state" do
       valid_attrs = %{}
 
-      assert {:ok, %PresentationState{}} = Presentations.create_presentation_state(valid_attrs)
+      assert {:ok, %PresentationState{slides_on_phones: false}} =
+               Presentations.create_presentation_state(valid_attrs)
     end
 
     test "update_presentation_state/2 with valid data updates the presentation_state" do

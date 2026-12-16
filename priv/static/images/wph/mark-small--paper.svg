@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Wake Pray Hustle">
+  <title>Summitless peak struck as a coin</title>
+  <clipPath id="cC"><circle cx="50" cy="50" r="44"/></clipPath>
+  <circle cx="50" cy="50" r="44" fill="none" stroke="#FAF7F2" stroke-width="5"/>
+  <g clip-path="url(#cC)" fill="none" stroke="#FAF7F2" stroke-width="9" stroke-linejoin="miter">
+    <path d="M 0 84 L 30 42 L 46 64 L 76 -4"/>
+  </g>
+</svg>

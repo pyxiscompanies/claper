@@ -878,11 +878,6 @@ msgstr "Volver a tu último evento"
 msgid "This event has been terminated"
 msgstr "Este evento ha sido terminado"
 
-#: lib/claper_web/live/event_live/show.html.heex
-#, elixir-autogen, elixir-format
-msgid "Create your next presentation with"
-msgstr "Crea tu siguiente presentación con"
-
 #: lib/claper_web/live/event_live/index.ex
 #: lib/claper_web/live/event_live/manage.ex
 #: lib/claper_web/live/event_live/presenter.ex
@@ -1022,11 +1017,6 @@ msgstr "Desvincular"
 msgid "Confirm password"
 msgstr "Confirmar contraseña"
 
-#: lib/claper_web/templates/user_reset_password/edit.html.heex
-#, elixir-autogen, elixir-format
-msgid "Almost there"
-msgstr "Ya casi está"
-
 #: lib/claper_web/live/user_settings_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Set a new password for your account before unlinking it."
@@ -1096,11 +1086,6 @@ msgstr "No se encontró un token de seguridad requerido o no era válido."
 #, elixir-autogen, elixir-format
 msgid "CSRF Verification Failed"
 msgstr "Falló la verificación CSRF"
-
-#: lib/claper_web/templates/error/csrf_error.html.heex
-#, elixir-autogen, elixir-format
-msgid "Clear cookies (at least for Claper domain)"
-msgstr "Borrar cookies (al menos para el dominio de Claper)"
 
 #: lib/claper_web/templates/error/csrf_error.html.heex
 #, elixir-autogen, elixir-format
@@ -2054,11 +2039,6 @@ msgstr "(opcional)"
 msgid "Add a poll to gauge your audience's opinion."
 msgstr "Añade una encuesta para conocer la opinión de tu audiencia."
 
-#: lib/claper_web/live/event_live/join.html.heex
-#, elixir-autogen, elixir-format
-msgid "Are you a presenter?"
-msgstr "¿Eres presentador?"
-
 #: lib/claper_web/live/event_live/manage_audience_responses_component.ex
 #, elixir-autogen, elixir-format
 msgid "Audience Responses"
@@ -2191,11 +2171,6 @@ msgstr "Mostrar primero las preguntas más recientes"
 #, elixir-autogen, elixir-format
 msgid "Sort by:"
 msgstr "Ordenar por:"
-
-#: lib/claper_web/live/event_live/join.html.heex
-#, elixir-autogen, elixir-format
-msgid "Start creating for free"
-msgstr "Empieza a crear gratis"
 
 #: lib/claper_web/live/event_live/manage_floating_action_bar.ex
 #: lib/claper_web/live/event_live/manage_interaction_list_component.ex
@@ -2398,15 +2373,9 @@ msgid "you@example.com"
 msgstr "you@example.com"
 
 #: lib/claper_web/templates/user_confirmation/new.html.heex
-#: lib/claper_web/templates/user_session/new.html.heex
 #, elixir-autogen, elixir-format
 msgid "Open your dashboard, launch a session, and let your audience interact in real time."
 msgstr "Abre tu panel, inicia una sesión y deja que tu audiencia interactúe en tiempo real."
-
-#: lib/claper_web/templates/user_reset_password/edit.html.heex
-#, elixir-autogen, elixir-format
-msgid "Pick a new password and get back to presenting."
-msgstr "Elige una nueva contraseña y vuelve a presentar."
 
 #: lib/claper_web/templates/user_reset_password/edit.html.heex
 #, elixir-autogen, elixir-format
@@ -2423,26 +2392,15 @@ msgstr "Introduce tu correo electrónico y te enviaremos instrucciones de restab
 msgid "Forgot password"
 msgstr "¿Contraseña olvidada?"
 
-#: lib/claper_web/templates/user_reset_password/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "Your sessions and audience data are right where you left them."
-msgstr "Tus sesiones y datos de audiencia están justo donde los dejaste."
-
 #: lib/claper_web/templates/user_session/new.html.heex
 #, elixir-autogen, elixir-format
 msgid "Need a new account?"
 msgstr "¿Necesitas una cuenta nueva?"
 
 #: lib/claper_web/templates/user_confirmation/new.html.heex
-#: lib/claper_web/templates/user_session/new.html.heex
 #, elixir-autogen, elixir-format
 msgid "Your audience is waiting"
 msgstr "Tu audiencia está esperando"
-
-#: lib/claper_web/templates/user_reset_password/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "Get back on stage"
-msgstr "Vuelve al escenario"
 
 #: lib/claper_web/templates/user_reset_password/new.html.heex
 #, elixir-autogen, elixir-format
@@ -2460,7 +2418,6 @@ msgid "Set a new password below, then use it the next time you log in."
 msgstr "Establece una nueva contraseña abajo y úsala la próxima vez que inicies sesión."
 
 #: lib/claper_web/templates/user_confirmation/new.html.heex
-#: lib/claper_web/templates/user_session/new.html.heex
 #, elixir-autogen, elixir-format
 msgid "Run live polls, Q&A, and reactions right from your slides."
 msgstr "Lanza encuestas en vivo, sesiones de preguntas y respuestas y reacciones directamente desde tus diapositivas."
@@ -2470,16 +2427,6 @@ msgstr "Lanza encuestas en vivo, sesiones de preguntas y respuestas y reacciones
 #, elixir-autogen, elixir-format
 msgid "Still new here?"
 msgstr "¿Nuevo por aquí?"
-
-#: lib/claper_web/templates/user_reset_password/edit.html.heex
-#, elixir-autogen, elixir-format
-msgid "Choose something secure that you'll remember, then you're all set."
-msgstr "Elige una contraseña segura que puedas recordar y estarás listo."
-
-#: lib/claper_web/templates/user_reset_password/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "We'll send a reset link so you can set a new password and get back to presenting."
-msgstr "Te enviaremos un enlace para que establezcas una nueva contraseña y vuelvas a presentar."
 
 #: lib/claper_web/templates/user_session/new.html.heex
 #, elixir-autogen, elixir-format
@@ -2901,11 +2848,6 @@ msgstr "Sesión"
 #, elixir-autogen, elixir-format
 msgid "Unlimited"
 msgstr "Ilimitado"
-
-#: lib/claper_web/live/event_live/show.html.heex
-#, elixir-autogen, elixir-format
-msgid "Powered by"
-msgstr "Con tecnología de"
 
 #: lib/claper_web/live/event_live/manage.ex
 #, elixir-autogen, elixir-format
@@ -4212,3 +4154,37 @@ msgstr "Nube de palabras"
 #, elixir-autogen
 msgid "Entries per attendee"
 msgstr "Respuestas por participante"
+
+#: lib/claper_web/live/event_live/join.html.heex
+#: lib/claper_web/live/event_live/show.html.heex
+#: lib/claper_web/templates/user_session/new.html.heex
+#, elixir-autogen, elixir-format
+msgid "Built on Claper (open source)"
+msgstr ""
+
+#: lib/claper_web/templates/error/csrf_error.html.heex
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Clear cookies (at least for the Wake Pray Hustle domain)"
+msgstr "Borrar cookies (al menos para el dominio de Claper)"
+
+#: lib/claper_web/live/event_live/show.html.heex
+#, elixir-autogen, elixir-format
+msgid "Eyes up front"
+msgstr ""
+
+#: lib/claper_web/templates/user_reset_password/edit.html.heex
+#: lib/claper_web/templates/user_reset_password/new.html.heex
+#: lib/claper_web/templates/user_session/new.html.heex
+#, elixir-autogen, elixir-format
+msgid "Live questions for firesides, lessons and talks"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_presentation_options_component.ex
+#, elixir-autogen, elixir-format
+msgid "Show slides on phones"
+msgstr ""
+
+#: lib/claper_web/live/event_live/show.html.heex
+#, elixir-autogen, elixir-format, fuzzy
+msgid "The next question will appear here."
+msgstr "Los mensajes anclados aparecerán aquí."

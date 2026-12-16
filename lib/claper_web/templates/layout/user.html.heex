@@ -5,11 +5,28 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {csrf_meta_tag()}
-    <.live_title suffix=" · Claper" )>{assigns[:page_title] || "Claper"}</.live_title>
-    <link phx-track-static rel="stylesheet" href={ClaperWeb.Endpoint.static_path("/assets/app.css")} />
-    <link rel="icon" type="image/png" href="/images/favicon.png" />
-    <link phx-track-static rel="stylesheet" href={ClaperWeb.Endpoint.static_path("/assets/custom.css")} />
-    <script defer phx-track-static type="text/javascript" src={ClaperWeb.Endpoint.static_path("/assets/app.js")}>
+    <.live_title suffix=" · Wake Pray Hustle" )>
+      {assigns[:page_title] || "Wake Pray Hustle"}
+    </.live_title>
+    <link rel="icon" href="/images/wph/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/wph/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/images/wph/favicon-180.png" />
+    <link
+      phx-track-static
+      rel="stylesheet"
+      href={ClaperWeb.Endpoint.static_path("/assets/app.css")}
+    />
+    <link
+      phx-track-static
+      rel="stylesheet"
+      href={ClaperWeb.Endpoint.static_path("/assets/custom.css")}
+    />
+    <script
+      defer
+      phx-track-static
+      type="text/javascript"
+      src={ClaperWeb.Endpoint.static_path("/assets/app.js")}
+    >
     </script>
   </head>
   <body>

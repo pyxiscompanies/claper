@@ -31,6 +31,11 @@
     class={"#{if @state.join_screen_visible, do: "opacity-100 z-40", else: "opacity-0 pointer-events-none"} h-full w-full flex flex-col justify-center bg-black absolute transition-opacity"}
   >
     <div class="h-full bg-white text-black text-center flex flex-col items-center justify-center">
+      <img
+        src="/images/wph/lockup-horizontal--ink.svg"
+        alt="Wake Pray Hustle"
+        class="mb-8 h-12 w-auto"
+      />
       <span class="font-semibold mb-10 sm:text-3xl md:text-4xl lg:text-6xl">
         {gettext("Scan to interact in real-time")}
       </span>
@@ -117,12 +122,12 @@
       <div
         :if={@current_word_cloud.display == "wall"}
         id="answer-wall"
-        class="grid min-h-0 flex-1 grid-cols-2 gap-3 overflow-hidden sm:grid-cols-3 xl:grid-cols-4 auto-rows-fr"
+        class="grid min-h-0 flex-1 grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 xl:grid-cols-4 auto-rows-fr"
       >
         <div
           :for={answer <- @wall_answers}
-          class="answer-card flex min-h-0 items-center justify-center overflow-hidden rounded-xl border border-[#D5B56D] bg-[#0D3520] p-3 text-center font-semibold leading-tight text-white [overflow-wrap:anywhere]"
-          style={"font-size: clamp(0.85rem, #{if String.length(answer.content) > 80, do: "1.3vw", else: "1.8vw"}, 2.5rem)"}
+          class="answer-card flex items-center justify-center rounded-xl border border-[#D5B56D] bg-[#0D3520] p-3 text-center font-semibold leading-tight text-white [overflow-wrap:anywhere]"
+          style={"font-size: #{cond do length(@wall_answers) <= 6 -> "2.6rem"; length(@wall_answers) <= 12 -> "2rem"; true -> "1.5rem" end}"}
         >
           {answer.content}
         </div>

@@ -874,6 +874,16 @@ defmodule ClaperWeb.EventLive.Manage do
   @impl true
   def handle_event(
         "checked",
+        %{"key" => "slides_on_phones", "value" => value},
+        %{assigns: %{state: state}} = socket
+      ) do
+    {:ok, new_state} = Presentations.update_presentation_state(state, %{slides_on_phones: value})
+    {:noreply, assign(socket, :state, new_state)}
+  end
+
+  @impl true
+  def handle_event(
+        "checked",
         %{"key" => "poll_visible", "value" => value},
         %{assigns: %{state: state}} = socket
       ) do

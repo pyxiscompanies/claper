@@ -19,7 +19,7 @@ defmodule ClaperWeb.EventLive.ShowTest do
     user: user
   } do
     presentation_file = presentation_file_fixture(%{user: user}, [:event])
-    presentation_state_fixture(%{presentation_file: presentation_file})
+    presentation_state_fixture(%{presentation_file: presentation_file, slides_on_phones: true})
 
     {:ok, _view, html} = live(conn, ~p"/e/#{presentation_file.event.code}")
 
@@ -51,6 +51,41 @@ defmodule ClaperWeb.EventLive.ShowTest do
 
     assert [["hide", %{"to" => "#identity-menu"}]] = Jason.decode!(close_command)
     assert Floki.attribute(document, "#nicknamepicker", "phx-click") == []
+  end
+
+  test "phone view follows the manager toggle and yields to active questions", %{
+    conn: conn,
+    user: user
+  } do
+    presentation_file = presentation_file_fixture(%{user: user}, [:event])
+    state = presentation_state_fixture(%{presentation_file: presentation_file})
+    refute state.slides_on_phones
+    event = presentation_file.event
+    Claper.Presentations.subscribe(presentation_file.id)
+
+    {:ok, attendee, _} = live(conn, ~p"/e/#{event.code}")
+    {:ok, manager, _} = live(conn, ~p"/e/#{event.code}/manage")
+    toggle = ~s(#settings-modal-content button[phx-value-key="slides_on_phones"][phx-key="T"])
+
+    assert has_element?(attendee, "#attendee-waiting", "Eyes up front")
+    refute has_element?(attendee, "#focus-media")
+    assert has_element?(attendee, "#chat-panel.hidden")
+    assert has_element?(attendee, "#room-composer.hidden")
+
+    manager |> element(toggle) |> render_click()
+    assert_receive {:state_updated, %{slides_on_phones: true}}
+    assert has_element?(attendee, "#focus-media img")
+    refute has_element?(attendee, "#attendee-waiting")
+    refute has_element?(attendee, "#chat-panel.hidden")
+
+    manager |> element(toggle) |> render_click()
+    assert_receive {:state_updated, %{slides_on_phones: false}}
+    assert has_element?(attendee, "#attendee-waiting")
+
+    poll = poll_fixture(%{presentation_file_id: presentation_file.id})
+    send(attendee.pid, {:current_interaction, poll})
+    assert has_element?(attendee, "#focus-slot")
+    refute has_element?(attendee, "#attendee-waiting")
   end
 
   test "updates reaction controls when message reactions are enabled", %{conn: conn, user: user} do
@@ -95,7 +130,7 @@ defmodule ClaperWeb.EventLive.ShowTest do
 
   test "does not render the focus panel without attendee content", %{conn: conn, user: user} do
     presentation_file = presentation_file_fixture(%{user: user, length: 0}, [:event])
-    presentation_state_fixture(%{presentation_file: presentation_file})
+    presentation_state_fixture(%{presentation_file: presentation_file, slides_on_phones: true})
 
     {:ok, _view, html} = live(conn, ~p"/e/#{presentation_file.event.code}")
 
@@ -111,7 +146,7 @@ defmodule ClaperWeb.EventLive.ShowTest do
     user: user
   } do
     presentation_file = presentation_file_fixture(%{user: user}, [:event])
-    presentation_state_fixture(%{presentation_file: presentation_file})
+    presentation_state_fixture(%{presentation_file: presentation_file, slides_on_phones: true})
 
     {:ok, _config} =
       Claper.Transcriptions.create_transcription_config(%{

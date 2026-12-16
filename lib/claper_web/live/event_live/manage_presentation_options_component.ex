@@ -64,6 +64,26 @@ defmodule ClaperWeb.EventLive.ManagePresentationOptionsComponent do
           </:icon>
         </.toggle_row>
         <.toggle_row
+          label={gettext("Show slides on phones")}
+          checked={@state.slides_on_phones}
+          key={:slides_on_phones}
+          shortcut={if @create == nil, do: "T", else: nil}
+          show_shortcut={@show_shortcut}
+        >
+          <:icon>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              class="w-5 h-5"
+            >
+              <rect x="6" y="2" width="12" height="20" rx="2" /><path d="M10 18h4" />
+            </svg>
+          </:icon>
+        </.toggle_row>
+        <.toggle_row
           label={if @state.chat_visible, do: gettext("Hide messages"), else: gettext("Show messages")}
           checked={@state.chat_visible}
           key={:chat_visible}

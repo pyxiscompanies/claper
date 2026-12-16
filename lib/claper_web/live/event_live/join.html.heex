@@ -36,7 +36,11 @@
 <div data-theme="christmas" class="min-h-screen">
   <div id="menu" class="w-full py-4 px-5 md:px-8 relative z-20">
     <div class="flex items-center justify-between max-w-6xl mx-auto">
-      <img src="/images/logo.svg" class="h-8" />
+      <img
+        src="/images/wph/lockup-horizontal--paper.svg"
+        class="h-8 w-auto"
+        alt="Wake Pray Hustle"
+      />
 
       <div
         id="join-mobile-menu"
@@ -162,21 +166,15 @@
           </div>
         <% end %>
       <% end %>
-
-      <div class="mt-16 text-sm text-white/45">
-        <span>{gettext("Are you a presenter?")}</span>
-        <a
-          href="https://get.claper.co/"
-          class="ml-2 font-medium text-[#E2C07A] transition-colors hover:text-[#E2C07A]"
-        >
-          {gettext("Start creating for free")}
-        </a>
-      </div>
     </div>
   </div>
   <footer class="bg-[#021A0A] p-3 text-center text-xs text-[#C5D0C6]">
     <a class="underline" href="https://github.com/pyxiscompanies/claper">
       {gettext("Source code")}
+    </a>
+    <span aria-hidden="true"> · </span>
+    <a class="underline" href="https://github.com/ClaperCo/Claper">
+      {gettext("Built on Claper (open source)")}
     </a>
   </footer>
 </div>
