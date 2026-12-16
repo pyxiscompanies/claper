@@ -83,7 +83,7 @@ defmodule ClaperWeb.EventLive.Presenter do
   defp presenter_reply_count(assigns) do
     ~H"""
     <p class={[
-      "font-semibold text-gray-500",
+      "font-semibold text-[#C5D0C6]",
       if(@iframe, do: "mt-2 text-xs", else: "mt-4 text-base")
     ]}>
       {ngettext("%{count} reply", "%{count} replies", @count)}

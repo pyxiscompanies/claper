@@ -16,6 +16,43 @@ defmodule Claper.Moderation.ProfanityFilterTest do
     end
   end
 
+  test "detects stretched, separated and symbol-substituted words on boundaries" do
+    for text <- [
+          "this is sh1tttt",
+          "shiiiit",
+          "fuuuuck",
+          "s h i t",
+          "s.h.i.t",
+          "f-u-c-k",
+          "f u c k you",
+          "f*ck",
+          "sh*t",
+          "b!tch"
+        ] do
+      assert ProfanityFilter.profane?(text), text
+    end
+
+    for text <- [
+          "class",
+          "Scunthorpe",
+          "assume",
+          "Dickens",
+          "grape",
+          "a b c",
+          "I am a k i d",
+          "as",
+          "pass",
+          "glass",
+          "bass guitar",
+          "s h e",
+          "3 * 4",
+          "#1",
+          "Mr. T"
+        ] do
+      refute ProfanityFilter.profane?(text), text
+    end
+  end
+
   test "attendee posts, nicknames, replies, cloud entries and form responses reject profanity" do
     for {field, changeset} <- [
           body: Post.attendee_changeset(%Post{}, %{body: "ass"}),

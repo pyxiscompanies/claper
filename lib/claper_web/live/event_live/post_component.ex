@@ -24,8 +24,8 @@ defmodule ClaperWeb.EventLive.PostComponent do
         "relative rounded-xl border px-3 py-2 shadow-sm",
         @host_message &&
           "border-supporting-yellow-300 bg-supporting-yellow-50 text-supporting-yellow-950",
-        !@host_message && @own_message && "border-gray-600 bg-gray-700 text-white",
-        !@host_message && !@own_message && "border-gray-200 bg-white text-gray-900"
+        !@host_message && @own_message && "border-[#3B5847] bg-[#1B3829] text-[#F8F4E9]",
+        !@host_message && !@own_message && "border-[#304B3B] bg-[#14291F] text-[#F8F4E9]"
       ]}
     >
       <header class={[
@@ -37,8 +37,7 @@ defmodule ClaperWeb.EventLive.PostComponent do
         <span class={[
           "truncate text-xs font-bold",
           @host_message && "text-supporting-yellow-900",
-          !@host_message && @own_message && "text-gray-200",
-          !@host_message && !@own_message && "text-gray-600"
+          !@host_message && "text-[#C5D0C6]"
         ]}>
           {@author_name}
         </span>
@@ -82,8 +81,8 @@ defmodule ClaperWeb.EventLive.PostComponent do
         }
         class={[
           "absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full text-xl leading-none",
-          @own_message && !@host_message && "text-white hover:bg-white/10",
-          (!@own_message || @host_message) && "text-gray-600 hover:bg-black/5"
+          !@host_message && "text-[#F8F4E9] hover:bg-white/10",
+          @host_message && "text-gray-600 hover:bg-black/5"
         ]}
       >
         ⋯
@@ -100,8 +99,8 @@ defmodule ClaperWeb.EventLive.PostComponent do
           "absolute top-2 grid h-11 w-11 place-items-center rounded-full text-sm font-bold",
           @show_actions && "right-12",
           !@show_actions && "right-2",
-          @own_message && !@host_message && "text-white hover:bg-white/10",
-          (!@own_message || @host_message) && "text-gray-600 hover:bg-black/5"
+          !@host_message && "text-[#F8F4E9] hover:bg-white/10",
+          @host_message && "text-gray-600 hover:bg-black/5"
         ]}
       >
         <svg
@@ -204,22 +203,22 @@ defmodule ClaperWeb.EventLive.PostComponent do
           id={"reply-#{reply.uuid}"}
           class={[
             "group/reply border-l-2 py-1 pl-3 pr-2 text-sm",
-            @own_message && !@host_message && "border-primary-300 text-white",
-            (!@own_message || @host_message) && "border-primary-400 text-gray-800"
+            !@host_message && "border-primary-300 text-[#F8F4E9]",
+            @host_message && "border-primary-400 text-gray-800"
           ]}
         >
           <div class="mb-0.5 flex min-h-5 items-center gap-2">
             <p class={[
               "text-[10px] font-bold uppercase tracking-wide",
-              @own_message && !@host_message && "text-gray-300",
-              (!@own_message || @host_message) && "text-gray-500"
+              !@host_message && "text-[#C5D0C6]",
+              @host_message && "text-gray-700"
             ]}>
               {reply_author_name(reply)}
             </p>
             <span class={[
               "text-[10px]",
-              @own_message && !@host_message && "text-gray-300",
-              (!@own_message || @host_message) && "text-gray-400"
+              !@host_message && "text-[#C5D0C6]",
+              @host_message && "text-gray-700"
             ]}>
               {Calendar.strftime(reply.inserted_at, "%H:%M")}
             </span>
@@ -300,7 +299,7 @@ defmodule ClaperWeb.EventLive.PostComponent do
           class={
             reaction_chip_classes(
               Enum.member?(@liked_posts, @post.id),
-              @own_message && !@host_message
+              !@host_message
             )
           }
         >
@@ -318,7 +317,7 @@ defmodule ClaperWeb.EventLive.PostComponent do
           class={
             reaction_chip_classes(
               Enum.member?(@loved_posts, @post.id),
-              @own_message && !@host_message
+              !@host_message
             )
           }
         >
@@ -336,7 +335,7 @@ defmodule ClaperWeb.EventLive.PostComponent do
           class={
             reaction_chip_classes(
               Enum.member?(@loled_posts, @post.id),
-              @own_message && !@host_message
+              !@host_message
             )
           }
         >

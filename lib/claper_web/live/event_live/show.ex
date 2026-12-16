@@ -1202,17 +1202,16 @@ defmodule ClaperWeb.EventLive.Show do
     end
   end
 
-  defp word_rejected_message(%Ecto.Changeset{errors: errors} = changeset) do
+  defp word_rejected_message(%Ecto.Changeset{errors: errors}) do
     case errors[:content] do
       {_message, [constraint: :unique] ++ _} ->
         gettext("You have already sent this word.")
 
+      {message, [validation: :profanity]} ->
+        message
+
       _ ->
-        submission_error(
-          changeset,
-          :content,
-          gettext("Your word could not be added. Please type a word or a short phrase.")
-        )
+        gettext("Your word could not be added. Please type a word or a short phrase.")
     end
   end
 
