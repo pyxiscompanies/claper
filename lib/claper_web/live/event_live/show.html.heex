@@ -21,7 +21,7 @@
       if(focus_content?, do: if(interaction_mode?, do: "minmax(0, 1fr)", else: "auto")),
       if(captions_visible?, do: "auto"),
       if(!interaction_mode?, do: "minmax(0, 1fr)"),
-      "auto"
+      if(!interaction_mode?, do: "auto")
     ]
     |> Enum.reject(&is_nil/1)
     |> Enum.join(" ") %>
@@ -163,7 +163,7 @@
         <div data-focus-content class={if !interaction_mode?, do: "h-full"}>
           <%= case @current_interaction do %>
             <% %Claper.Polls.Poll{} -> %>
-              <div class="p-3">
+              <div class="attendee-compact-panel p-3">
                 <.live_component
                   module={ClaperWeb.EventLive.PollComponent}
                   id={"#{@current_interaction.id}-poll"}
@@ -208,7 +208,7 @@
                 />
               </div>
             <% %Claper.WordClouds.WordCloud{} -> %>
-              <div class="p-3">
+              <div class="attendee-compact-panel p-3">
                 <.live_component
                   module={ClaperWeb.EventLive.WordCloudComponent}
                   id={"#{@current_interaction.id}-word-cloud"}
@@ -510,7 +510,10 @@
 
       <footer
         id="room-composer"
-        class="relative z-30 bg-[#0B2A1C] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2"
+        class={[
+          "relative z-30 bg-[#0B2A1C] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2",
+          interaction_mode? && "hidden"
+        ]}
       >
         <%= if @state.chat_enabled do %>
           <.form

@@ -153,6 +153,41 @@
   padding-bottom: 5.5rem;
 }
 
+@media (max-height: 700px) {
+  #focus-slot .attendee-compact-panel {
+    padding: 0;
+  }
+
+  #focus-slot #extended-poll,
+  #focus-slot #extended-word-cloud {
+    padding: 0.75rem;
+  }
+
+  #focus-slot .poll-eyebrow,
+  #focus-slot .word-cloud-eyebrow {
+    display: none;
+  }
+
+  #focus-slot .poll-title,
+  #focus-slot .word-cloud-title {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  #focus-slot .poll-helper,
+  #focus-slot .word-cloud-helper {
+    margin-bottom: 0.5rem;
+  }
+
+  #focus-slot #poll-options {
+    gap: 0.25rem;
+  }
+
+  #focus-slot .poll-submit {
+    margin-top: 0.5rem;
+  }
+}
+
 @media (max-height: 500px) {
   #focus-slot:not([data-interaction-mode="true"]) {
     height: 7rem;

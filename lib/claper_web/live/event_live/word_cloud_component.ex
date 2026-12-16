@@ -14,9 +14,13 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
     ~H"""
     <div class="font-display">
       <div id="extended-word-cloud" class="w-full rounded-2xl bg-gray-900 p-4 text-gray-100">
-        <p class="mb-1 text-xs font-semibold text-gray-400">{gettext("Current word cloud")}</p>
-        <p class="mb-1 text-lg font-bold leading-snug text-white">{@word_cloud.title}</p>
-        <p :if={@remaining > 0} class="mb-4 text-sm text-gray-400">
+        <p class="word-cloud-eyebrow mb-1 text-xs font-semibold text-gray-400">
+          {gettext("Current word cloud")}
+        </p>
+        <p class="word-cloud-title mb-1 text-lg font-bold leading-snug text-white">
+          {@word_cloud.title}
+        </p>
+        <p :if={@remaining > 0} class="word-cloud-helper mb-4 text-sm text-gray-400">
           {gettext("Type your own word or phrase")}
         </p>
 

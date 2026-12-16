@@ -45,7 +45,7 @@ defmodule ClaperWeb.EventLive.PollComponent do
           !@focus_mode && "shadow-2xl ring-1 ring-white/10"
         ]}
       >
-        <div class="relative pr-8">
+        <div class={["relative", !@focus_mode && "pr-8"]}>
           <button
             :if={!@focus_mode}
             id="poll-pane"
@@ -67,12 +67,16 @@ defmodule ClaperWeb.EventLive.PollComponent do
             </svg>
           </button>
 
-          <p class="mb-1 text-xs font-semibold text-gray-400">{gettext("Current poll")}</p>
-          <p class="mb-1 text-lg font-bold leading-snug text-white">{@poll.title}</p>
+          <p class="poll-eyebrow mb-1 text-xs font-semibold text-gray-400">
+            {gettext("Current poll")}
+          </p>
+          <p class="poll-title mb-1 text-lg font-bold leading-snug text-white">{@poll.title}</p>
           <%= if @poll.multiple do %>
-            <p class="mb-4 text-sm text-gray-400">{gettext("Select one or multiple options")}</p>
+            <p class="poll-helper mb-4 text-sm text-gray-400">
+              {gettext("Select one or multiple options")}
+            </p>
           <% else %>
-            <p class="mb-4 text-sm text-gray-400">{gettext("Select one option")}</p>
+            <p class="poll-helper mb-4 text-sm text-gray-400">{gettext("Select one option")}</p>
           <% end %>
         </div>
         <div>
@@ -82,7 +86,7 @@ defmodule ClaperWeb.EventLive.PollComponent do
                 <%= if (length @current_poll_vote) > 0 do %>
                   <% voted = Enum.any?(@current_poll_vote, &(&1.poll_opt_id == opt.id)) %>
                   <div class={[
-                    "relative flex shrink-0 items-center justify-between overflow-hidden rounded-xl border px-3 py-2 text-sm font-semibold text-white",
+                    "relative flex shrink-0 items-center justify-between overflow-hidden min-h-10 rounded-xl border px-3 py-2 text-sm font-semibold text-white",
                     voted && "border-[#E2C07A] bg-[#514a30]",
                     !voted && "border-gray-700 bg-gray-800"
                   ]}>
@@ -127,7 +131,7 @@ defmodule ClaperWeb.EventLive.PollComponent do
                     phx-value-opt={idx}
                     aria-pressed={to_string(Enum.member?(@selected_poll_opt, "#{idx}"))}
                     class={[
-                      "relative flex shrink-0 items-center justify-between overflow-hidden rounded-xl border px-3 py-2 text-sm font-semibold text-white transition-colors",
+                      "relative flex shrink-0 items-center justify-between overflow-hidden min-h-10 rounded-xl border px-3 py-2 text-sm font-semibold text-white transition-colors",
                       Enum.member?(@selected_poll_opt, "#{idx}") &&
                         "border-primary-400 bg-primary-900/40",
                       !Enum.member?(@selected_poll_opt, "#{idx}") &&
@@ -176,7 +180,7 @@ defmodule ClaperWeb.EventLive.PollComponent do
               type="button"
               disabled
               data-submitted
-              class="mt-4 inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-gray-700 px-3 py-2 text-sm font-bold text-gray-400"
+              class="poll-submit mt-4 inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-gray-700 px-3 py-2 text-sm font-bold text-gray-400"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -199,7 +203,7 @@ defmodule ClaperWeb.EventLive.PollComponent do
               <button
                 type="button"
                 disabled
-                class="mt-4 w-full cursor-not-allowed rounded-lg bg-gray-700 px-3 py-2 text-sm font-bold text-gray-400"
+                class="poll-submit mt-4 min-h-11 w-full cursor-not-allowed rounded-lg bg-gray-700 px-3 py-2 text-sm font-bold text-gray-400"
               >
                 {gettext("Vote")}
               </button>
@@ -207,7 +211,7 @@ defmodule ClaperWeb.EventLive.PollComponent do
               <button
                 phx-click="vote"
                 phx-disable-with="..."
-                class="btn-gradient mt-4 w-full rounded-lg px-3 py-2 text-sm font-bold transition-colors"
+                class="poll-submit btn-gradient mt-4 min-h-11 w-full rounded-lg px-3 py-2 text-sm font-bold transition-colors"
               >
                 {gettext("Vote")}
               </button>
