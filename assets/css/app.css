@@ -194,12 +194,10 @@
     min-height: 7rem;
   }
 
-  #chat-feed {
-    padding-bottom: 8rem;
-  }
-
+  /* the composer sits in its own grid row now; leave room only for the reaction button */
+  #chat-feed,
   #chat-feed[data-room-reactions="true"] {
-    padding-bottom: 11rem;
+    padding-bottom: 4.5rem;
   }
 
   #room-composer textarea {

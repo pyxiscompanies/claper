@@ -10,8 +10,7 @@
     match?(%Claper.Polls.Poll{}, @current_interaction) ||
       match?(%Claper.Forms.Form{}, @current_interaction) ||
       match?(%Claper.Quizzes.Quiz{}, @current_interaction) ||
-      match?(%Claper.WordClouds.WordCloud{}, @current_interaction) ||
-      match?(%Claper.Embeds.Embed{attendee_visibility: true}, @current_interaction) %>
+      match?(%Claper.WordClouds.WordCloud{}, @current_interaction) %>
   <% captions_visible? =
     @transcription_config && @transcription_config.enabled &&
       @transcription_config.visibility in ["both", "attendee"] %>

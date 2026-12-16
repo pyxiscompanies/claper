@@ -1209,7 +1209,6 @@ Hooks.MicSelector = {
 Object.assign(Hooks, CustomHooks);
 
 let liveSocket = new LiveSocket("/live", Socket, {
-  longPollFallbackMs: 2500,
   params: {
     _csrf_token: csrfToken,
     tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -1245,31 +1244,41 @@ liveSocket.on("presence_state", (state) => {
   presences = Presence.syncState(presences, state);
 });
 
-// Refresh attendee state after a phone wakes or a page returns from the back/forward cache.
+// After a phone wakes (locked screen, app switch), iOS Safari can leave the websocket
+// half-open: it looks connected but delivers nothing, so the attendee stays on an old
+// slide. On wake, ask the server for a heartbeat; if it answers, do nothing (keeps any
+// unsent poll choice or typed word). If it does not answer in time, reload the page,
+// which rebuilds the room from the server (message drafts are kept in localStorage).
 let hiddenAt = document.hidden ? Date.now() : null;
-let lastWakeReconnect = 0;
-let wakeReconnectInFlight = false;
-liveSocket.getSocket().onOpen(() => { wakeReconnectInFlight = false; });
+let wakeCheckInFlight = false;
 
-function reconnectAttendee() {
+function checkAttendeeConnection() {
   if (!document.querySelector("#attendee-room, #waiting-ticket")) return;
-  const now = Date.now();
-  if (wakeReconnectInFlight || now - lastWakeReconnect < 3000) return;
-  lastWakeReconnect = now;
-  wakeReconnectInFlight = true;
-  liveSocket.disconnect(() => liveSocket.connect());
+  if (wakeCheckInFlight) return;
+  const socket = liveSocket.getSocket();
+  if (!socket.isConnected()) return; // closed sockets reconnect on their own
+  wakeCheckInFlight = true;
+  let answered = false;
+  const sent = socket.ping(() => {
+    answered = true;
+    wakeCheckInFlight = false;
+  });
+  if (!sent) {
+    wakeCheckInFlight = false;
+    return;
+  }
+  setTimeout(() => {
+    if (!answered) window.location.reload();
+  }, 2500);
 }
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     hiddenAt = Date.now();
   } else {
-    if (hiddenAt !== null && Date.now() - hiddenAt > 3000) reconnectAttendee();
+    if (hiddenAt !== null && Date.now() - hiddenAt > 3000) checkAttendeeConnection();
     hiddenAt = null;
   }
-});
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted) reconnectAttendee();
 });
 
 // connect if there are any LiveViews on the page
