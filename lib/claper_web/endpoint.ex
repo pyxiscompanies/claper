@@ -17,6 +17,12 @@ defmodule ClaperWeb.Endpoint do
     longpoll: false
 
   socket "/live", Phoenix.LiveView.Socket,
+    longpoll: [
+      connect_info: [
+        :peer_data,
+        session: {__MODULE__, :runtime_opts, []}
+      ]
+    ],
     websocket: [
       connect_info: [
         :peer_data,

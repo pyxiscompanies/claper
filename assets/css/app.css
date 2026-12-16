@@ -149,6 +149,10 @@
   scrollbar-color: rgb(75 85 99) transparent;
 }
 
+#chat-feed[data-room-reactions="true"] {
+  padding-bottom: 5.5rem;
+}
+
 @media (max-height: 500px) {
   #focus-slot:not([data-interaction-mode="true"]) {
     height: 7rem;

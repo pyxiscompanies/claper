@@ -599,16 +599,17 @@ Hooks.OpenPresenter = {
 Hooks.AttendeeFocus = {
   mounted() {
     this.focusKey = this.el.dataset.focusKey;
-    this.collapseKey = this.el.dataset.collapseKey;
+    this.position = this.el.dataset.slidePosition;
+    this.collapsed = false;
     this.onClick = (event) => {
       if (event.target.closest("[data-focus-collapse]")) {
-        localStorage.setItem(this.collapseKey, "collapsed");
+        this.collapsed = true;
         this.restoreCollapse();
         return;
       }
 
       if (event.target.closest("[data-focus-show]")) {
-        localStorage.setItem(this.collapseKey, "expanded");
+        this.collapsed = false;
         this.restoreCollapse();
         return;
       }
@@ -628,12 +629,20 @@ Hooks.AttendeeFocus = {
     this.onKeyDown = (event) => {
       if (event.key === "Escape") this.el.classList.remove("focus-fallback-fullscreen");
     };
+    this.onScroll = () => this.updateScrollHint();
+    this.resizeObserver = new ResizeObserver(() => this.updateScrollHint());
     this.el.addEventListener("click", this.onClick);
+    this.el.addEventListener("scroll", this.onScroll, { passive: true });
     document.addEventListener("keydown", this.onKeyDown);
+    this.observeContent();
     this.restoreCollapse();
   },
   updated() {
     const nextKey = this.el.dataset.focusKey;
+    if (this.position !== this.el.dataset.slidePosition) {
+      this.position = this.el.dataset.slidePosition;
+      this.collapsed = false;
+    }
     if (this.focusKey !== nextKey) {
       const composer = document.querySelector("#postFormTA");
       const badge = this.el.querySelector("#new-interaction-badge");
@@ -643,16 +652,31 @@ Hooks.AttendeeFocus = {
       }
       this.focusKey = nextKey;
     }
+    this.observeContent();
     this.restoreCollapse();
   },
   destroyed() {
+    this.resizeObserver.disconnect();
     this.el.removeEventListener("click", this.onClick);
+    this.el.removeEventListener("scroll", this.onScroll);
     document.removeEventListener("keydown", this.onKeyDown);
+  },
+  observeContent() {
+    this.resizeObserver.disconnect();
+    this.resizeObserver.observe(this.el);
+    const content = this.el.querySelector("[data-focus-content]");
+    if (content) this.resizeObserver.observe(content);
+    this.updateScrollHint();
+  },
+  updateScrollHint() {
+    const hint = this.el.querySelector("[data-focus-scroll-hint]");
+    if (!hint) return;
+    const hasMore = this.el.scrollHeight - this.el.scrollTop - this.el.clientHeight > 2;
+    hint.classList.toggle("hidden", !hasMore);
   },
   restoreCollapse() {
     const interactionMode = this.el.dataset.interactionMode === "true";
-    const collapsed = localStorage.getItem(this.collapseKey) === "collapsed";
-    this.el.classList.toggle("focus-collapsed", collapsed && !interactionMode);
+    this.el.classList.toggle("focus-collapsed", this.collapsed && !interactionMode);
   },
   enterFullscreen() {
     if (!this.el.requestFullscreen) {
@@ -1185,6 +1209,7 @@ Hooks.MicSelector = {
 Object.assign(Hooks, CustomHooks);
 
 let liveSocket = new LiveSocket("/live", Socket, {
+  longPollFallbackMs: 2500,
   params: {
     _csrf_token: csrfToken,
     tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -1218,6 +1243,33 @@ const onlineUserTemplate = function (user) {
 let presences = {};
 liveSocket.on("presence_state", (state) => {
   presences = Presence.syncState(presences, state);
+});
+
+// Refresh attendee state after a phone wakes or a page returns from the back/forward cache.
+let hiddenAt = document.hidden ? Date.now() : null;
+let lastWakeReconnect = 0;
+let wakeReconnectInFlight = false;
+liveSocket.getSocket().onOpen(() => { wakeReconnectInFlight = false; });
+
+function reconnectAttendee() {
+  if (!document.querySelector("#attendee-room, #waiting-ticket")) return;
+  const now = Date.now();
+  if (wakeReconnectInFlight || now - lastWakeReconnect < 3000) return;
+  lastWakeReconnect = now;
+  wakeReconnectInFlight = true;
+  liveSocket.disconnect(() => liveSocket.connect());
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    hiddenAt = Date.now();
+  } else {
+    if (hiddenAt !== null && Date.now() - hiddenAt > 3000) reconnectAttendee();
+    hiddenAt = null;
+  }
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) reconnectAttendee();
 });
 
 // connect if there are any LiveViews on the page

@@ -26,9 +26,12 @@ defmodule ClaperWeb.EventLive.ShowTest do
     document = Floki.parse_document!(html)
 
     assert "h-[100dvh]" in classes(document, "#attendee-room")
-    assert "grid-rows-[auto_auto_minmax(0,1fr)]" in classes(document, "#attendee-room")
+    assert "grid" in classes(document, "#attendee-room")
+    assert Floki.find(document, "#attendee-room > #room-topbar") != []
+    assert Floki.find(document, "#attendee-room > #focus-slot") != []
+    assert Floki.find(document, "#attendee-room > #chat-panel") != []
     assert "z-[60]" in classes(document, "#side-menu")
-    assert "h-[40dvh]" in classes(document, "#focus-slot")
+    assert "aspect-video" in classes(document, "#focus-slot")
     assert Floki.find(document, "#focus-media img") != []
     assert Floki.find(document, "[data-focus-collapse]") != []
     assert Floki.find(document, "[data-focus-show]") != []
@@ -99,7 +102,7 @@ defmodule ClaperWeb.EventLive.ShowTest do
     document = Floki.parse_document!(html)
 
     assert Floki.find(document, "#focus-slot") == []
-    assert "grid-rows-[auto_minmax(0,1fr)]" in classes(document, "#attendee-room")
+    assert Floki.find(document, "#attendee-room > #chat-panel #chat-feed") != []
     refute html =~ "Waiting for content"
   end
 
@@ -121,7 +124,9 @@ defmodule ClaperWeb.EventLive.ShowTest do
 
     document = Floki.parse_document!(html)
 
-    assert "grid-rows-[auto_auto_auto_minmax(0,1fr)]" in classes(document, "#attendee-room")
+    assert Floki.find(document, "#attendee-room > #caption-panel") != []
+    assert Floki.find(document, "#attendee-room > #focus-slot") != []
+    assert Floki.find(document, "#attendee-room > #chat-panel") != []
     assert Floki.attribute(document, "#caption-panel", "phx-hook") == ["AttendeeCaptions"]
     assert Floki.find(document, "[data-caption-collapse]") != []
     assert Floki.find(document, "[data-caption-show]") != []

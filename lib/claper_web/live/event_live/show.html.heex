@@ -15,16 +15,21 @@
   <% captions_visible? =
     @transcription_config && @transcription_config.enabled &&
       @transcription_config.visibility in ["both", "attendee"] %>
+  <% grid_rows =
+    [
+      "auto",
+      if(focus_content?, do: if(interaction_mode?, do: "minmax(0, 1fr)", else: "auto")),
+      if(captions_visible?, do: "auto"),
+      if(!interaction_mode?, do: "minmax(0, 1fr)"),
+      "auto"
+    ]
+    |> Enum.reject(&is_nil/1)
+    |> Enum.join(" ") %>
   <div data-theme="christmas" class="h-[100dvh] overflow-hidden bg-[#0B2A1C] lg:bg-[#021A0A]">
     <main
       id="attendee-room"
-      class={[
-        "relative mx-auto grid h-[100dvh] w-full max-w-lg overflow-hidden bg-[#0B2A1C] font-display shadow-2xl",
-        focus_content? && captions_visible? &&
-          "grid-rows-[auto_auto_auto_minmax(0,1fr)]",
-        focus_content? != captions_visible? && "grid-rows-[auto_auto_minmax(0,1fr)]",
-        !focus_content? && !captions_visible? && "grid-rows-[auto_minmax(0,1fr)]"
-      ]}
+      class="relative mx-auto grid h-[100dvh] w-full max-w-lg overflow-hidden bg-[#0B2A1C] font-display shadow-2xl"
+      style={"grid-template-rows: #{grid_rows}"}
     >
       <div
         id="side-menu-shadow"
@@ -116,17 +121,17 @@
             {gettext("Create your next presentation with")} <span class="underline">Claper</span>
           </a>
         </div>
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex min-w-0 items-center justify-between gap-3">
           <button
             type="button"
             phx-click={toggle_side_menu()}
-            class="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-500 px-4 text-sm font-bold uppercase text-white shadow-lg shadow-primary-900/30"
+            class="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full bg-primary-500 px-4 text-sm font-bold uppercase text-white shadow-lg shadow-primary-900/30"
           >
-            <img src="/images/icons/menu-outline.svg" class="h-5 w-5" />
-            <span>#{@event.code}</span>
+            <img src="/images/icons/menu-outline.svg" class="h-5 w-5 shrink-0" />
+            <span class="truncate">#{@event.code}</span>
           </button>
 
-          <div class="ml-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white">
+          <div class="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 pr-1 text-sm font-semibold tabular-nums text-white">
             <img src="/images/icons/online-users.svg" class="h-5 w-5" />
             <span id="counter" phx-update="ignore" phx-hook="UpdateAttendees">
               {@attendees_nb}
@@ -140,12 +145,12 @@
         id="focus-slot"
         phx-hook="AttendeeFocus"
         data-focus-key={focus_key(@current_interaction, @state.position)}
-        data-collapse-key={"focus-slot:#{@event.uuid}"}
+        data-slide-position={@state.position}
         data-interaction-mode={to_string(interaction_mode?)}
         class={[
-          "relative z-10 min-h-0 overflow-hidden border-y border-white/10 bg-gray-950 transition-[height] duration-300",
-          interaction_mode? && "h-auto max-h-[40dvh]",
-          !interaction_mode? && "h-[40dvh] min-h-40 max-h-[26rem]"
+          "relative z-10 min-h-0 border-y border-white/10 bg-gray-950",
+          interaction_mode? && "overflow-y-auto overscroll-contain",
+          !interaction_mode? && "aspect-video w-full overflow-hidden"
         ]}
       >
         <div
@@ -155,80 +160,91 @@
           {gettext("New interaction")}
         </div>
 
-        <%= case @current_interaction do %>
-          <% %Claper.Polls.Poll{} -> %>
-            <div class="max-h-[40dvh] overflow-y-auto overscroll-contain p-3">
-              <.live_component
-                module={ClaperWeb.EventLive.PollComponent}
-                id={"#{@current_interaction.id}-poll"}
-                poll={@current_interaction}
-                current_user={@current_user}
-                attendee_identifier={@attendee_identifier}
-                event={@event}
-                selected_poll_opt={@selected_poll_opt}
-                current_poll_vote={@current_poll_vote}
-                show_results={@current_interaction.show_results}
-                focus_mode
-              />
-            </div>
-          <% %Claper.Forms.Form{} -> %>
-            <div class="max-h-[40dvh] overflow-y-auto overscroll-contain p-3">
-              <.live_component
-                module={ClaperWeb.EventLive.FormComponent}
-                id={"#{@current_interaction.id}-form"}
-                form={@current_interaction}
-                current_user={@current_user}
-                attendee_identifier={@attendee_identifier}
-                security_audit_ip={assigns[:security_audit_ip]}
-                event={@event}
-                current_form_submit={@current_form_submit}
-                focus_mode
-              />
-            </div>
-          <% %Claper.Quizzes.Quiz{} -> %>
-            <div class="max-h-[40dvh] overflow-y-auto overscroll-contain p-3">
-              <.live_component
-                module={ClaperWeb.EventLive.QuizComponent}
-                id={"#{@current_interaction.id}-quiz"}
-                quiz={@current_interaction}
-                current_user={@current_user}
-                attendee_identifier={@attendee_identifier}
-                event={@event}
-                selected_quiz_question_opts={@selected_quiz_question_opts}
-                current_quiz_question_idx={@current_quiz_question_idx}
-                current_quiz_responses={@current_quiz_responses}
-                quiz_score={@quiz_score}
-                focus_mode
-              />
-            </div>
-          <% %Claper.WordClouds.WordCloud{} -> %>
-            <div class="max-h-[40dvh] overflow-y-auto overscroll-contain p-3">
-              <.live_component
-                module={ClaperWeb.EventLive.WordCloudComponent}
-                id={"#{@current_interaction.id}-word-cloud"}
-                word_cloud={@current_interaction}
-                entries={@word_cloud_entries}
-                words={@word_cloud_words}
-              />
-            </div>
-          <% %Claper.Embeds.Embed{attendee_visibility: true} -> %>
-            <div class="max-h-[40dvh] overflow-y-auto overscroll-contain p-3">
-              <.live_component
-                id={"#{@current_interaction.id}-embed"}
-                module={ClaperWeb.EventLive.EmbedComponent}
-                embed={@current_interaction}
-                focus_mode
-              />
-            </div>
-          <% _ -> %>
-            <div id="focus-media" class="relative h-full w-full bg-black">
-              <img
-                src={@current_slide_url}
-                alt={gettext("Current presentation slide")}
-                class="h-full w-full object-contain"
-              />
-            </div>
-        <% end %>
+        <div data-focus-content class={if !interaction_mode?, do: "h-full"}>
+          <%= case @current_interaction do %>
+            <% %Claper.Polls.Poll{} -> %>
+              <div class="p-3">
+                <.live_component
+                  module={ClaperWeb.EventLive.PollComponent}
+                  id={"#{@current_interaction.id}-poll"}
+                  poll={@current_interaction}
+                  current_user={@current_user}
+                  attendee_identifier={@attendee_identifier}
+                  event={@event}
+                  selected_poll_opt={@selected_poll_opt}
+                  current_poll_vote={@current_poll_vote}
+                  show_results={@current_interaction.show_results}
+                  focus_mode
+                />
+              </div>
+            <% %Claper.Forms.Form{} -> %>
+              <div class="p-3">
+                <.live_component
+                  module={ClaperWeb.EventLive.FormComponent}
+                  id={"#{@current_interaction.id}-form"}
+                  form={@current_interaction}
+                  current_user={@current_user}
+                  attendee_identifier={@attendee_identifier}
+                  security_audit_ip={assigns[:security_audit_ip]}
+                  event={@event}
+                  current_form_submit={@current_form_submit}
+                  focus_mode
+                />
+              </div>
+            <% %Claper.Quizzes.Quiz{} -> %>
+              <div class="p-3">
+                <.live_component
+                  module={ClaperWeb.EventLive.QuizComponent}
+                  id={"#{@current_interaction.id}-quiz"}
+                  quiz={@current_interaction}
+                  current_user={@current_user}
+                  attendee_identifier={@attendee_identifier}
+                  event={@event}
+                  selected_quiz_question_opts={@selected_quiz_question_opts}
+                  current_quiz_question_idx={@current_quiz_question_idx}
+                  current_quiz_responses={@current_quiz_responses}
+                  quiz_score={@quiz_score}
+                  focus_mode
+                />
+              </div>
+            <% %Claper.WordClouds.WordCloud{} -> %>
+              <div class="p-3">
+                <.live_component
+                  module={ClaperWeb.EventLive.WordCloudComponent}
+                  id={"#{@current_interaction.id}-word-cloud"}
+                  word_cloud={@current_interaction}
+                  entries={@word_cloud_entries}
+                  words={@word_cloud_words}
+                />
+              </div>
+            <% %Claper.Embeds.Embed{attendee_visibility: true} -> %>
+              <div class="p-3">
+                <.live_component
+                  id={"#{@current_interaction.id}-embed"}
+                  module={ClaperWeb.EventLive.EmbedComponent}
+                  embed={@current_interaction}
+                  focus_mode
+                />
+              </div>
+            <% _ -> %>
+              <div id="focus-media" class="relative h-full w-full bg-black">
+                <img
+                  src={@current_slide_url}
+                  alt={gettext("Current presentation slide")}
+                  class="h-full w-full object-contain"
+                />
+              </div>
+          <% end %>
+        </div>
+
+        <div
+          :if={interaction_mode?}
+          data-focus-scroll-hint
+          aria-hidden="true"
+          class="pointer-events-none sticky bottom-0 -mt-8 hidden h-8 bg-gradient-to-t from-gray-950 to-transparent text-center text-lg font-bold text-white"
+        >
+          ↓
+        </div>
 
         <button
           :if={focus_content? && !interaction_mode?}
@@ -356,14 +372,13 @@
         </div>
       </section>
 
-      <section id="chat-panel" class="relative min-h-0 overflow-visible bg-[#0B2A1C]">
+      <section
+        id="chat-panel"
+        class={["relative min-h-0 overflow-hidden bg-[#0B2A1C]", interaction_mode? && "hidden"]}
+      >
         <div
           id="chat-feed"
-          class={[
-            "h-full space-y-3 overflow-y-auto overscroll-contain px-4 pt-4",
-            @state.message_reaction_enabled && "pb-44",
-            !@state.message_reaction_enabled && "pb-32"
-          ]}
+          class="h-full space-y-3 overflow-y-auto overscroll-contain px-4 py-4"
           data-room-reactions={to_string(@state.message_reaction_enabled)}
           phx-update="stream"
           phx-hook="RoomFeed"
@@ -397,7 +412,7 @@
         <button
           id="new-messages-chip"
           type="button"
-          class="absolute bottom-20 left-1/2 z-20 hidden -translate-x-1/2 rounded-full bg-primary-500 px-4 py-2 text-xs font-bold text-white shadow-xl"
+          class="absolute bottom-4 left-1/2 z-20 hidden -translate-x-1/2 rounded-full bg-primary-500 px-4 py-2 text-xs font-bold text-white shadow-xl"
         >
           <span data-unread-count></span> {gettext("new messages")}&nbsp;↓
         </button>
@@ -415,7 +430,7 @@
           :if={@state.message_reaction_enabled}
           id="room-reaction-fab"
           phx-hook="RoomReactionFab"
-          class="absolute bottom-20 left-4 z-20 flex w-14 flex-col items-center gap-2"
+          class="absolute bottom-4 left-4 z-20 flex w-14 flex-col items-center gap-2"
         >
           <div
             data-reaction-picker
@@ -495,7 +510,7 @@
 
       <footer
         id="room-composer"
-        class="absolute inset-x-0 bottom-0 z-30 bg-transparent px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2"
+        class="relative z-30 bg-[#0B2A1C] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2"
       >
         <%= if @state.chat_enabled do %>
           <.form

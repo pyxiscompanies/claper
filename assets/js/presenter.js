@@ -118,16 +118,12 @@ export class Presenter {
           case "ArrowLeft":
           case "PageUp":
             e.preventDefault();
-            window.opener.dispatchEvent(
-              new KeyboardEvent("keydown", { key: "ArrowLeft" })
-            );
+            this.changeSlide("ArrowLeft");
             break;
           case "ArrowRight":
           case "PageDown":
             e.preventDefault();
-            window.opener.dispatchEvent(
-              new KeyboardEvent("keydown", { key: "ArrowRight" })
-            );
+            this.changeSlide("ArrowRight");
             break;
         }
       }
@@ -142,6 +138,18 @@ export class Presenter {
 
       }
     })
+  }
+
+  changeSlide(key) {
+    if (window.opener && !window.opener.closed) {
+      window.opener.dispatchEvent(new KeyboardEvent("keydown", { key }));
+      return;
+    }
+
+    const hint = document.getElementById("presenter-navigation-hint");
+    hint?.classList.remove("hidden");
+    clearTimeout(this.hintTimer);
+    this.hintTimer = setTimeout(() => hint?.classList.add("hidden"), 3000);
   }
 
   update() {

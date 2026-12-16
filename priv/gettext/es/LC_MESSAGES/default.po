@@ -4111,8 +4111,14 @@ msgstr "No se pudo enviar la respuesta"
 msgid "Let's keep it clean. Please try different words."
 msgstr "Mantengamos un lenguaje respetuoso. Prueba con otras palabras."
 
+#: lib/claper_web/live/event_live/join.html.heex
 #: lib/claper_web/live/event_live/show.html.heex
-#: lib/claper_web/templates/layout/root.html.heex
+#: lib/claper_web/templates/user_session/new.html.heex
 #, elixir-autogen, elixir-format
 msgid "Source code"
 msgstr "Código fuente"
+
+#: lib/claper_web/live/event_live/presenter.html.heex
+#, elixir-autogen, elixir-format
+msgid "Change slides from the manage window."
+msgstr ""
