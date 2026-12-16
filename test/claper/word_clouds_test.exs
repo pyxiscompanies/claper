@@ -3,7 +3,7 @@ defmodule Claper.WordCloudsTest do
 
   alias Claper.Events.Event
   alias Claper.WordClouds
-  alias Claper.WordClouds.{Entry, WordCloud}
+  alias Claper.WordClouds.{Entry, GroupMember, WordCloud}
 
   import Claper.{AccountsFixtures, PresentationsFixtures, WordCloudsFixtures}
 
@@ -164,21 +164,68 @@ defmodule Claper.WordCloudsTest do
       end
     end
 
-    test "assignments are stable and distributed and match entry authors" do
+    test "assignments are balanced and stable for attendees and users" do
       groups = for n <- 1..4, do: %{"reference" => "Reference #{n}", "text" => "Verse #{n}"}
-      wall = %WordCloud{id: 42, groups: groups}
-      assert WordClouds.group_for(%WordCloud{id: 42}, "person") == nil
-      assert WordClouds.entry_group(%WordCloud{id: 42}, %Entry{user_id: 5}) == nil
-      group = WordClouds.group_for(wall, "person")
-      assert group == WordClouds.group_for(wall, "person")
+      {wall, _} = open_word_cloud(%{display: "wall", groups: groups})
+      assert WordClouds.group_for(wall, "person-1") == nil
+
+      for n <- 1..40, do: WordClouds.assign_group(wall, "person-#{n}")
+      counts = wall |> WordClouds.group_numbers() |> Map.values() |> Enum.frequencies()
+      assert Enum.map(1..4, &counts[&1]) == [10, 10, 10, 10]
+
+      group = WordClouds.group_for(wall, "person-1")
+      assert group == WordClouds.assign_group(wall, "person-1")
       assert group.label == "Group #{group.number}"
-      assert group == WordClouds.entry_group(wall, %Entry{attendee_identifier: "person"})
+      assert group == WordClouds.entry_group(wall, %Entry{attendee_identifier: "person-1"})
 
-      assert WordClouds.group_for(wall, 5) ==
-               WordClouds.entry_group(wall, %Entry{user_id: 5, attendee_identifier: "person"})
+      assert group ==
+               WordClouds.entry_group(
+                 wall,
+                 %Entry{attendee_identifier: "person-1"},
+                 WordClouds.group_numbers(wall)
+               )
 
-      counts = Enum.frequencies_by(1..400, &WordClouds.group_for(wall, &1).number)
-      assert Enum.all?(1..4, &(Map.get(counts, &1, 0) in 60..140))
+      user = user_fixture()
+      user_group = WordClouds.assign_group(wall, user.id)
+      assert user_group == WordClouds.group_for(wall, user.id)
+      assert user_group == WordClouds.entry_group(wall, %Entry{user_id: user.id})
+
+      counts =
+        wall |> WordClouds.group_numbers() |> Map.values() |> Enum.frequencies() |> Map.values()
+
+      assert Enum.max(counts) - Enum.min(counts) <= 1
+    end
+
+    test "ungrouped walls do not create memberships and deleting a wall cascades" do
+      {wall, event_uuid} = open_word_cloud(%{display: "wall"})
+      assert WordClouds.assign_group(wall, "person") == nil
+      assert WordClouds.group_for(wall, "person") == nil
+      assert WordClouds.group_numbers(wall) == %{}
+      assert Repo.aggregate(GroupMember, :count) == 0
+
+      {:ok, wall} =
+        WordClouds.update_word_cloud(event_uuid, wall, %{
+          groups: [%{"reference" => "Reference", "text" => "Verse"}]
+        })
+
+      assert WordClouds.assign_group(wall, "person")
+      assert Repo.aggregate(GroupMember, :count) == 1
+      assert {:ok, _} = WordClouds.delete_word_cloud(event_uuid, wall)
+      assert Repo.aggregate(GroupMember, :count) == 0
+    end
+
+    test "reassigns a membership outside the current range when groups shrink" do
+      groups = for n <- 1..4, do: %{"reference" => "Reference #{n}", "text" => "Verse #{n}"}
+      {wall, event_uuid} = open_word_cloud(%{display: "wall", groups: groups})
+      for n <- 1..4, do: WordClouds.assign_group(wall, "person-#{n}")
+      {identity, 4} = Enum.find(WordClouds.group_numbers(wall), fn {_, number} -> number == 4 end)
+
+      {:ok, smaller} =
+        WordClouds.update_word_cloud(event_uuid, wall, %{groups: Enum.take(groups, 2)})
+
+      assert WordClouds.group_for(smaller, identity) == nil
+      assert WordClouds.assign_group(smaller, identity).number in 1..2
+      assert map_size(WordClouds.group_numbers(smaller)) == 4
     end
   end
 

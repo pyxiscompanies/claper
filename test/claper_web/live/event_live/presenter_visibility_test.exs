@@ -123,9 +123,13 @@ defmodule ClaperWeb.EventLive.PresenterVisibilityTest do
   } do
     groups = for n <- 1..4, do: %{"reference" => "Reference #{n}", "text" => "Verse #{n}"}
     wall = word_cloud_fixture(%{presentation_file: file, display: "wall", groups: groups})
+    WordClouds.assign_group(wall, "a")
+    WordClouds.assign_group(wall, "b")
     {:ok, first} = WordClouds.submit_entry(event.uuid, wall, "a", "First idea")
     {:ok, second} = WordClouds.submit_entry(event.uuid, wall, "b", "Second idea")
+    {:ok, missing} = WordClouds.submit_entry(event.uuid, wall, "c", "Unassigned idea")
     {:ok, presenter, _} = live(conn, ~p"/e/#{event.code}/presenter")
+    refute has_element?(presenter, "#answer-#{missing.id} [data-group-number]")
 
     for entry <- [first, second] do
       group = WordClouds.entry_group(wall, entry)
@@ -139,6 +143,14 @@ defmodule ClaperWeb.EventLive.PresenterVisibilityTest do
       assert has_element?(presenter, "#answer-#{entry.id}", group.reference)
       assert has_element?(presenter, "#answer-#{entry.id}", entry.content)
     end
+
+    assigned = WordClouds.assign_group(wall, "c")
+    send(presenter.pid, {:word_cloud_entry_added, wall})
+
+    assert has_element?(
+             presenter,
+             "#answer-#{missing.id} [data-group-number='#{assigned.number}']"
+           )
   end
 
   defp presentation_state(presentation_file) do

@@ -519,6 +519,7 @@ defmodule ClaperWeb.EventLive.Presenter do
     # Oldest first on the TV: a new answer is added at the end, so the cards already on
     # screen never move while the wall scrolls (newest-first shifted every card per answer).
     |> assign(:wall_answers, Enum.reverse(Claper.WordClouds.list_visible_answers(word_cloud)))
+    |> assign(:wall_group_numbers, Claper.WordClouds.group_numbers(word_cloud))
   end
 
   defp assign_word_cloud(socket, nil) do
@@ -526,6 +527,7 @@ defmodule ClaperWeb.EventLive.Presenter do
     |> assign(:current_word_cloud, nil)
     |> assign(:word_cloud_words, [])
     |> assign(:wall_answers, [])
+    |> assign(:wall_group_numbers, %{})
   end
 
   defp list_posts(_socket, event_id) do

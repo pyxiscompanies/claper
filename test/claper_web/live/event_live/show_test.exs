@@ -464,13 +464,15 @@ defmodule ClaperWeb.EventLive.ShowTest do
       presentation_file: presentation_file,
       event: event
     } do
-      open_word_cloud(presentation_file, %{
-        display: "wall",
-        title: "Look up your verse",
-        groups: [%{"reference" => "Matthew 8:20", "text" => "A passage to read"}]
-      })
+      wall =
+        open_word_cloud(presentation_file, %{
+          display: "wall",
+          title: "Look up your verse",
+          groups: [%{"reference" => "Matthew 8:20", "text" => "A passage to read"}]
+        })
 
       {:ok, view, html} = live(build_conn(), ~p"/e/#{event.code}")
+      assert map_size(Claper.WordClouds.group_numbers(wall)) >= 1
       assert has_element?(view, "#wall-group[data-group-number='1']", "Matthew 8:20")
       assert has_element?(view, "#wall-group", "A passage to read")
       assert :binary.match(html, "A passage to read") < :binary.match(html, "Look up your verse")

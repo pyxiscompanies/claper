@@ -8,27 +8,125 @@ defmodule Claper.WordClouds do
   alias Claper.Repo
 
   alias Claper.WordClouds.Entry
+  alias Claper.WordClouds.GroupMember
   alias Claper.WordClouds.WordCloud
 
-  @doc "Returns the stable group assigned to an attendee."
+  @doc "Assigns an identity to a least-populated group, preserving existing assignments."
+  def assign_group(%WordCloud{groups: []}, _identity), do: nil
+
+  # Every phone reloads the wall whenever anyone answers: read an existing group without the
+  # row lock, and take the lock only to deal a new phone in.
+  def assign_group(%WordCloud{} = wall, identity)
+      when is_integer(identity) or is_binary(identity) do
+    group_for(wall, identity) || deal_in(wall, identity)
+  end
+
+  def assign_group(%WordCloud{}, _identity), do: nil
+
+  defp deal_in(%WordCloud{id: id}, identity) do
+    {:ok, group} =
+      Repo.transaction(fn ->
+        wall = Repo.one!(from(w in WordCloud, where: w.id == ^id, lock: "FOR UPDATE"))
+
+        if wall.groups == [] do
+          nil
+        else
+          member = member_for(wall.id, identity)
+          number = member && member.group_number
+
+          if number && number in 1..length(wall.groups) do
+            group_at(wall, number)
+          else
+            counts =
+              from(m in GroupMember,
+                where: m.word_cloud_id == ^wall.id,
+                group_by: m.group_number,
+                select: {m.group_number, count(m.id)}
+              )
+              |> Repo.all()
+              |> Map.new()
+
+            numbers = Enum.to_list(1..length(wall.groups))
+            minimum = numbers |> Enum.map(&Map.get(counts, &1, 0)) |> Enum.min()
+            number = numbers |> Enum.filter(&(Map.get(counts, &1, 0) == minimum)) |> Enum.random()
+
+            if member do
+              member |> Ecto.Changeset.change(group_number: number) |> Repo.update!()
+            else
+              %GroupMember{}
+              |> Ecto.Changeset.change(
+                Map.merge(identity_attrs(identity), %{
+                  word_cloud_id: wall.id,
+                  group_number: number
+                })
+              )
+              |> Repo.insert!()
+            end
+
+            group_at(wall, number)
+          end
+        end
+      end)
+
+    group
+  end
+
+  @doc "Returns an identity's stored group without assigning one."
   def group_for(%WordCloud{groups: []}, _identity), do: nil
 
-  def group_for(%WordCloud{id: id, groups: groups}, identity) do
-    number = :erlang.phash2({id, identity}, length(groups)) + 1
-    group = Enum.at(groups, number - 1)
+  def group_for(%WordCloud{} = wall, identity) when is_integer(identity) or is_binary(identity) do
+    case member_for(wall.id, identity) do
+      nil -> nil
+      member -> group_at(wall, member.group_number)
+    end
+  end
 
-    %{
-      number: number,
-      label: Map.get(group, "label", gettext("Group %{number}", number: number)),
-      reference: group["reference"],
-      text: group["text"]
-    }
+  def group_for(%WordCloud{}, _identity), do: nil
+
+  @doc "Returns group numbers keyed by user ID or attendee identifier."
+  def group_numbers(%WordCloud{id: id}) do
+    from(m in GroupMember,
+      where: m.word_cloud_id == ^id,
+      select: {m.user_id, m.attendee_identifier, m.group_number}
+    )
+    |> Repo.all()
+    |> Map.new(fn {user_id, attendee_identifier, number} ->
+      {user_id || attendee_identifier, number}
+    end)
   end
 
   @doc "Returns the group assigned to the author of an entry."
-  def entry_group(%WordCloud{} = word_cloud, %Entry{} = entry) do
-    group_for(word_cloud, entry.user_id || entry.attendee_identifier)
+  def entry_group(%WordCloud{} = wall, %Entry{} = entry, numbers) do
+    group_at(wall, Map.get(numbers, entry.user_id || entry.attendee_identifier))
   end
+
+  def entry_group(%WordCloud{} = wall, %Entry{} = entry) do
+    group_for(wall, entry.user_id || entry.attendee_identifier)
+  end
+
+  defp member_for(wall_id, identity) do
+    from(m in GroupMember, where: m.word_cloud_id == ^wall_id)
+    |> where_identity(identity)
+    |> Repo.one()
+  end
+
+  defp group_at(%WordCloud{groups: groups}, number)
+       when is_integer(number) and number > 0 do
+    case Enum.at(groups, number - 1) do
+      nil ->
+        nil
+
+      group ->
+        %{
+          number: number,
+          label: Map.get(group, "label", gettext("Group %{number}", number: number)),
+          reference: group["reference"],
+          text: group["text"]
+        }
+    end
+  end
+
+  defp group_at(%WordCloud{}, _number), do: nil
 
   @doc """
   Returns the list of word clouds for a given presentation file.

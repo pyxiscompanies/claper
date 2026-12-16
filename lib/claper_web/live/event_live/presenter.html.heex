@@ -136,7 +136,14 @@
             >
               <span
                 :for={
-                  group <- List.wrap(Claper.WordClouds.entry_group(@current_word_cloud, answer))
+                  group <-
+                    List.wrap(
+                      Claper.WordClouds.entry_group(
+                        @current_word_cloud,
+                        answer,
+                        @wall_group_numbers
+                      )
+                    )
                 }
                 data-group-number={group.number}
                 class="mb-1 text-[#D5B56D]"

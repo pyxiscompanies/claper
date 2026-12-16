@@ -1250,7 +1250,9 @@ defmodule ClaperWeb.EventLive.Show do
     |> assign(:current_interaction, interaction)
     |> assign(
       :word_cloud_group,
-      if(interaction.display == "wall", do: WordClouds.group_for(interaction, identity(socket)))
+      if(interaction.display == "wall",
+        do: WordClouds.assign_group(interaction, identity(socket))
+      )
     )
     |> assign(:word_cloud_entries, WordClouds.list_entries_for(interaction, identity(socket)))
     |> assign_visible_words(interaction)
