@@ -118,11 +118,18 @@ defmodule Claper.Moderation.ProfanityFilter do
       # Ordinary sentence punctuation at the END of a word is never a mask
       # ("such as.", "Thanks Ana!", "pi.", "in a bit!!"); only * # % @ $ can be.
       word = String.replace(word, ~r/[._\-!]+\z/, "")
+      # A period, dash or underscore is everyday punctuation, so it only counts as a mask
+      # when it appears once inside a word of at least three letters ("f.ck", "sh.t",
+      # "f-ck"), never in abbreviation chains or initials ("P.S.", "A.S.", "U.S.A.").
+      soft_marks = Regex.scan(~r/[._\-]+/, word) |> length()
+      letters = word |> String.replace(~r/[^a-z]/, "") |> String.length()
+
       # "f***" is a common fully masked form with only one visible letter.
-      if Regex.match?(
-           ~r/\Af[*._\-#!%@\$]{3}\z|[a-z]{2,}[*._\-#!%@\$]{1,3}\z|[a-z][*._\-#!%@\$]{1,3}[a-z]/,
-           word
-         ) do
+      if (soft_marks == 0 or (soft_marks == 1 and letters >= 3)) and
+           Regex.match?(
+             ~r/\Af[*._\-#!%@\$]{3}\z|[a-z]{2,}[*._\-#!%@\$]{1,3}\z|[a-z][*._\-#!%@\$]{1,3}[a-z]/,
+             word
+           ) do
         pattern =
           Regex.scan(~r/[a-z]+|[*._\-#!%@\$]+/, word)
           |> Enum.map_join(fn [part] ->

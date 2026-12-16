@@ -299,4 +299,28 @@ defmodule Claper.Moderation.ProfanityFilterTest do
       assert ProfanityFilter.profane?(text), text
     end
   end
+
+  test "abbreviations and initials are not read as masked words" do
+    for text <- [
+          "P.S.",
+          "p.s.!",
+          "p.s...",
+          "p.s. i forgot my locker",
+          "A.S.",
+          "A.S.!",
+          "my initials are A.S.",
+          "U.S.A.",
+          "e.g.",
+          "i.e.",
+          "co-op",
+          "t-shirt",
+          "x-ray"
+        ] do
+      refute ProfanityFilter.profane?(text), text
+    end
+
+    for text <- ["f.ck", "sh.t", "f-ck", "f_ck", "f**k", "a$$", "s.h.i.t"] do
+      assert ProfanityFilter.profane?(text), text
+    end
+  end
 end
