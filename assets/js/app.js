@@ -60,18 +60,11 @@ Hooks.AnswerWall = {
     this.startWall();
   },
   // A new answer must not restart the scroll (answers arrive every few seconds while people
-  // type, and each restart jumped to the top and paused). The running tick reads the new
-  // bounds every frame. A different wall, or reduced motion, still starts over.
+  // type, and each restart jumped to the top and paused). The TV lists answers oldest first,
+  // so a new one lands at the end and the cards on screen stay put; the running tick reads
+  // the new bounds every frame. A different wall, or reduced motion, still starts over.
   updated() {
-    if (this.motion.matches || this.el.dataset.wallId !== this.wallId) return this.startWall();
-    // Newest answers are added at the top: move down by what was added so the cards on
-    // screen stay on screen (only while scrolled away from the top).
-    const grown = this.el.scrollHeight - this.lastHeight;
-    if (this.wall && this.wall.position > 0 && grown !== 0) {
-      this.wall.position = Math.max(0, this.wall.position + grown);
-      this.el.scrollTop = this.wall.position;
-    }
-    this.lastHeight = this.el.scrollHeight;
+    if (this.motion.matches || this.el.dataset.wallId !== this.wallId) this.startWall();
   },
   destroyed() {
     cancelAnimationFrame(this.frame);
@@ -101,8 +94,7 @@ Hooks.AnswerWall = {
       return;
     }
     let previous = null, pauseUntil = performance.now() + 3000, direction = 1;
-    const wall = this.wall = { position: 0 };
-    this.lastHeight = this.el.scrollHeight;
+    const wall = { position: 0 };
     const tick = now => {
       const max = this.el.scrollHeight - this.el.clientHeight;
       if (max <= 0) { wall.position = 0; direction = 1; }

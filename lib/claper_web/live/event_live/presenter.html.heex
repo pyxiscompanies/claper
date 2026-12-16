@@ -130,6 +130,7 @@
           <div data-wall-grid class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
             <div
               :for={answer <- @wall_answers}
+              id={"answer-#{answer.id}"}
               class="answer-card flex items-center justify-center rounded-xl border border-[#D5B56D] bg-[#0D3520] p-3 text-center font-semibold leading-tight text-white [overflow-wrap:anywhere]"
               style={"font-size: #{cond do length(@wall_answers) <= 6 -> "2.6rem"; length(@wall_answers) <= 12 -> "2rem"; length(@wall_answers) <= 24 -> "1.5rem"; true -> "1.15rem" end}"}
             >
