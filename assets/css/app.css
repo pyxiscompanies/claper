@@ -17,11 +17,11 @@
 }
 
 @utility btn-gradient {
-  background: linear-gradient(to bottom right, var(--button-gradient-start, #06b6d4), var(--button-gradient-end, #8611ed));
+  background: var(--button-gradient-start, #7E6236);
   border: none;
-  color: white;
+  color: #FAF7F2;
   &:hover {
-    background: linear-gradient(to bottom right, var(--button-gradient-hover-start, #0891b2), var(--button-gradient-hover-end, #6b0dbe));
+    background: var(--button-gradient-hover-start, #544022);
   }
 }
 
@@ -599,3 +599,17 @@
 #word-cloud [phx-hook="WordCloud"] span {
   margin-inline: 0.09em;
 }
+
+/* Host pages use the brand type without changing the attendee or TV layouts. */
+body:not(:has([data-theme="christmas"])) :is(h1,h2,h3,h4,h5,h6,button,label,.btn,.menu) { font-family: "Maven Pro", sans-serif; font-weight: 600; }
+
+[data-theme="christmas"] .btn-gradient {
+  background: linear-gradient(to bottom right, var(--button-gradient-start), var(--button-gradient-end));
+  color: white;
+}
+[data-theme="christmas"] .btn-gradient:hover {
+  background: linear-gradient(to bottom right, var(--button-gradient-hover-start), var(--button-gradient-hover-end));
+}
+
+body:not(:has([data-theme="christmas"])) { background-color: #FAF7F2; color: #16181D; }
+body:not(:has([data-theme="christmas"])) .bg-white { background-color: #FFFDF9; }

@@ -5,11 +5,17 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
   def render(assigns) do
     assigns =
       assigns
-      |> assign(:remaining, max(assigns.word_cloud.max_entries - length(assigns.entries), 0))
       |> assign(
         :own_words,
         Enum.reject(assigns.entries, &(&1.normalized_content in assigns.word_cloud.hidden_words))
       )
+      |> then(fn assigns ->
+        assign(
+          assigns,
+          :remaining,
+          max(assigns.word_cloud.max_entries - length(assigns.own_words), 0)
+        )
+      end)
 
     ~H"""
     <div class="font-display">
@@ -146,7 +152,7 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
             :for={answer <- @words}
             class="rounded-lg bg-gray-800 p-3 text-sm text-gray-100 break-words"
           >
-            {answer.text}
+            {answer.content}
           </p>
         </div>
 

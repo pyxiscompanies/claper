@@ -10,7 +10,7 @@ defmodule ClaperWeb.AdminLive.TableActionsComponent do
           type="button"
           phx-click="view_item"
           phx-target={@myself}
-          class="text-indigo-600 hover:text-indigo-900 transition-colors duration-200"
+          class="text-primary-500 hover:text-primary-600 transition-colors duration-200"
           title="View"
         >
           <i class="fas fa-eye"></i>
@@ -23,7 +23,7 @@ defmodule ClaperWeb.AdminLive.TableActionsComponent do
           type="button"
           phx-click="edit_item"
           phx-target={@myself}
-          class="text-indigo-600 hover:text-indigo-900 transition-colors duration-200"
+          class="text-primary-500 hover:text-primary-600 transition-colors duration-200"
           title="Edit"
         >
           <i class="fas fa-edit"></i>
@@ -121,7 +121,7 @@ defmodule ClaperWeb.AdminLive.TableActionsComponent do
           </button>
 
           <%= if @dropdown_open do %>
-            <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-md z-10 border border-gray-200">
+            <div class="absolute right-0 mt-2 w-48 bg-base-100 rounded-md shadow-md z-10 border border-gray-200">
               <div class="py-1">
                 <%= for action <- @dropdown_actions do %>
                   <button

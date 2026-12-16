@@ -72,8 +72,8 @@ defmodule Claper.WordClouds.Entry do
   def changeset(entry, attrs, display \\ "cloud") do
     entry
     |> cast(attrs, [:content, :attendee_identifier, :user_id, :word_cloud_id])
-    |> Claper.Moderation.ProfanityFilter.validate(:content)
     |> update_change(:content, &clean_content(&1, display))
+    |> Claper.Moderation.ProfanityFilter.validate(:content)
     |> validate_required([:content, :word_cloud_id])
     |> validate_length(:content, max: if(display == "wall", do: 140, else: 60))
     |> put_normalized_content()

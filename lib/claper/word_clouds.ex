@@ -224,13 +224,13 @@ defmodule Claper.WordClouds do
   end
 
   @doc """
-  Returns the most recent visible answers, newest first.
+  Returns up to 100 visible answers, newest first.
   """
   def list_visible_answers(%WordCloud{id: id, hidden_words: hidden_words}) do
     from(e in Entry,
       where: e.word_cloud_id == ^id and e.normalized_content not in ^hidden_words,
       order_by: [desc: e.id],
-      limit: 24
+      limit: 100
     )
     |> Repo.all()
   end
@@ -334,7 +334,11 @@ defmodule Claper.WordClouds do
   end
 
   defp count_entries_for(word_cloud, identity) do
-    from(e in Entry, where: e.word_cloud_id == ^word_cloud.id, select: count(e.id))
+    from(e in Entry,
+      where:
+        e.word_cloud_id == ^word_cloud.id and e.normalized_content not in ^word_cloud.hidden_words,
+      select: count(e.id)
+    )
     |> where_identity(identity)
     |> Repo.one()
   end

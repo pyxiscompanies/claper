@@ -460,6 +460,22 @@ defmodule ClaperWeb.EventLive.ShowTest do
       %{presentation_file: presentation_file, event: presentation_file.event}
     end
 
+    test "wall displays each visible submission and restores a hidden answer's slot", %{
+      presentation_file: presentation_file,
+      event: event
+    } do
+      wall = open_word_cloud(presentation_file, %{display: "wall", max_entries: 1})
+      {:ok, _} = Claper.WordClouds.submit_entry(event.uuid, wall, "other-a", "Elixir")
+      {:ok, _} = Claper.WordClouds.submit_entry(event.uuid, wall, "other-b", "ELIXIR")
+      {:ok, view, html} = live(build_conn(), ~p"/e/#{event.code}")
+      assert html =~ "Elixir"
+      assert html =~ "ELIXIR"
+      view |> form(~s(form[phx-submit="submit-word"]), %{word: "My answer"}) |> render_submit()
+      refute has_element?(view, ~s(form[phx-submit="submit-word"]))
+      {:ok, _} = Claper.WordClouds.hide_word(event.uuid, wall, "my answer")
+      assert has_element?(view, ~s(form[phx-submit="submit-word"]))
+    end
+
     test "an anonymous attendee sees results before submitting and can still send a word", %{
       presentation_file: presentation_file,
       event: event

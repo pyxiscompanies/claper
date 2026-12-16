@@ -50,6 +50,61 @@ let csrfToken = document
   .querySelector("meta[name='csrf-token']")
   .getAttribute("content");
 let Hooks = {};
+// Keep the whole wall readable as it moves, and stop motion when requested.
+Hooks.AnswerWall = {
+  mounted() {
+    this.motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    this.refresh = () => this.startWall();
+    this.motion.addEventListener("change", this.refresh);
+    window.addEventListener("resize", this.refresh);
+    this.startWall();
+  },
+  updated() { this.startWall(); },
+  destroyed() {
+    cancelAnimationFrame(this.frame);
+    window.removeEventListener("resize", this.refresh);
+    this.motion.removeEventListener("change", this.refresh);
+  },
+  startWall() {
+    cancelAnimationFrame(this.frame);
+    const cards = [...this.el.querySelectorAll(".answer-card")];
+    const more = this.el.parentElement.querySelector("[data-wall-more]");
+    cards.forEach(card => { card.style.display = ""; });
+    more.classList.add("hidden");
+    this.el.scrollTop = 0;
+    if (this.motion.matches) {
+      // Reserve a line for the count before measuring which complete cards fit.
+      more.classList.remove("hidden");
+      let hidden = 0;
+      cards.forEach(card => {
+        if (card.getBoundingClientRect().bottom > this.el.getBoundingClientRect().bottom) {
+          card.style.display = "none";
+          hidden++;
+        }
+      });
+      more.textContent = this.el.dataset.moreLabel.replace("{count}", hidden);
+      more.classList.toggle("hidden", hidden === 0);
+      return;
+    }
+    let previous = null, pauseUntil = performance.now() + 3000, direction = 1, position = 0;
+    const tick = now => {
+      const max = this.el.scrollHeight - this.el.clientHeight;
+      if (max > 0 && now >= pauseUntil && previous !== null) {
+        position = Math.max(0, Math.min(max, position + direction * Math.min(now - previous, 100) * 0.025));
+        this.el.scrollTop = position;
+        if ((direction === 1 && this.el.scrollTop >= max - 1) ||
+            (direction === -1 && this.el.scrollTop <= 0)) {
+          direction *= -1;
+          pauseUntil = now + 3000;
+        }
+      }
+      previous = now;
+      this.frame = requestAnimationFrame(tick);
+    };
+    this.frame = requestAnimationFrame(tick);
+  },
+};
+
 // Format UTC server timestamps in the viewer's timezone after LiveView mounts.
 Hooks.LocalDate = {
   mounted() {

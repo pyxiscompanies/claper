@@ -4,7 +4,7 @@ defmodule ClaperWeb.AdminLive.SearchFilterComponent do
   @impl true
   def render(assigns) do
     ~H"""
-    <div class="bg-white px-4 py-5 border-b border-gray-200 sm:px-6">
+    <div class="bg-base-100 px-4 py-5 border-b border-gray-200 sm:px-6">
       <div class="-ml-4 -mt-2 flex items-center justify-between flex-wrap sm:flex-nowrap">
         <div class="ml-4 mt-2">
           <form phx-submit="search" phx-target={@myself} class="flex items-center">
@@ -16,7 +16,7 @@ defmodule ClaperWeb.AdminLive.SearchFilterComponent do
                 type="text"
                 name="search"
                 value={@search_value || ""}
-                class="focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 sm:text-sm border-gray-300 rounded-md"
+                class="focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 sm:text-sm border-gray-300 rounded-md"
                 placeholder={@search_placeholder || "Search..."}
                 phx-debounce="300"
                 phx-change="search_change"
@@ -29,7 +29,7 @@ defmodule ClaperWeb.AdminLive.SearchFilterComponent do
                 <%= for filter <- @filters do %>
                   <select
                     name={filter.name}
-                    class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+                    class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-md"
                     phx-change="filter_change"
                     phx-target={@myself}
                     phx-value-filter={filter.name}
@@ -52,7 +52,7 @@ defmodule ClaperWeb.AdminLive.SearchFilterComponent do
 
             <button
               type="submit"
-              class="ml-3 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+              class="ml-3 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary-500 hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
             >
               Search
             </button>
@@ -62,7 +62,7 @@ defmodule ClaperWeb.AdminLive.SearchFilterComponent do
                 type="button"
                 phx-click="clear_all"
                 phx-target={@myself}
-                class="ml-2 inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                class="ml-2 inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-base-100 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
               >
                 Clear
               </button>
@@ -85,7 +85,7 @@ defmodule ClaperWeb.AdminLive.SearchFilterComponent do
           <%= if @new_path do %>
             <.link
               navigate={@new_path}
-              class="ml-3 relative inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+              class="ml-3 relative inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary-500 hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
             >
               <i class="fas fa-plus mr-2"></i>
               {@new_label || "New"}

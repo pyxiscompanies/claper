@@ -5,12 +5,25 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {csrf_meta_tag()}
-    <title>Not found - Wake Pray Hustle</title>
+    <title>Maintenance - Wake Pray Hustle</title>
     <link rel="apple-touch-icon" href="/images/wph/favicon-180.png" />
     <link rel="icon" type="image/png" href="/images/wph/favicon-32.png" />
-    <link phx-track-static rel="stylesheet" href="/assets/app.css" />
-    <link phx-track-static rel="stylesheet" href="/assets/custom.css" />
-    <script defer phx-track-static type="text/javascript" src="/assets/app.js">
+    <link
+      phx-track-static
+      rel="stylesheet"
+      href={ClaperWeb.Endpoint.static_path("/assets/app.css")}
+    />
+    <link
+      phx-track-static
+      rel="stylesheet"
+      href={ClaperWeb.Endpoint.static_path("/assets/custom.css")}
+    />
+    <script
+      defer
+      phx-track-static
+      type="text/javascript"
+      src={ClaperWeb.Endpoint.static_path("/assets/app.js")}
+    >
     </script>
   </head>
   <body class="">
@@ -19,22 +32,26 @@
       <div class="flex flex-col">
         <main class="flex-1">
           <div>
-            <div class="relative min-h-screen bg-black">
+            <div class="relative min-h-screen bg-[#FAF7F2]">
               <div class="flex justify-center md:items-center h-screen w-full p-8 md:p-10 lg:p-14 sm:rounded-lg md:rounded-none ">
                 <div class="max-w-xl w-full space-y-4 mx-auto">
                   <div class="text-center">
-                    <h2 class="mt-6 font-bold text-gray-100">
+                    <h2 class="mt-6 font-bold text-[#16181D]">
                       <a href="/">
-                        <img src="/images/icons/danger.png" class="h-24 w-auto inline" />
+                        <img
+                          src="/images/wph/mark-primary--ink.svg"
+                          class="h-24 w-24 inline"
+                          alt="Wake Pray Hustle"
+                        />
                       </a>
                     </h2>
-                    <p class="mt-6  text-xl md:text-3xl font-bold text-gray-100">
+                    <p class="mt-6  text-xl md:text-3xl font-bold text-[#16181D]">
                       {gettext("The site is under maintenance, we'll be back very soon!")}
                     </p>
 
                     <div class="mt-10">
                       <p class="mt-5">
-                        <a href="/" class="text-sm text-white underline">
+                        <a href="/" class="text-sm font-semibold text-[#7E6236] underline">
                           {gettext("Return to home")}
                         </a>
                       </p>

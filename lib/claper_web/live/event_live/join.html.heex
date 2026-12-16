@@ -58,12 +58,6 @@
             </path>
           </svg>
         </button>
-        <a
-          href="https://get.claper.co/"
-          class="text-lg font-semibold text-white hover:text-primary-300 transition-colors"
-        >
-          {gettext("About")}
-        </a>
         <%= if @current_user do %>
           <.link href={~p"/events"} class="btn btn-primary btn-lg">
             {gettext("Dashboard")}
@@ -88,12 +82,6 @@
       </button>
 
       <div class="hidden md:flex items-center gap-6">
-        <a
-          href="https://get.claper.co/"
-          class="text-sm text-white/80 font-medium hover:text-white transition-colors"
-        >
-          {gettext("About")}
-        </a>
         <%= if @current_user do %>
           <.link href={~p"/events"} class="btn btn-primary">
             {gettext("Dashboard")}

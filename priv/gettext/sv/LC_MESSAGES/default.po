@@ -3760,11 +3760,6 @@ msgstr ""
 msgid "Issuer"
 msgstr ""
 
-#: lib/claper_web/live/admin_live/lti_platform_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "LMS platforms registered by non-administrators stay pending until approved. Pending platforms cannot sign users in or launch Claper."
-msgstr ""
-
 #: lib/claper_web/live/admin_live/lti_platform_live.ex
 #: lib/claper_web/templates/layout/admin_app.html.heex
 #, elixir-autogen, elixir-format
@@ -3809,11 +3804,6 @@ msgstr ""
 #: lib/claper_web/live/admin_live/lti_platform_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Revoke"
-msgstr ""
-
-#: lib/claper_web/live/admin_live/lti_platform_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Revoke this platform? Its users will no longer be able to launch Claper."
 msgstr ""
 
 #: lib/claper_web/templates/lti/launch/confirm.html.heex
@@ -4224,3 +4214,18 @@ msgstr ""
 #, elixir-autogen, elixir-format, fuzzy
 msgid "The next question will appear here."
 msgstr "Fästa meddelanden kommer att visas här."
+
+#: lib/claper_web/live/admin_live/lti_platform_live.html.heex
+#, elixir-autogen, elixir-format, fuzzy
+msgid "LMS platforms registered by non-administrators stay pending until approved. Pending platforms cannot sign users in or launch Wake Pray Hustle."
+msgstr ""
+
+#: lib/claper_web/live/admin_live/lti_platform_live.html.heex
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Revoke this platform? Its users will no longer be able to launch Wake Pray Hustle."
+msgstr ""
+
+#: lib/claper_web/live/event_live/presenter.html.heex
+#, elixir-autogen, elixir-format
+msgid "and %{count} more"
+msgstr ""

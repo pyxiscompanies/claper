@@ -25,9 +25,9 @@ defmodule ClaperWeb.AdminLive.TableComponent do
                     <%= if @sortable && header.sortable do %>
                       <%= case @sort_config do %>
                         <% %{field: field, direction: :asc} when field == header.field -> %>
-                          <i class="fas fa-sort-up ml-2 text-indigo-500"></i>
+                          <i class="fas fa-sort-up ml-2 text-primary-500"></i>
                         <% %{field: field, direction: :desc} when field == header.field -> %>
-                          <i class="fas fa-sort-down ml-2 text-indigo-500"></i>
+                          <i class="fas fa-sort-down ml-2 text-primary-500"></i>
                         <% _ -> %>
                           <i class="fas fa-sort ml-2 text-gray-400"></i>
                       <% end %>
@@ -37,7 +37,7 @@ defmodule ClaperWeb.AdminLive.TableComponent do
               <% end %>
             </tr>
           </thead>
-          <tbody class="bg-white divide-y divide-gray-200">
+          <tbody class="bg-base-100 divide-y divide-gray-200">
             <%= if length(@rows) > 0 do %>
               <%= for {row, row_index} <- Enum.with_index(@rows) do %>
                 <tr
@@ -90,7 +90,7 @@ defmodule ClaperWeb.AdminLive.TableComponent do
       </div>
 
       <%= if @pagination do %>
-        <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+        <div class="bg-base-100 px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
           <div class="flex-1 flex justify-between sm:hidden">
             <%= if @pagination.page_number > 1 do %>
               <button
@@ -98,7 +98,7 @@ defmodule ClaperWeb.AdminLive.TableComponent do
                 phx-click="paginate"
                 phx-value-page={@pagination.page_number - 1}
                 phx-target={@myself}
-                class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-base-100 hover:bg-gray-50"
               >
                 Previous
               </button>
@@ -114,7 +114,7 @@ defmodule ClaperWeb.AdminLive.TableComponent do
                 phx-click="paginate"
                 phx-value-page={@pagination.page_number + 1}
                 phx-target={@myself}
-                class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+                class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-base-100 hover:bg-gray-50"
               >
                 Next
               </button>
@@ -152,7 +152,7 @@ defmodule ClaperWeb.AdminLive.TableComponent do
                     phx-click="paginate"
                     phx-value-page={@pagination.page_number - 1}
                     phx-target={@myself}
-                    class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
+                    class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-base-100 text-sm font-medium text-gray-500 hover:bg-gray-50"
                   >
                     <span class="sr-only">Previous</span>
                     <i class="fas fa-chevron-left"></i>
@@ -166,7 +166,7 @@ defmodule ClaperWeb.AdminLive.TableComponent do
 
                 <%= for page <- get_page_range(@pagination) do %>
                   <%= if page == @pagination.page_number do %>
-                    <span class="relative inline-flex items-center px-4 py-2 border border-indigo-500 bg-indigo-50 text-sm font-medium text-indigo-600">
+                    <span class="relative inline-flex items-center px-4 py-2 border border-primary-500 bg-primary-50 text-sm font-medium text-primary-600">
                       {page}
                     </span>
                   <% else %>
@@ -175,7 +175,7 @@ defmodule ClaperWeb.AdminLive.TableComponent do
                       phx-click="paginate"
                       phx-value-page={page}
                       phx-target={@myself}
-                      class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+                      class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-base-100 text-sm font-medium text-gray-700 hover:bg-gray-50"
                     >
                       {page}
                     </button>
@@ -188,7 +188,7 @@ defmodule ClaperWeb.AdminLive.TableComponent do
                     phx-click="paginate"
                     phx-value-page={@pagination.page_number + 1}
                     phx-target={@myself}
-                    class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
+                    class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-base-100 text-sm font-medium text-gray-500 hover:bg-gray-50"
                   >
                     <span class="sr-only">Next</span>
                     <i class="fas fa-chevron-right"></i>

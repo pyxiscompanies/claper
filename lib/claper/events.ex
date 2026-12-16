@@ -751,6 +751,7 @@ defmodule Claper.Events do
                 {:ok, imported} =
                   Claper.WordClouds.create_word_cloud(%{
                     title: word_cloud.title,
+                    display: word_cloud.display,
                     position: word_cloud.position,
                     enabled: false,
                     show_results: word_cloud.show_results,

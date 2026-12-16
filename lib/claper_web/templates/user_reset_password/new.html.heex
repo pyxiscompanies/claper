@@ -1,16 +1,11 @@
 <div>
-  <div class="relative min-h-screen grid bg-black">
+  <div class="relative min-h-screen grid bg-[#FAF7F2]">
     <div class="flex min-h-screen flex-col md:flex-row items-stretch">
-      <div
-        class="hidden md:flex md:w-1/2 xl:w-3/5 flex-auto items-end justify-start overflow-hidden bg-cover bg-center p-10 text-white relative"
-        style="background-image: url(/images/client-login.jpg);"
-      >
-        <div class="absolute inset-0 bg-gradient-to-br from-black via-black/55 to-primary-900/70">
-        </div>
+      <div class="hidden md:flex md:w-1/2 xl:w-3/5 flex-auto items-end justify-start overflow-hidden bg-[#16181D] p-10 text-[#FAF7F2] relative">
         <div class="relative z-10 max-w-2xl space-y-8">
           <img
-            src="/images/wph/lockup-horizontal--paper.svg"
-            class="h-16 w-auto max-w-full lg:h-20"
+            src="/images/wph/lockup-stacked--paper.svg"
+            class="h-32 w-auto max-w-full lg:h-40"
             alt="Wake Pray Hustle"
           />
 
@@ -26,19 +21,19 @@
             <div class="text-center md:text-left">
               <a href="/" class="inline-flex items-center">
                 <img
-                  src="/images/wph/lockup-horizontal--paper.svg"
+                  src="/images/wph/lockup-horizontal--ink.svg"
                   class="h-10 w-auto"
                   alt="Wake Pray Hustle"
                 />
               </a>
 
-              <p class="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-primary-300">
+              <p class="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-primary-500">
                 {gettext("Forgot password")}
               </p>
-              <h2 class="mt-4 text-4xl font-bold text-white lg:text-5xl">
+              <h2 class="mt-4 text-4xl font-bold text-[#16181D] lg:text-5xl">
                 {gettext("Reset your password")}
               </h2>
-              <p class="mt-4 text-base leading-7 text-gray-300">
+              <p class="mt-4 text-base leading-7 text-[#544022]">
                 {gettext("Enter your email address and we'll send reset instructions right away.")}
               </p>
             </div>
@@ -54,8 +49,8 @@
               <ClaperWeb.Component.Input.email
                 form={f}
                 key={:email}
-                labelClass="text-white"
-                fieldClass="bg-gray-900/80 text-white border border-white/10"
+                labelClass="text-[#16181D]"
+                fieldClass="bg-[#FFFDF9] text-[#16181D] border border-[#E2DCD1]"
                 name={gettext("Email")}
                 placeholder={gettext("you@example.com")}
                 autofocus="true"
@@ -69,23 +64,23 @@
               </div>
             </.form>
 
-            <div class="space-y-4 border-t border-white/10 pt-6 text-center md:text-left">
-              <p class="text-sm text-gray-300">
+            <div class="space-y-4 border-t border-[#E2DCD1] pt-6 text-center md:text-left">
+              <p class="text-sm text-[#544022]">
                 {gettext("Remembered it?")}
                 {" "}
                 {link(gettext("Back to log in"),
                   to: ~p"/users/log_in",
-                  class: "font-semibold text-primary-300 transition hover:text-primary-200"
+                  class: "font-semibold text-primary-500 transition hover:text-primary-600"
                 )}
               </p>
 
               <%= if Application.get_env(:claper, :enable_account_creation) do %>
-                <p class="text-sm text-gray-300">
+                <p class="text-sm text-[#544022]">
                   {gettext("Still new here?")}
                   {" "}
                   {link(gettext("Create account"),
                     to: ~p"/users/register",
-                    class: "font-semibold text-primary-300 transition hover:text-primary-200"
+                    class: "font-semibold text-primary-500 transition hover:text-primary-600"
                   )}
                 </p>
               <% end %>

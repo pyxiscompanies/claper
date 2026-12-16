@@ -1,3 +1,6 @@
+
+@font-face { font-family: "Maven Pro"; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/MavenPro/MavenPro-500.woff2') format('woff2'); }
+@font-face { font-family: "Maven Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/MavenPro/MavenPro-600.woff2') format('woff2'); }
 @plugin "daisyui/theme" {
   name: "claper";
   default: true;
@@ -5,26 +8,26 @@
   color-scheme: light;
 
   /* Map custom colors to DaisyUI semantic tokens */
-  --color-primary: #8611ed;           /* primary-500 */
-  --color-primary-content: #ffffff;
-  --color-secondary: #140553;         /* secondary-500 */
-  --color-secondary-content: #ffffff;
-  --color-accent: #507DAA;            /* neutral-500 */
-  --color-accent-content: #ffffff;
-  --color-neutral: #374151;           /* gray-700 */
-  --color-neutral-content: #ffffff;
-  --color-base-100: #ffffff;
-  --color-base-200: #f9fafb;          /* gray-50 */
-  --color-base-300: #e5e7eb;          /* gray-200 */
-  --color-base-content: #1f2937;      /* gray-800 */
-  --color-info: #79bfe2;
-  --color-info-content: #0e3649;
-  --color-success: #10B981;           /* supporting-green-500 */
-  --color-success-content: #064E3B;   /* supporting-green-900 */
-  --color-warning: #F59E0B;           /* supporting-yellow-500 */
-  --color-warning-content: #78350F;   /* supporting-yellow-900 */
-  --color-error: #E12D39;             /* supporting-red-500 */
-  --color-error-content: #ffffff;
+  --color-primary: #7E6236;           /* primary-500 */
+  --color-primary-content: #FAF7F2;
+  --color-secondary: #16181D;         /* secondary-500 */
+  --color-secondary-content: #FAF7F2;
+  --color-accent: #7E6236;            /* neutral-500 */
+  --color-accent-content: #FAF7F2;
+  --color-neutral: #16181D;           /* gray-700 */
+  --color-neutral-content: #FAF7F2;
+  --color-base-100: #FFFDF9;
+  --color-base-200: #FAF7F2;          /* gray-50 */
+  --color-base-300: #E2DCD1;          /* gray-200 */
+  --color-base-content: #16181D;      /* gray-800 */
+  --color-info: #7E6236;
+  --color-info-content: #FAF7F2;
+  --color-success: #544022;           /* supporting-green-500 */
+  --color-success-content: #FAF7F2;   /* supporting-green-900 */
+  --color-warning: #544022;           /* supporting-yellow-500 */
+  --color-warning-content: #FAF7F2;   /* supporting-yellow-900 */
+  --color-error: #9C4141;             /* supporting-red-500 */
+  --color-error-content: #FAF7F2;
 
   /* Border radius (preserve from admin.css) */
   --radius-selector: 1rem;
@@ -39,7 +42,7 @@
 
 @theme {
   /* Preserve custom CSS variables for non-DaisyUI usage */
-  --font-display: "Montserrat", sans-serif;
+  --font-display: "Maven Pro", sans-serif;
   --font-family-sans: "Roboto", sans-serif;
   --font-family-serif: "Merriweather", serif;
 
@@ -62,40 +65,40 @@
   --text-small-body: 14px;
 
   /* Primary Colors - Claper Purple (from old theme.css) */
-  --color-primary-50: #f3defa;
-  --color-primary-100: #e8bef5;
-  --color-primary-200: #d08def;
-  --color-primary-300: #b85ce9;
-  --color-primary-400: #9f2be3;
-  --color-primary-500: #8611ed;
-  --color-primary-600: #6b0dbe;
-  --color-primary-700: #500a8e;
-  --color-primary-800: #35065f;
-  --color-primary-900: #1a032f;
+  --color-primary-50: #FAF7F2;
+  --color-primary-100: #F2EBDF;
+  --color-primary-200: #E2DCD1;
+  --color-primary-300: #C4A374;
+  --color-primary-400: #A5834F;
+  --color-primary-500: #7E6236;
+  --color-primary-600: #544022;
+  --color-primary-700: #544022;
+  --color-primary-800: #544022;
+  --color-primary-900: #16181D;
 
   /* Secondary Colors - Navy Purple (from old theme.css) */
-  --color-secondary-50: #e8e6f0;
-  --color-secondary-100: #c5c0db;
-  --color-secondary-200: #9f97c2;
-  --color-secondary-300: #7a6ea9;
-  --color-secondary-400: #5d4f95;
-  --color-secondary-500: #140553;
-  --color-secondary-600: #100442;
-  --color-secondary-700: #0c0332;
-  --color-secondary-800: #080221;
-  --color-secondary-900: #040111;
+  --color-secondary-50: #FAF7F2;
+  --color-secondary-100: #E2DCD1;
+  --color-secondary-200: #C4A374;
+  --color-secondary-300: #A5834F;
+  --color-secondary-400: #7E6236;
+  --color-secondary-500: #16181D;
+  --color-secondary-600: #16181D;
+  --color-secondary-700: #16181D;
+  --color-secondary-800: #16181D;
+  --color-secondary-900: #16181D;
 
   /* Neutral Colors - Wedgewood (from old theme.css) */
-  --color-neutral-50: #F0F4F8;
-  --color-neutral-100: #D9E3ED;
-  --color-neutral-200: #B9CCDF;
-  --color-neutral-300: #97B3CE;
-  --color-neutral-400: #7499BE;
-  --color-neutral-500: #507DAA;
-  --color-neutral-600: #3F6388;
-  --color-neutral-700: #314D68;
-  --color-neutral-800: #253B50;
-  --color-neutral-900: #1A2938;
+  --color-neutral-50: #FAF7F2;
+  --color-neutral-100: #F2EBDF;
+  --color-neutral-200: #E2DCD1;
+  --color-neutral-300: #C4A374;
+  --color-neutral-400: #A5834F;
+  --color-neutral-500: #7E6236;
+  --color-neutral-600: #544022;
+  --color-neutral-700: #544022;
+  --color-neutral-800: #16181D;
+  --color-neutral-900: #16181D;
 
   /* Supporting Red Colors (from old theme.css) */
   --color-supporting-red-50: #FCEDEE;
@@ -103,7 +106,7 @@
   --color-supporting-red-200: #F3ABB0;
   --color-supporting-red-300: #ED8188;
   --color-supporting-red-400: #E75761;
-  --color-supporting-red-500: #E12D39;
+  --color-supporting-red-500: #9C4141;
   --color-supporting-red-600: #B4242E;
   --color-supporting-red-700: #871B22;
   --color-supporting-red-800: #5A1217;
@@ -115,11 +118,11 @@
   --color-supporting-yellow-200: #FDE68A;
   --color-supporting-yellow-300: #FCD34D;
   --color-supporting-yellow-400: #FBBF24;
-  --color-supporting-yellow-500: #F59E0B;
+  --color-supporting-yellow-500: #544022;
   --color-supporting-yellow-600: #D97706;
   --color-supporting-yellow-700: #B45309;
   --color-supporting-yellow-800: #92400E;
-  --color-supporting-yellow-900: #78350F;
+  --color-supporting-yellow-900: #FAF7F2;
 
   /* Supporting Green Colors (from old theme.css) */
   --color-supporting-green-50: #ECFDF5;
@@ -127,16 +130,17 @@
   --color-supporting-green-200: #A7F3D0;
   --color-supporting-green-300: #6EE7B7;
   --color-supporting-green-400: #34D399;
-  --color-supporting-green-500: #10B981;
+  --color-supporting-green-500: #544022;
   --color-supporting-green-600: #059669;
   --color-supporting-green-700: #047857;
   --color-supporting-green-800: #065F46;
-  --color-supporting-green-900: #064E3B;
+  --color-supporting-green-900: #FAF7F2;
 }
 
 /* Christmas palette is limited to attendee and presenter surfaces. */
 [data-theme="christmas"] {
   color-scheme: dark;
+  --font-display: "Montserrat", sans-serif;
   --button-gradient-start: #96343b;
   --button-gradient-end: #a43b42;
   --button-gradient-hover-start: #7f2931;

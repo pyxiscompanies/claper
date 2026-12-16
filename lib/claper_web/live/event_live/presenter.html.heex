@@ -30,11 +30,11 @@
     id="joinScreen"
     class={"#{if @state.join_screen_visible, do: "opacity-100 z-40", else: "opacity-0 pointer-events-none"} h-full w-full flex flex-col justify-center bg-black absolute transition-opacity"}
   >
-    <div class="h-full bg-white text-black text-center flex flex-col items-center justify-center">
+    <div class="h-full bg-[#021A0A] text-[#F8F4E9] text-center flex flex-col items-center justify-center">
       <img
-        src="/images/wph/lockup-horizontal--ink.svg"
+        src="/images/wph/lockup-horizontal--paper.svg"
         alt="Wake Pray Hustle"
-        class="mb-8 h-12 w-auto"
+        class="mb-10 h-16 w-auto lg:h-24"
       />
       <span class="font-semibold mb-10 sm:text-3xl md:text-4xl lg:text-6xl">
         {gettext("Scan to interact in real-time")}
@@ -119,18 +119,24 @@
         </h2>
       </header>
 
-      <div
-        :if={@current_word_cloud.display == "wall"}
-        id="answer-wall"
-        class="grid min-h-0 flex-1 grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 xl:grid-cols-4 auto-rows-fr"
-      >
+      <div :if={@current_word_cloud.display == "wall"} class="flex min-h-0 flex-1 flex-col">
         <div
-          :for={answer <- @wall_answers}
-          class="answer-card flex items-center justify-center rounded-xl border border-[#D5B56D] bg-[#0D3520] p-3 text-center font-semibold leading-tight text-white [overflow-wrap:anywhere]"
-          style={"font-size: #{cond do length(@wall_answers) <= 6 -> "2.6rem"; length(@wall_answers) <= 12 -> "2rem"; true -> "1.5rem" end}"}
+          id="answer-wall"
+          phx-hook="AnswerWall"
+          class="min-h-0 flex-1 overflow-y-auto"
+          data-more-label={gettext("and %{count} more", count: "{count}")}
         >
-          {answer.content}
+          <div data-wall-grid class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+            <div
+              :for={answer <- @wall_answers}
+              class="answer-card flex items-center justify-center rounded-xl border border-[#D5B56D] bg-[#0D3520] p-3 text-center font-semibold leading-tight text-white [overflow-wrap:anywhere]"
+              style={"font-size: #{cond do length(@wall_answers) <= 6 -> "2.6rem"; length(@wall_answers) <= 12 -> "2rem"; length(@wall_answers) <= 24 -> "1.5rem"; true -> "1.15rem" end}"}
+            >
+              {answer.content}
+            </div>
+          </div>
         </div>
+        <p data-wall-more class="hidden pt-2 text-center text-white" aria-live="polite"></p>
       </div>
 
       <ClaperWeb.Component.WordCloud.cloud

@@ -360,7 +360,7 @@ defmodule Claper.WordCloudsTest do
   end
 
   describe "hidden words" do
-    test "visible answers are newest first, limited to 24, and exclude hidden keys" do
+    test "visible answers include early submissions and exclude hidden keys" do
       {wall, event_uuid} = open_word_cloud(%{display: "wall"})
 
       for number <- 1..26 do
@@ -375,9 +375,28 @@ defmodule Claper.WordCloudsTest do
 
       {:ok, wall} = WordClouds.hide_word(event_uuid, wall, "answer 26")
       answers = WordClouds.list_visible_answers(wall)
-      assert length(answers) == 24
+      assert length(answers) == 25
       assert hd(answers).content == "Answer 25"
-      assert List.last(answers).content == "Answer 2"
+      assert List.last(answers).content == "Answer 1"
+    end
+
+    test "hidden answers no longer use the attendee's submission limit" do
+      {wall, event_uuid} = open_word_cloud(%{display: "wall", max_entries: 1})
+      assert {:ok, _} = WordClouds.submit_entry(event_uuid, wall, "a", "First answer")
+      assert {:ok, wall} = WordClouds.hide_word(event_uuid, wall, "first answer")
+      assert {:ok, _} = WordClouds.submit_entry(event_uuid, wall, "a", "Another answer")
+    end
+
+    test "wall cleaning cannot turn an invisible-character bypass into profanity" do
+      {wall, event_uuid} = open_word_cloud(%{display: "wall"})
+
+      for {character, index} <-
+            Enum.with_index(["\u180E", "\u2061", "\u2062", "\u2063", "\u2064"]) do
+        assert {:error, changeset} =
+                 WordClouds.submit_entry(event_uuid, wall, "a#{index}", "sh#{character}it")
+
+        assert changeset.errors[:content]
+      end
     end
 
     test "a hidden word leaves the cloud but its entries stay stored" do

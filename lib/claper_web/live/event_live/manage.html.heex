@@ -3,7 +3,7 @@
   phx-hook="Manager"
   data-max-page={@event.presentation_file.length}
   data-current-page={@state.position}
-  class="h-screen flex flex-col overflow-hidden bg-gray-50"
+  class="h-screen flex flex-col overflow-hidden bg-base-200"
 >
   <!-- Settings Modal (Mobile) -->
   <div
@@ -215,7 +215,7 @@
                 href={~p"/e/#{@event.code}/manage/add/transcription"}
                 class="group flex select-none rounded-xl p-3 w-full hover:bg-gray-200 cursor-pointer"
               >
-                <div class="flex h-12 w-12 flex-none text-white items-center justify-center rounded-lg bg-linear-to-br from-primary-500 to-secondary-500">
+                <div class="flex h-12 w-12 flex-none text-white items-center justify-center rounded-lg bg-primary">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
@@ -244,7 +244,7 @@
                 class="flex select-none rounded-xl p-3 w-full opacity-50 cursor-not-allowed"
                 aria-disabled="true"
               >
-                <div class="flex h-12 w-12 flex-none text-white items-center justify-center rounded-lg bg-linear-to-br from-primary-500 to-secondary-500">
+                <div class="flex h-12 w-12 flex-none text-white items-center justify-center rounded-lg bg-primary">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
@@ -402,7 +402,7 @@
                   <button
                     phx-click="import"
                     phx-value-event={event.uuid}
-                    class="bg-blue-500 text-white flex gap-x-2 items-center px-2 py-1 rounded-md"
+                    class="bg-primary text-primary-content flex gap-x-2 items-center px-2 py-1 rounded-md"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -433,7 +433,7 @@
   </div>
   
 <!-- Header Bar -->
-  <header class="flex-shrink-0 flex items-center justify-between px-4 lg:px-8 py-5 bg-white">
+  <header class="flex-shrink-0 flex items-center justify-between px-4 lg:px-8 py-5 bg-base-200">
     <!-- Left: Back button, Title, and Code Badge -->
     <div class="flex items-center gap-x-2">
       <a
@@ -465,12 +465,12 @@
     </div>
     
 <!-- Center: Logo -->
-    <div class="hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 bg-white rounded-full p-2">
+    <div class="hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2">
       <img src="/images/wph/lockup-horizontal--ink.svg" alt="Wake Pray Hustle" class="h-8" />
     </div>
     
 <!-- Right: Action Buttons -->
-    <div class="bg-white p-1 rounded-full shadow-lg flex items-center gap-x-2">
+    <div class="bg-base-100 p-1 rounded-full shadow-lg flex items-center gap-x-2">
       <button
         phx-hook="OpenPresenter"
         id={"openPresenter-#{@event.uuid}"}
@@ -563,7 +563,7 @@
     <!-- Left Sidebar - Slide Thumbnails -->
     <aside
       :if={@event.presentation_file.length > 0 and not @missing_slide_thumbnails}
-      class="hidden lg:flex w-56 flex-shrink-0 bg-white overflow-hidden"
+      class="hidden lg:flex w-56 flex-shrink-0 bg-base-100 overflow-hidden"
     >
       <.live_component
         id="slide-sidebar"
@@ -575,7 +575,7 @@
     </aside>
     
 <!-- Center Content -->
-    <main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-white">
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-base-100">
       <!-- Slide Preview (only if presentation has slides) -->
       <div :if={@event.presentation_file.length > 0} class="flex-shrink-0 h-2/5">
         <.live_component
@@ -622,7 +622,7 @@
     </main>
     
 <!-- Right Sidebar - Settings -->
-    <aside class="hidden xl:flex w-80 flex-shrink-0 flex-col overflow-hidden bg-white">
+    <aside class="hidden xl:flex w-80 flex-shrink-0 flex-col overflow-hidden bg-base-100">
       <div class="flex-1 overflow-y-auto">
         <.live_component
           id="settings-pane"

@@ -1192,6 +1192,12 @@ defmodule ClaperWeb.EventLive.Show do
   # Only the presenter's visibility setting controls whether results reach the attendee.
   defp assign_visible_words(
          socket,
+         %WordClouds.WordCloud{show_results: true, display: "wall"} = wall
+       ),
+       do: assign(socket, :word_cloud_words, WordClouds.list_visible_answers(wall))
+
+  defp assign_visible_words(
+         socket,
          %WordClouds.WordCloud{show_results: true} = word_cloud
        ),
        do: assign(socket, :word_cloud_words, WordClouds.list_words(word_cloud))

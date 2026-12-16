@@ -44,7 +44,7 @@
 
       <aside
         id="side-menu"
-        class="fixed inset-y-0 left-0 z-[60] hidden w-64 flex-col rounded-r-2xl bg-white px-4 text-gray-900 shadow-2xl animate__faster"
+        class="fixed inset-y-0 left-0 z-[60] hidden w-64 flex-col rounded-r-2xl bg-[#FAF7F2] px-4 text-[#16181D] shadow-2xl animate__faster"
       >
         <img
           src="/images/wph/lockup-horizontal--ink.svg"
@@ -53,13 +53,13 @@
         />
         <span class="text-xl font-bold">{@event.name}</span>
         <a
-          class="mt-5 flex items-center rounded-lg bg-gray-200 px-3 py-2"
+          class="mt-5 flex items-center rounded-lg bg-[#F2EBDF] px-3 py-2"
           href={~p"/?disconnected_from=#{@event.uuid}"}
         >
           <img src="/images/icons/exit-outline.svg" class="mr-3 h-5" />
           <span>{gettext("Leave")}</span>
         </a>
-        <div class="mt-auto pb-6 text-xs text-gray-600">
+        <div class="mt-6 pb-6 text-xs leading-5 text-[#544022]">
           <a class="underline" href="https://github.com/pyxiscompanies/claper">
             {gettext("Source code")}
           </a>
@@ -137,16 +137,16 @@
           <button
             type="button"
             phx-click={toggle_side_menu()}
-            class="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full bg-primary-500 px-4 text-sm font-bold uppercase text-white shadow-lg shadow-primary-900/30"
+            class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary-500 px-3 text-sm font-bold uppercase text-white shadow-lg shadow-primary-900/30"
           >
             <img src="/images/icons/menu-outline.svg" class="h-5 w-5 shrink-0" />
-            <span class="truncate">#{@event.code}</span>
+            <span class="whitespace-nowrap">#{@event.code}</span>
           </button>
 
           <img
-            src="/images/wph/lockup-horizontal--paper.svg"
+            src="/images/wph/mark-primary--paper.svg"
             alt="Wake Pray Hustle"
-            class="h-6 w-auto min-w-0"
+            class="h-7 w-7 shrink-0"
           />
           <div class="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 pr-1 text-sm font-semibold tabular-nums text-white">
             <img src="/images/icons/online-users.svg" class="h-5 w-5" />

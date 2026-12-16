@@ -3,7 +3,9 @@ defmodule ClaperWeb.PageControllerTest do
 
   test "GET /", %{conn: conn} do
     conn = get(conn, "/")
-    assert html_response(conn, 200) =~ "About"
+    html = html_response(conn, 200)
+    assert html =~ "Wake Pray Hustle"
+    refute html =~ "get.claper.co"
   end
 
   test "join pages cannot be framed by other origins", %{conn: conn} do

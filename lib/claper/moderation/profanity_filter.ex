@@ -4,7 +4,7 @@ defmodule Claper.Moderation.ProfanityNormalizer do
   def normalize(text, leet \\ true) do
     text
     |> String.replace(
-      ~r/[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}\x{2066}-\x{2069}\x{FEFF}\x{00AD}]/u,
+      ~r/[\x{180E}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{2066}-\x{2069}\x{FEFF}\x{00AD}]/u,
       ""
     )
     |> String.downcase()

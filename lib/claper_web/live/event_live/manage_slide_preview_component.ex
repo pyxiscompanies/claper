@@ -22,13 +22,13 @@ defmodule ClaperWeb.EventLive.ManageSlidePreviewComponent do
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="icon icon-tabler icons-tabler-outline icon-tabler-eye shrink-0 text-[#140553]"
+            class="icon icon-tabler icons-tabler-outline icon-tabler-eye shrink-0 text-[#16181D]"
           >
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
             <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
             <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
           </svg>
-          <span class="font-bold text-sm text-[#140553]">{gettext("Preview")}</span>
+          <span class="font-bold text-sm text-[#16181D]">{gettext("Preview")}</span>
         </div>
         <div class="flex items-center gap-x-2 bg-gray-100 rounded-full px-4 py-2 text-sm text-secondary-500">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="none">

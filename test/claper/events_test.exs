@@ -713,6 +713,7 @@ defmodule Claper.EventsTest do
       word_cloud =
         word_cloud_fixture(%{
           presentation_file: from_presentation_file,
+          display: "wall",
           max_entries: 2,
           show_results: false
         })
@@ -725,6 +726,7 @@ defmodule Claper.EventsTest do
       assert [imported] = Claper.WordClouds.list_word_clouds(to_presentation_file.id)
       assert imported.title == word_cloud.title
       assert imported.max_entries == 2
+      assert imported.display == "wall"
       refute imported.show_results
       assert imported.hidden_words == []
       assert Claper.WordClouds.list_entries(imported.id) == []
