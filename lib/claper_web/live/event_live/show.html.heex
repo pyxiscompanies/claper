@@ -15,7 +15,7 @@
   <% captions_visible? =
     @transcription_config && @transcription_config.enabled &&
       @transcription_config.visibility in ["both", "attendee"] %>
-  <div class="h-[100dvh] overflow-hidden bg-[#0B2A1C] lg:bg-[#021A0A]">
+  <div data-theme="christmas" class="h-[100dvh] overflow-hidden bg-[#0B2A1C] lg:bg-[#021A0A]">
     <main
       id="attendee-room"
       class={[
@@ -361,8 +361,8 @@
           id="chat-feed"
           class={[
             "h-full space-y-3 overflow-y-auto overscroll-contain px-4 pt-4",
-            @state.message_reaction_enabled && "pb-40",
-            !@state.message_reaction_enabled && "pb-24"
+            @state.message_reaction_enabled && "pb-44",
+            !@state.message_reaction_enabled && "pb-32"
           ]}
           data-room-reactions={to_string(@state.message_reaction_enabled)}
           phx-update="stream"
@@ -559,7 +559,7 @@
     </main>
   </div>
 <% else %>
-  <div class="ticket-stage">
+  <div data-theme="christmas" class="ticket-stage">
     <div class="ticket" id="waiting-ticket" phx-hook="TicketTilt">
       <div class="texture"></div>
       <div class="glare"></div>

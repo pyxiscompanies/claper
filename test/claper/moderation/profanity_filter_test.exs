@@ -53,6 +53,70 @@ defmodule Claper.Moderation.ProfanityFilterTest do
     end
   end
 
+  test "handles invisible characters, symbols and separator boundaries" do
+    for invisible <- ["\u200B", "\u200C", "\u200D", "\u2060", "\uFEFF", "\u00AD"] do
+      assert ProfanityFilter.profane?("f#{invisible}uck")
+    end
+
+    for text <- ["hello 🖕", "🖕🖕", "ass1", "ass@church.org"] do
+      assert ProfanityFilter.profane?(text), text
+    end
+
+    for text <- [
+          "assassin",
+          "cocktail",
+          "shiitake",
+          "Sussex",
+          "therapist",
+          "button",
+          "Matthew 26:52-54"
+        ] do
+      refute ProfanityFilter.profane?(text), text
+    end
+  end
+
+  test "allows ordinary words without hiding other profanity" do
+    for text <- [
+          "trio",
+          "TRIO",
+          "martillo",
+          "asno",
+          "We are a trio",
+          "concha",
+          "heroína",
+          "infierno",
+          "hardcore"
+        ] do
+      refute ProfanityFilter.profane?(text), text
+    end
+
+    for word <- File.stream!("priv/profanity/allow.txt"),
+        word = String.trim(word),
+        word != "" and not String.starts_with?(word, "#") do
+      refute ProfanityFilter.profane?(word), word
+      refute ProfanityFilter.profane?(String.upcase(word)), word
+    end
+
+    assert ProfanityFilter.profane?("trio ass")
+
+    # Deliberately NOT allowed for a youth audience (removed from Codex's first allow list).
+    for text <- ["skeet", "twinkie", "pis", "xx", "maciza", "escort"] do
+      assert ProfanityFilter.profane?(text), text
+    end
+  end
+
+  test "form responses handle nil and recursively check nested values" do
+    attrs = %{response: nil, form_id: 1, attendee_identifier: "a"}
+    changeset = FormSubmit.changeset(%FormSubmit{response: %{old: "answer"}}, attrs)
+    refute changeset.valid?
+    assert changeset.errors[:response]
+
+    for response <- [%{answer: ["hello", %{nested: "ass"}]}, %{answer: %{nested: ["ass"]}}] do
+      changeset = FormSubmit.changeset(%FormSubmit{}, %{attrs | response: response})
+      assert {"Let's keep it clean. Please try different words.", _} = changeset.errors[:response]
+    end
+  end
+
   test "attendee posts, nicknames, replies, cloud entries and form responses reject profanity" do
     for {field, changeset} <- [
           body: Post.attendee_changeset(%Post{}, %{body: "ass"}),

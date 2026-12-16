@@ -17,11 +17,11 @@
 }
 
 @utility btn-gradient {
-  background: linear-gradient(to bottom right, #96343b, #a43b42);
+  background: linear-gradient(to bottom right, var(--button-gradient-start, #06b6d4), var(--button-gradient-end, #8611ed));
   border: none;
   color: white;
   &:hover {
-    background: linear-gradient(to bottom right, #7f2931, #96343b);
+    background: linear-gradient(to bottom right, var(--button-gradient-hover-start, #0891b2), var(--button-gradient-hover-end, #6b0dbe));
   }
 }
 
@@ -156,11 +156,11 @@
   }
 
   #chat-feed {
-    padding-bottom: 6rem;
+    padding-bottom: 8rem;
   }
 
   #chat-feed[data-room-reactions="true"] {
-    padding-bottom: 10rem;
+    padding-bottom: 11rem;
   }
 
   #room-composer textarea {

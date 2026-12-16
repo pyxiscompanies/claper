@@ -1,0 +1,17 @@
+# Whole words that are never treated as profane, even though en.txt or es.txt lists them.
+# Kept deliberately short: this deployment serves youth (12-18), so a false positive (they retype)
+# costs less than a false negative on the shared TV. Reviewed 2026-12-15.
+# A group of three people.
+trio
+# Spanish: hammer.
+martillo
+# Spanish: donkey.
+asno
+# Spanish: shell; also a common sweet bread (pan dulce).
+concha
+# Spanish: heroine ("mi mamá es mi heroína").
+heroína
+# Spanish: hell, common in religious discussion.
+infierno
+# Common description of intense sports, music or games.
+hardcore

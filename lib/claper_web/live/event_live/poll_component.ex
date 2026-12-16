@@ -82,12 +82,12 @@ defmodule ClaperWeb.EventLive.PollComponent do
                 <%= if (length @current_poll_vote) > 0 do %>
                   <% voted = Enum.any?(@current_poll_vote, &(&1.poll_opt_id == opt.id)) %>
                   <div class={[
-                    "relative flex shrink-0 items-center justify-between overflow-hidden rounded-xl border bg-gray-800 px-3 py-2 text-sm font-semibold text-white",
-                    voted && "border-primary-400",
-                    !voted && "border-gray-700"
+                    "relative flex shrink-0 items-center justify-between overflow-hidden rounded-xl border px-3 py-2 text-sm font-semibold text-white",
+                    voted && "border-[#E2C07A] bg-[#514a30]",
+                    !voted && "border-gray-700 bg-gray-800"
                   ]}>
                     <div
-                      style={"width: #{if @show_results, do: opt.percentage, else: 0}%; background-color: #{Enum.at(["#E2C07A40", "#B8454B40", "#B9D4C040", "#F8F4E940"], rem(idx, 4))};"}
+                      style={"width: #{if @show_results, do: opt.percentage, else: 0}%; background-color: #{Enum.at(["#E2C07A99", "#B9D4C099"], rem(idx, 2))};"}
                       class={[
                         "absolute inset-y-0 left-0 rounded-lg transition-all duration-700"
                       ]}
@@ -111,9 +111,12 @@ defmodule ClaperWeb.EventLive.PollComponent do
                         >
                         </span>
                       </span>
-                      <span class="min-w-0 flex-1 pr-2">{opt.content}</span>
+                      <span class="min-w-0 flex-1 rounded bg-black/80 px-1">{opt.content}</span>
                     </div>
-                    <span :if={@show_results} class="z-10 shrink-0 text-xs font-bold text-white">
+                    <span
+                      :if={@show_results}
+                      class="z-10 shrink-0 rounded bg-black/80 px-1 text-xs font-bold text-white"
+                    >
                       {opt.percentage}% ({opt.vote_count})
                     </span>
                   </div>
@@ -132,7 +135,7 @@ defmodule ClaperWeb.EventLive.PollComponent do
                     ]}
                   >
                     <div
-                      style={"width: #{if @show_results, do: opt.percentage, else: 0}%; background-color: #{Enum.at(["#E2C07A40", "#B8454B40", "#B9D4C040", "#F8F4E940"], rem(idx, 4))};"}
+                      style={"width: #{if @show_results, do: opt.percentage, else: 0}%; background-color: #{Enum.at(["#E2C07A99", "#B9D4C099"], rem(idx, 2))};"}
                       class="absolute inset-y-0 left-0 rounded-lg transition-all duration-700"
                     >
                     </div>
@@ -154,9 +157,12 @@ defmodule ClaperWeb.EventLive.PollComponent do
                         >
                         </span>
                       </span>
-                      <span class="min-w-0 flex-1 pr-2">{opt.content}</span>
+                      <span class="min-w-0 flex-1 rounded bg-black/80 px-1">{opt.content}</span>
                     </div>
-                    <span :if={@show_results} class="z-10 shrink-0 text-xs font-bold text-white">
+                    <span
+                      :if={@show_results}
+                      class="z-10 shrink-0 rounded bg-black/80 px-1 text-xs font-bold text-white"
+                    >
                       {opt.percentage}% ({opt.vote_count})
                     </span>
                   </button>

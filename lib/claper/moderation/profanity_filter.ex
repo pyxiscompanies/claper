@@ -1,12 +1,19 @@
 defmodule Claper.Moderation.ProfanityNormalizer do
   @moduledoc false
 
-  def normalize(text) do
+  def normalize(text, leet \\ true) do
     text
+    |> String.replace(~r/[\x{200B}\x{200C}\x{200D}\x{2060}\x{FEFF}\x{00AD}]/u, "")
     |> String.downcase()
     |> :unicode.characters_to_nfkd_binary()
     |> String.replace(~r/\p{M}+/u, "")
-    |> String.replace(~r/[013457@$]/, fn char ->
+    |> map_leet(leet)
+  end
+
+  defp map_leet(text, false), do: text
+
+  defp map_leet(text, true) do
+    String.replace(text, ~r/[013457@$]/, fn char ->
       %{
         "0" => "o",
         "1" => "i",
@@ -30,9 +37,21 @@ defmodule Claper.Moderation.ProfanityFilter do
              do: Path.expand("../../../priv/profanity/#{file}", __DIR__)
   for path <- @paths, do: @external_resource(path)
 
+  @allow_path Path.expand("../../../priv/profanity/allow.txt", __DIR__)
+  @external_resource @allow_path
+  @allow_terms @allow_path
+               |> File.read!()
+               |> String.split("\n", trim: true)
+               |> Enum.reject(&String.starts_with?(&1, "#"))
+               |> Enum.map(&Claper.Moderation.ProfanityNormalizer.normalize/1)
+               |> MapSet.new()
   @terms @paths
          |> Enum.flat_map(&(File.read!(&1) |> String.split("\n", trim: true)))
          |> Enum.map(&Claper.Moderation.ProfanityNormalizer.normalize/1)
+         |> Enum.reject(&MapSet.member?(@allow_terms, &1))
+  @raw_terms @paths
+             |> Enum.flat_map(&(File.read!(&1) |> String.split("\n", trim: true)))
+             |> Enum.reject(&Regex.match?(~r/[\p{L}\p{N}]/u, &1))
   @wildcard_terms @terms
                   |> Enum.filter(&Regex.match?(~r/\A[a-z]+\z/, &1))
                   |> Enum.flat_map(fn term ->
@@ -58,15 +77,18 @@ defmodule Claper.Moderation.ProfanityFilter do
 
   def profane?(text) when is_binary(text) do
     normalized = Claper.Moderation.ProfanityNormalizer.normalize(text)
+    separated = Claper.Moderation.ProfanityNormalizer.normalize(text, false)
+    separated = String.replace(separated, ~r/[^\p{L}]+/u, " ")
 
-    Enum.any?([normalized, join_spelled_words(normalized)], fn candidate ->
-      Enum.any?(
-        [candidate, collapse_runs(candidate, 1), collapse_runs(candidate, 2)],
-        fn variant ->
-          Regex.match?(@matcher, variant) || wildcard_match?(variant)
-        end
-      )
-    end)
+    Enum.any?(@raw_terms, &String.contains?(text, &1)) ||
+      Enum.any?([normalized, join_spelled_words(normalized), separated], fn candidate ->
+        Enum.any?(
+          [candidate, collapse_runs(candidate, 1), collapse_runs(candidate, 2)],
+          fn variant ->
+            Regex.match?(@matcher, variant) || wildcard_match?(variant)
+          end
+        )
+      end)
   end
 
   def profane?(_), do: false
@@ -105,9 +127,17 @@ defmodule Claper.Moderation.ProfanityFilter do
     end)
   end
 
+  defp profane_response?(value) when is_binary(value), do: profane?(value)
+
+  defp profane_response?(value) when is_map(value),
+    do: Enum.any?(Map.values(value), &profane_response?/1)
+
+  defp profane_response?(value) when is_list(value), do: Enum.any?(value, &profane_response?/1)
+  defp profane_response?(_), do: false
+
   def validate_response(changeset) do
     validate_change(changeset, :response, fn _, response ->
-      if Enum.any?(Map.values(response), &profane?/1),
+      if profane_response?(response),
         do: [response: gettext("Let's keep it clean. Please try different words.")],
         else: []
     end)
