@@ -506,7 +506,7 @@ defmodule ClaperWeb.EventLive.InteractionComponentsTest do
     assert Floki.find(done_document, "[data-submitted]") != []
   end
 
-  test "answer wall offers a textarea and tracks the attendee limit" do
+  test "answer wall offers a box per remaining answer and tracks the attendee limit" do
     wall = %WordCloud{id: 7, title: "Your idea?", display: "wall", max_entries: 2}
     entry = %Entry{content: "A good idea", normalized_content: "a good idea"}
 
@@ -519,7 +519,8 @@ defmodule ClaperWeb.EventLive.InteractionComponentsTest do
       )
 
     document = Floki.parse_document!(html)
-    assert Floki.attribute(document, ~s(textarea[name="word"]), "maxlength") == ["140"]
+    assert Floki.attribute(document, ~s(textarea[name="words[]"]), "maxlength") == ["140"]
+    assert html =~ "Answer 2"
     assert html =~ "Your answers"
     assert html =~ "one more answer"
 

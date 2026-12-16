@@ -470,10 +470,66 @@ defmodule ClaperWeb.EventLive.ShowTest do
       {:ok, view, html} = live(build_conn(), ~p"/e/#{event.code}")
       assert html =~ "Elixir"
       assert html =~ "ELIXIR"
-      view |> form(~s(form[phx-submit="submit-word"]), %{word: "My answer"}) |> render_submit()
+      render_hook(view, "submit-word", %{"words" => ["My answer"]})
       refute has_element?(view, ~s(form[phx-submit="submit-word"]))
       {:ok, _} = Claper.WordClouds.hide_word(event.uuid, wall, "my answer")
       assert has_element?(view, ~s(form[phx-submit="submit-word"]))
+    end
+
+    test "wall accepts both answers together", %{
+      presentation_file: presentation_file,
+      event: event
+    } do
+      open_word_cloud(presentation_file, %{display: "wall", max_entries: 2})
+      {:ok, view, html} = live(build_conn(), ~p"/e/#{event.code}")
+      assert html =~ "Fill in the boxes, then tap Send."
+
+      assert length(
+               Floki.find(Floki.parse_document!(html), ~s(textarea[name="words[]"][rows="3"]))
+             ) == 2
+
+      assert has_element?(view, "label", "Answer 1")
+      assert has_element?(view, "label", "Answer 2")
+      render_hook(view, "submit-word", %{"words" => ["First answer", "Second answer"]})
+      assert has_element?(view, "[data-submitted]")
+      assert render(view) =~ "Your answers"
+      assert render(view) =~ "First answer"
+      assert render(view) =~ "Second answer"
+    end
+
+    test "wall labels the remaining answer", %{presentation_file: presentation_file, event: event} do
+      open_word_cloud(presentation_file, %{display: "wall", max_entries: 2})
+      {:ok, view, _} = live(build_conn(), ~p"/e/#{event.code}")
+      render_hook(view, "submit-word", %{"words" => ["First answer", ""]})
+      assert has_element?(view, "label", "Answer 2")
+      refute has_element?(view, "label", "Answer 1")
+      assert has_element?(view, ~s(textarea[name="words[]"]))
+    end
+
+    test "wall keeps rejected answers and names the invalid box", %{
+      presentation_file: presentation_file,
+      event: event
+    } do
+      open_word_cloud(presentation_file, %{display: "wall", max_entries: 2})
+      {:ok, view, _} = live(build_conn(), ~p"/e/#{event.code}")
+      html = render_hook(view, "submit-word", %{"words" => ["Good answer", "fuck"]})
+      assert html =~ "Answer 2:"
+      document = Floki.parse_document!(html)
+
+      assert document |> Floki.find(~s(textarea[name="words[]"])) |> Enum.map(&Floki.text/1) == [
+               "Good answer",
+               "fuck"
+             ]
+    end
+
+    test "single-answer wall has one box labelled Your answer", %{
+      presentation_file: presentation_file,
+      event: event
+    } do
+      open_word_cloud(presentation_file, %{display: "wall", max_entries: 1})
+      {:ok, view, _} = live(build_conn(), ~p"/e/#{event.code}")
+      assert has_element?(view, "label", "Your answer")
+      assert has_element?(view, ~s(textarea[name="words[]"][rows="4"]))
     end
 
     test "an anonymous attendee sees results before submitting and can still send a word", %{

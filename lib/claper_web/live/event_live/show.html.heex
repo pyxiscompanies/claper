@@ -231,6 +231,11 @@
                   id={"#{@current_interaction.id}-word-cloud"}
                   word_cloud={@current_interaction}
                   entries={@word_cloud_entries}
+                  rejected_answers={
+                    if @rejected_wall_id == @current_interaction.id,
+                      do: @rejected_answers,
+                      else: []
+                  }
                   words={@word_cloud_words}
                 />
               </div>

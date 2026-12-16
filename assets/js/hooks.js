@@ -1,6 +1,7 @@
 // LiveView hooks for client-side functionality
 
 import WordCloud from "./word_cloud.mjs";
+import AnswerCounter from "./answer_counter.mjs";
 
 // Flash alerts also appear in plain HTTP layouts, outside the LiveView hook lifecycle.
 const alertSelector = "[data-auto-dismiss-alert]";
@@ -265,24 +266,7 @@ const Hooks = {
     }
   },
 
-  AnswerCounter: {
-    mounted() {
-      const input = this.el.querySelector("textarea");
-      const counter = this.el.querySelector("[data-answer-count]");
-      this.updateCount = () => { counter.textContent = input.value.length; };
-      input.addEventListener("input", this.updateCount);
-      this.updateCount();
-    },
-    // Another person's answer re-renders the form and writes the server's "0" back.
-    updated() {
-      const input = this.el.querySelector("textarea");
-      const counter = this.el.querySelector("[data-answer-count]");
-      if (input && counter) counter.textContent = input.value.length;
-    },
-    destroyed() {
-      this.el.querySelector("textarea")?.removeEventListener("input", this.updateCount);
-    }
-  },
+  AnswerCounter,
   WordCloud,
 };
 

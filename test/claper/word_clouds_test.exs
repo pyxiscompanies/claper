@@ -359,6 +359,63 @@ defmodule Claper.WordCloudsTest do
     end
   end
 
+  describe "submit_entries/4" do
+    test "inserts a batch in order and broadcasts once" do
+      {wall, uuid} = open_word_cloud(%{display: "wall", max_entries: 2})
+      Event.subscribe(uuid)
+      assert {:ok, entries} = WordClouds.submit_entries(uuid, wall, "a", ["First", "Second"])
+      assert Enum.map(entries, & &1.content) == ["First", "Second"]
+      assert_received {:word_cloud_entry_added, %WordCloud{}}
+      refute_received {:word_cloud_entry_added, %WordCloud{}}
+    end
+
+    test "drops blanks and rejects an entirely blank batch" do
+      {wall, uuid} = open_word_cloud(%{display: "wall", max_entries: 2})
+      assert {:error, :empty} = WordClouds.submit_entries(uuid, wall, "a", [" ", "\n"])
+      assert {:ok, [entry]} = WordClouds.submit_entries(uuid, wall, "a", [" ", "Hello"])
+      assert entry.content == "Hello"
+    end
+
+    test "rolls back an over-limit batch" do
+      {wall, uuid} = open_word_cloud(%{display: "wall", max_entries: 2})
+      assert {:ok, _} = WordClouds.submit_entry(uuid, wall, "a", "Existing")
+
+      assert {:error, :limit_reached} =
+               WordClouds.submit_entries(uuid, wall, "a", ["First", "Second"])
+
+      assert length(WordClouds.list_entries_for(wall, "a")) == 1
+    end
+
+    test "rolls back invalid answers and preserves original box positions" do
+      for contents <- [["Good", "fuck"], [" ", "fuck"]] do
+        {wall, uuid} = open_word_cloud(%{display: "wall", max_entries: 2})
+
+        assert {:error, {:invalid, 2, changeset}} =
+                 WordClouds.submit_entries(uuid, wall, "a", contents)
+
+        assert changeset.errors[:content]
+        assert WordClouds.list_entries_for(wall, "a") == []
+      end
+    end
+
+    test "rejects normalized duplicates within the batch" do
+      {wall, uuid} = open_word_cloud(%{display: "wall", max_entries: 2})
+
+      assert {:error, {:invalid, 2, changeset}} =
+               WordClouds.submit_entries(uuid, wall, "a", ["Hello", " hello "])
+
+      assert %{content: ["has already been taken"]} = errors_on(changeset)
+      assert WordClouds.list_entries_for(wall, "a") == []
+    end
+
+    test "hidden answers free room for a batch" do
+      {wall, uuid} = open_word_cloud(%{display: "wall", max_entries: 2})
+      assert {:ok, _} = WordClouds.submit_entry(uuid, wall, "a", "Hidden")
+      assert {:ok, wall} = WordClouds.hide_word(uuid, wall, "hidden")
+      assert {:ok, [_, _]} = WordClouds.submit_entries(uuid, wall, "a", ["First", "Second"])
+    end
+  end
+
   describe "hidden words" do
     test "visible answers include early submissions and exclude hidden keys" do
       {wall, event_uuid} = open_word_cloud(%{display: "wall"})

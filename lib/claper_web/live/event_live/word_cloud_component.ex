@@ -5,6 +5,7 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
   def render(assigns) do
     assigns =
       assigns
+      |> assign_new(:rejected_answers, fn -> [] end)
       |> assign(
         :own_words,
         Enum.reject(assigns.entries, &(&1.normalized_content in assigns.word_cloud.hidden_words))
@@ -64,31 +65,42 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
           id={"#{@id}-answer-form-#{length(@entries)}"}
           phx-submit="submit-word"
           phx-hook="AnswerCounter"
-          class="mt-4 flex flex-col gap-2"
+          class="mt-2 flex flex-col gap-2"
         >
-          <label for={"#{@id}-answer"} class="text-sm font-semibold text-gray-200">
-            {gettext("Your answer")}
-          </label>
-          <textarea
-            id={"#{@id}-answer"}
-            name="word"
-            maxlength="140"
-            rows="4"
-            required
-            class="w-full resize-y rounded-lg border border-gray-500 bg-gray-800 p-3 text-base text-white"
-          ></textarea>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-sm text-gray-300" aria-live="polite">
-              <span data-answer-count>0</span> / 140
-            </span>
-            <button
-              type="submit"
-              phx-disable-with="..."
-              class="btn-gradient rounded-lg px-4 py-2 text-sm font-bold"
-            >
-              {gettext("Submit")}
-            </button>
+          <p :if={@word_cloud.max_entries > 1} class="text-sm text-gray-300">
+            {ngettext(
+              "Fill in the box, then tap Send.",
+              "Fill in the boxes, then tap Send.",
+              @remaining
+            )}
+          </p>
+          <div :for={index <- 0..(@remaining - 1)} data-answer-box>
+            <% number = length(@own_words) + index + 1 %>
+            <div class="flex items-center justify-between gap-2">
+              <label for={"#{@id}-answer-#{number}"} class="text-sm font-semibold text-gray-200">
+                {if @word_cloud.max_entries == 1,
+                  do: gettext("Your answer"),
+                  else: gettext("Answer %{index}", index: number)}
+              </label>
+              <span class="text-sm text-gray-300" aria-live="polite">
+                <span data-answer-count>0</span> / 140
+              </span>
+            </div>
+            <textarea
+              id={"#{@id}-answer-#{number}"}
+              name="words[]"
+              maxlength="140"
+              rows={if @word_cloud.max_entries == 1, do: "4", else: "3"}
+              class="block w-full resize-y rounded-lg border border-gray-500 bg-gray-800 p-2 text-base text-white"
+            >{Enum.at(@rejected_answers, index, "")}</textarea>
           </div>
+          <button
+            type="submit"
+            phx-disable-with="..."
+            class="btn-gradient self-end rounded-lg px-4 py-2 text-sm font-bold"
+          >
+            {gettext("Send")}
+          </button>
         </form>
 
         <p

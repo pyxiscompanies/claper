@@ -100,6 +100,8 @@ defmodule ClaperWeb.EventLive.Show do
       Claper.Events.record_event_activity(event)
     end
 
+    socket = assign(socket, rejected_wall_id: nil, rejected_answers: [])
+
     post_changeset = Posts.Post.changeset(%Posts.Post{}, %{})
 
     posts = list_posts(socket, event.uuid)
@@ -749,8 +751,68 @@ defmodule ClaperWeb.EventLive.Show do
   @impl true
   def handle_event(
         "submit-word",
+        %{"words" => words},
+        %{assigns: %{current_interaction: %WordClouds.WordCloud{display: "wall"} = wall}} = socket
+      )
+      when is_list(words) do
+    if Enum.all?(words, &is_binary/1) do
+      socket = assign(socket, rejected_wall_id: wall.id, rejected_answers: words)
+
+      case WordClouds.submit_entries(socket.assigns.event.uuid, wall, identity(socket), words) do
+        {:ok, _entries} ->
+          {:noreply,
+           socket
+           |> assign(rejected_wall_id: nil, rejected_answers: [])
+           |> load_current_interaction(wall, true)}
+
+        {:error, :not_an_open_word_cloud} ->
+          {:noreply, refresh_current_interaction(socket)}
+
+        {:error, :limit_reached} ->
+          SecurityAudit.observe(socket, "word_cloud", wall.id, "limit_reached")
+
+          {:noreply,
+           socket
+           |> refresh_current_interaction(true)
+           |> put_flash(
+             :error,
+             ngettext(
+               "You have already sent your answer.",
+               "You have already sent your %{count} answers.",
+               wall.max_entries
+             )
+           )}
+
+        {:error, :empty} ->
+          {:noreply, put_flash(socket, :error, gettext("Type an answer first."))}
+
+        {:error, {:invalid, position, changeset}} ->
+          message = word_rejected_message(changeset, "wall")
+
+          number =
+            Enum.count(
+              socket.assigns.word_cloud_entries,
+              &(&1.normalized_content not in wall.hidden_words)
+            ) + position
+
+          message =
+            if wall.max_entries == 1,
+              do: message,
+              else: gettext("Answer %{number}: %{message}", number: number, message: message)
+
+          {:noreply, put_flash(socket, :error, message)}
+      end
+    else
+      {:noreply, socket}
+    end
+  end
+
+  @impl true
+  def handle_event(
+        "submit-word",
         %{"word" => word},
-        %{assigns: %{current_interaction: %WordClouds.WordCloud{} = word_cloud}} = socket
+        %{assigns: %{current_interaction: %WordClouds.WordCloud{display: "cloud"} = word_cloud}} =
+          socket
       ) do
     case WordClouds.submit_entry(socket.assigns.event.uuid, word_cloud, identity(socket), word) do
       {:ok, _entry} ->
@@ -1178,7 +1240,12 @@ defmodule ClaperWeb.EventLive.Show do
     end
   end
 
-  defp load_current_interaction(socket, %WordClouds.WordCloud{} = interaction, _same_interaction) do
+  defp load_current_interaction(socket, %WordClouds.WordCloud{} = interaction, same_interaction) do
+    socket =
+      if same_interaction,
+        do: socket,
+        else: assign(socket, rejected_wall_id: nil, rejected_answers: [])
+
     socket
     |> assign(:current_interaction, interaction)
     |> assign(:word_cloud_entries, WordClouds.list_entries_for(interaction, identity(socket)))

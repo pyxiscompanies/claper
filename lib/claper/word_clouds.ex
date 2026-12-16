@@ -296,6 +296,60 @@ defmodule Claper.WordClouds do
     end
   end
 
+  @doc """
+  Submits a list of answers atomically, dropping whitespace-only boxes. Returns
+  `{:ok, entries}` in box order, `{:error, :empty}`, `{:error, :limit_reached}`,
+  `{:error, :not_an_open_word_cloud}`, or `{:error, {:invalid, position, changeset}}`.
+  Positions are one-based and include blank boxes.
+  """
+  def submit_entries(event_uuid, %WordCloud{id: id}, identity, contents) when is_list(contents) do
+    items =
+      contents
+      |> Enum.with_index(1)
+      |> Enum.reject(fn {content, _} -> String.trim(content) == "" end)
+
+    if items == [] do
+      {:error, :empty}
+    else
+      Repo.transaction(fn ->
+        word_cloud =
+          lock_open_word_cloud(event_uuid, id) || Repo.rollback(:not_an_open_word_cloud)
+
+        if count_entries_for(word_cloud, identity) + length(items) > word_cloud.max_entries do
+          Repo.rollback(:limit_reached)
+        end
+
+        entries =
+          Enum.map(items, fn {content, position} ->
+            changeset =
+              Entry.changeset(
+                %Entry{},
+                Map.merge(identity_attrs(identity), %{
+                  content: content,
+                  word_cloud_id: word_cloud.id
+                }),
+                word_cloud.display
+              )
+
+            case Repo.insert(changeset) do
+              {:ok, entry} -> entry
+              {:error, changeset} -> Repo.rollback({:invalid, position, changeset})
+            end
+          end)
+
+        {word_cloud, entries}
+      end)
+      |> case do
+        {:ok, {word_cloud, entries}} ->
+          broadcast({:ok, word_cloud, event_uuid}, :word_cloud_entry_added)
+          {:ok, entries}
+
+        error ->
+          error
+      end
+    end
+  end
+
   # The row lock serialises the submissions to one cloud, so two words sent at
   # the same moment by one attendee cannot both pass the max_entries count.
   defp lock_open_word_cloud(event_uuid, id) do

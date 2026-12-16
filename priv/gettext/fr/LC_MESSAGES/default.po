@@ -4205,3 +4205,19 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "and %{count} more"
 msgstr ""
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+msgid "Fill in the box, then tap Send."
+msgid_plural "Fill in the boxes, then tap Send."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: lib/claper_web/live/event_live/show.ex
+msgid "Type an answer first."
+msgstr ""
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen, elixir-format
+msgid "Answer %{number}: %{message}"
+msgstr ""
