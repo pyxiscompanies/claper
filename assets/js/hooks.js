@@ -265,6 +265,18 @@ const Hooks = {
     }
   },
 
+  AnswerCounter: {
+    mounted() {
+      const input = this.el.querySelector("textarea");
+      const counter = this.el.querySelector("[data-answer-count]");
+      this.updateCount = () => { counter.textContent = input.value.length; };
+      input.addEventListener("input", this.updateCount);
+      this.updateCount();
+    },
+    destroyed() {
+      this.el.querySelector("textarea")?.removeEventListener("input", this.updateCount);
+    }
+  },
   WordCloud,
 };
 

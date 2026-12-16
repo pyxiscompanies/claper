@@ -114,7 +114,22 @@
         </h2>
       </header>
 
+      <div
+        :if={@current_word_cloud.display == "wall"}
+        id="answer-wall"
+        class="grid min-h-0 flex-1 grid-cols-2 gap-3 overflow-hidden sm:grid-cols-3 xl:grid-cols-4 auto-rows-fr"
+      >
+        <div
+          :for={answer <- @wall_answers}
+          class="answer-card flex min-h-0 items-center justify-center overflow-hidden rounded-xl border border-[#D5B56D] bg-[#0D3520] p-3 text-center font-semibold leading-tight text-white [overflow-wrap:anywhere]"
+          style={"font-size: clamp(0.85rem, #{if String.length(answer.content) > 80, do: "1.3vw", else: "1.8vw"}, 2.5rem)"}
+        >
+          {answer.content}
+        </div>
+      </div>
+
       <ClaperWeb.Component.WordCloud.cloud
+        :if={@current_word_cloud.display == "cloud"}
         id={"word-cloud-#{@current_word_cloud.id}-words"}
         words={@word_cloud_words}
         text_color="#E2C07A"

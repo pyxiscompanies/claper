@@ -767,15 +767,24 @@ defmodule ClaperWeb.EventLive.Show do
          |> refresh_current_interaction(true)
          |> put_flash(
            :error,
-           ngettext(
-             "You have already sent your word.",
-             "You have already sent your %{count} words.",
-             word_cloud.max_entries
-           )
+           if word_cloud.display == "wall" do
+             ngettext(
+               "You have already sent your answer.",
+               "You have already sent your %{count} answers.",
+               word_cloud.max_entries
+             )
+           else
+             ngettext(
+               "You have already sent your word.",
+               "You have already sent your %{count} words.",
+               word_cloud.max_entries
+             )
+           end
          )}
 
       {:error, %Ecto.Changeset{} = changeset} ->
-        {:noreply, put_flash(socket, :error, word_rejected_message(changeset))}
+        {:noreply,
+         put_flash(socket, :error, word_rejected_message(changeset, word_cloud.display))}
     end
   end
 
@@ -1202,16 +1211,23 @@ defmodule ClaperWeb.EventLive.Show do
     end
   end
 
-  defp word_rejected_message(%Ecto.Changeset{errors: errors}) do
+  defp word_rejected_message(%Ecto.Changeset{errors: errors}, display) do
     case errors[:content] do
       {_message, [constraint: :unique] ++ _} ->
-        gettext("You have already sent this word.")
+        if display == "wall",
+          do: gettext("You have already sent this answer."),
+          else: gettext("You have already sent this word.")
 
       {message, [validation: :profanity]} ->
         message
 
       _ ->
-        gettext("Your word could not be added. Please type a word or a short phrase.")
+        if display == "wall",
+          do:
+            gettext(
+              "Your answer could not be added. Please enter an answer of up to 140 characters."
+            ),
+          else: gettext("Your word could not be added. Please type a word or a short phrase.")
     end
   end
 

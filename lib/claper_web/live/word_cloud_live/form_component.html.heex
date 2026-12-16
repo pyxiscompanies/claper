@@ -19,11 +19,19 @@
         autofocus
       />
 
+      <.select_field
+        form={f}
+        key={:display}
+        label={gettext("Show answers as")}
+        options={[{gettext("Word cloud"), "cloud"}, {gettext("Answer wall"), "wall"}]}
+        required
+      />
+
       <div class="w-44">
         <.select_field
           form={f}
           key={:max_entries}
-          label={gettext("Words per attendee")}
+          label={gettext("Entries per attendee")}
           options={Enum.to_list(1..5)}
           required
         />
@@ -36,7 +44,7 @@
       <.checkbox
         form={f}
         key={:show_results}
-        label={gettext("Attendees can see the word cloud on their device")}
+        label={gettext("Attendees can see the results on their device")}
       />
     </div>
 

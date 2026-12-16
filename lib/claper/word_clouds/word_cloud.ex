@@ -5,6 +5,7 @@ defmodule Claper.WordClouds.WordCloud do
   @type t :: %__MODULE__{
           id: integer(),
           title: String.t(),
+          display: String.t(),
           position: integer() | nil,
           enabled: boolean(),
           show_results: boolean(),
@@ -19,6 +20,7 @@ defmodule Claper.WordClouds.WordCloud do
   @derive {Jason.Encoder, only: [:title, :position]}
   schema "word_clouds" do
     field :title, :string
+    field :display, :string, default: "cloud"
     field :position, :integer, default: 0
     field :enabled, :boolean, default: false
     field :show_results, :boolean, default: true
@@ -37,6 +39,7 @@ defmodule Claper.WordClouds.WordCloud do
     word_cloud
     |> cast(attrs, [
       :title,
+      :display,
       :position,
       :enabled,
       :show_results,
@@ -45,10 +48,12 @@ defmodule Claper.WordClouds.WordCloud do
     ])
     |> validate_required([
       :title,
+      :display,
       :presentation_file_id,
       :position,
       :max_entries
     ])
+    |> validate_inclusion(:display, ["cloud", "wall"])
     |> validate_length(:title, max: 255, count: :codepoints)
     |> validate_number(:max_entries, greater_than_or_equal_to: 1, less_than_or_equal_to: 5)
   end

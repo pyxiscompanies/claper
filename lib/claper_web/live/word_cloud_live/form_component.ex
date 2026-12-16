@@ -46,6 +46,7 @@ defmodule ClaperWeb.WordCloudLive.FormComponent do
            socket.assigns.word_cloud,
            Map.take(word_cloud_params, [
              "title",
+             "display",
              "max_entries",
              "show_results"
            ])

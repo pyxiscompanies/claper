@@ -662,6 +662,29 @@ defmodule ClaperWeb.EventLiveTest do
       assert word_cloud.position == 0
     end
 
+    test "creates and edits an answer wall", %{conn: conn, presentation_file: presentation_file} do
+      {:ok, manage_live, _} =
+        live(conn, ~p"/e/#{presentation_file.event.code}/manage/add/word_cloud")
+
+      manage_live
+      |> form("#word-cloud-form",
+        word_cloud: %{title: "Ideas", display: "wall", max_entries: "3"}
+      )
+      |> render_submit()
+
+      assert [wall] = Claper.WordClouds.list_word_clouds(presentation_file.id)
+      assert wall.display == "wall"
+
+      {:ok, manage_live, _} =
+        live(conn, ~p"/e/#{presentation_file.event.code}/manage/edit/word_cloud/#{wall.id}")
+
+      manage_live
+      |> form("#word-cloud-form", word_cloud: %{title: "Ideas", display: "cloud"})
+      |> render_submit()
+
+      assert Claper.WordClouds.get_word_cloud!(wall.id).display == "cloud"
+    end
+
     test "edits a word cloud", %{conn: conn, presentation_file: presentation_file} do
       word_cloud = word_cloud_fixture(%{presentation_file: presentation_file})
 

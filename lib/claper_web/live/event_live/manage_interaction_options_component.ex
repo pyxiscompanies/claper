@@ -153,11 +153,25 @@ defmodule ClaperWeb.EventLive.ManageInteractionOptionsComponent do
             </div>
           <% %Claper.WordClouds.WordCloud{} -> %>
             <div class="space-y-2">
+              <p
+                :if={@current_interaction.display == "wall"}
+                class="text-sm font-semibold text-gray-700"
+              >
+                {gettext("Answer wall")}
+              </p>
               <.toggle_row
                 label={
-                  if @current_interaction.show_results,
-                    do: gettext("Hide the word cloud from attendees"),
-                    else: gettext("Show the word cloud to attendees")
+                  if @current_interaction.display == "wall",
+                    do:
+                      if(@current_interaction.show_results,
+                        do: gettext("Hide answers from attendees"),
+                        else: gettext("Show answers to attendees")
+                      ),
+                    else:
+                      if(@current_interaction.show_results,
+                        do: gettext("Hide the word cloud from attendees"),
+                        else: gettext("Show the word cloud to attendees")
+                      )
                 }
                 checked={@current_interaction.show_results}
                 key={:word_cloud_show_results}
@@ -306,8 +320,14 @@ defmodule ClaperWeb.EventLive.ManageInteractionOptionsComponent do
   defp word_cloud_preview(assigns) do
     ~H"""
     <div class="rounded-2xl border border-gray-200 p-3">
-      <p class="mb-2 text-xs font-semibold text-gray-500">{gettext("Words")}</p>
-      <p :if={@words == []} class="text-gray-400 italic text-sm">{gettext("No words yet")}</p>
+      <p class="mb-2 text-xs font-semibold text-gray-500">
+        {if @word_cloud.display == "wall", do: gettext("Answers"), else: gettext("Words")}
+      </p>
+      <p :if={@words == []} class="text-gray-400 italic text-sm">
+        {if @word_cloud.display == "wall",
+          do: gettext("No answers yet"),
+          else: gettext("No words yet")}
+      </p>
       <div :if={@words != []} class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <button
           :for={word <- @words}
@@ -315,7 +335,11 @@ defmodule ClaperWeb.EventLive.ManageInteractionOptionsComponent do
           phx-click="hide-word"
           phx-value-id={@word_cloud.id}
           phx-value-key={word.key}
-          title={gettext("Hide this word")}
+          title={
+            if @word_cloud.display == "wall",
+              do: gettext("Hide this answer"),
+              else: gettext("Hide this word")
+          }
           class="text-sm font-bold text-primary-600 hover:text-gray-400 hover:line-through"
         >
           {word.text}<sup class="ml-0.5 text-[10px] font-normal text-gray-400">{word.count}</sup>
@@ -323,7 +347,11 @@ defmodule ClaperWeb.EventLive.ManageInteractionOptionsComponent do
       </div>
 
       <div :if={@word_cloud.hidden_words != []} class="mt-3">
-        <p class="mb-1 text-xs font-semibold text-gray-500">{gettext("Hidden words")}</p>
+        <p class="mb-1 text-xs font-semibold text-gray-500">
+          {if @word_cloud.display == "wall",
+            do: gettext("Hidden answers"),
+            else: gettext("Hidden words")}
+        </p>
         <div class="flex flex-wrap gap-1">
           <button
             :for={key <- @word_cloud.hidden_words}
@@ -331,7 +359,11 @@ defmodule ClaperWeb.EventLive.ManageInteractionOptionsComponent do
             phx-click="unhide-word"
             phx-value-id={@word_cloud.id}
             phx-value-key={key}
-            title={gettext("Show this word again")}
+            title={
+              if @word_cloud.display == "wall",
+                do: gettext("Show this answer again"),
+                else: gettext("Show this word again")
+            }
             class="rounded-full border border-gray-200 px-2 py-0.5 text-xs text-gray-500 line-through hover:no-underline hover:bg-primary-50"
           >
             {key}

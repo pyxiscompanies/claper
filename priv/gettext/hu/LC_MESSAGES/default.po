@@ -581,6 +581,7 @@ msgid "See current form"
 msgstr "Jelenlegi űrlap megtekintése"
 
 #: lib/claper_web/live/event_live/quiz_component.ex
+#: lib/claper_web/live/event_live/word_cloud_component.ex
 #, elixir-autogen, elixir-format
 msgid "Submit"
 msgstr "Küldés"
@@ -1062,9 +1063,10 @@ msgid "Provider"
 msgstr "Szolgáltató"
 
 #: lib/claper_web/live/poll_live/form_component.html.heex
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
 #, elixir-autogen, elixir-format
 msgid "Attendees can see the results on their device"
-msgstr "A résztvevők az eszközükön megtekinthetik az eredményeket"
+msgstr "A résztvevők láthatják az eredményeket a saját eszközükön"
 
 #: lib/claper_web/live/embed_live/form_component.html.heex
 #, elixir-autogen, elixir-format
@@ -3564,11 +3566,6 @@ msgstr[1] "%{count} résztvevő"
 
 #: lib/claper_web/live/word_cloud_live/form_component.html.heex
 #, elixir-autogen, elixir-format
-msgid "Attendees can see the word cloud on their device"
-msgstr "A résztvevők az eszközükön megtekinthetik a szófelhőt"
-
-#: lib/claper_web/live/word_cloud_live/form_component.html.heex
-#, elixir-autogen, elixir-format
 msgid "Create word cloud"
 msgstr "Szófelhő létrehozása"
 
@@ -3680,11 +3677,6 @@ msgstr "Szófelhők"
 #, elixir-autogen, elixir-format
 msgid "Words"
 msgstr "Szavak"
-
-#: lib/claper_web/live/word_cloud_live/form_component.html.heex
-#, elixir-autogen, elixir-format
-msgid "Words per attendee"
-msgstr "Szavak résztvevőnként"
 
 #: lib/claper_web/live/event_live/word_cloud_component.ex
 #, elixir-autogen, elixir-format
@@ -4122,3 +4114,101 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Change slides from the manage window."
 msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen
+msgid "Answer wall"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Hide answers from attendees"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Show answers to attendees"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "Answers"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "No answers yet"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen, fuzzy
+msgid "Hide this answer"
+msgstr "Szó elrejtése"
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Hidden answers"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen, fuzzy
+msgid "Show this answer again"
+msgstr "Szó ismételt megjelenítése"
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen, fuzzy
+msgid "You have already sent your answer."
+msgid_plural "You have already sent your %{count} answers."
+msgstr[0] "Már elküldted a szavadat."
+msgstr[1] "Már elküldtél %{count} szót, többet nem küldhetsz."
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen, fuzzy
+msgid "You have already sent this answer."
+msgstr "Ezt a szót már elküldted."
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen
+msgid "Your answer could not be added. Please enter an answer of up to 140 characters."
+msgstr ""
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen, fuzzy
+msgid "You can send one more answer."
+msgid_plural "You can send %{count} more answers."
+msgstr[0] "Még egy szót küldhetsz."
+msgstr[1] "Még %{count} szót küldhetsz."
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen, fuzzy
+msgid "Your answer"
+msgstr "Az ön pontszáma"
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "You have reached the answer limit."
+msgstr ""
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "Your answers"
+msgstr ""
+
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen, fuzzy
+msgid "Show answers as"
+msgstr "Minden üzenet megjelenítése"
+
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen, fuzzy
+msgid "Word cloud"
+msgstr "Szófelhő"
+
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen
+msgid "Entries per attendee"
+msgstr "Bejegyzések résztvevőnként"

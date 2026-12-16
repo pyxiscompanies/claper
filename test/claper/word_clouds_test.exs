@@ -69,10 +69,17 @@ defmodule Claper.WordCloudsTest do
                  presentation_file_id: presentation_file.id
                })
 
+      assert word_cloud.display == "cloud"
       assert word_cloud.max_entries == 1
       assert word_cloud.show_results
       refute word_cloud.enabled
       assert word_cloud.hidden_words == []
+    end
+
+    test "display accepts only cloud or wall" do
+      attrs = %{title: "Question", position: 0, presentation_file_id: 1}
+      assert WordCloud.changeset(%WordCloud{}, Map.put(attrs, :display, "wall")).valid?
+      refute WordCloud.changeset(%WordCloud{}, Map.put(attrs, :display, "other")).valid?
     end
 
     test "create_word_cloud/1 requires a title" do
@@ -210,12 +217,29 @@ defmodule Claper.WordCloudsTest do
                WordClouds.list_words(word_cloud)
     end
 
-    test "a long entry is cut to 60 characters" do
-      {word_cloud, event_uuid} = open_word_cloud()
-      long = String.duplicate("a", 80)
+    test "wall answers allow 120 characters while cloud entries reject them" do
+      {wall, event_uuid} = open_word_cloud(%{display: "wall"})
+      {cloud, cloud_event_uuid} = open_word_cloud()
+      answer = String.duplicate("a", 120)
 
-      assert {:ok, entry} = WordClouds.submit_entry(event_uuid, word_cloud, "a", long)
-      assert String.length(entry.content) == 60
+      assert {:ok, entry} = WordClouds.submit_entry(event_uuid, wall, "a", answer)
+      assert entry.content == answer
+      assert {:error, changeset} = WordClouds.submit_entry(cloud_event_uuid, cloud, "a", answer)
+      assert %{content: [_]} = errors_on(changeset)
+
+      assert {:error, _} =
+               WordClouds.submit_entry(event_uuid, wall, "b", String.duplicate("a", 141))
+    end
+
+    test "wall answers normalize whitespace and reject profanity" do
+      {wall, event_uuid} = open_word_cloud(%{display: "wall"})
+
+      assert {:ok, entry} =
+               WordClouds.submit_entry(event_uuid, wall, "a", "  Hello\n  wor\u200Bld  ")
+
+      assert entry.content == "Hello world"
+      assert {:error, changeset} = WordClouds.submit_entry(event_uuid, wall, "b", "fuck")
+      assert changeset.errors[:content] |> elem(1) == [validation: :profanity]
     end
 
     test "a character carrying more combining marks than a column holds is refused" do
@@ -336,6 +360,26 @@ defmodule Claper.WordCloudsTest do
   end
 
   describe "hidden words" do
+    test "visible answers are newest first, limited to 24, and exclude hidden keys" do
+      {wall, event_uuid} = open_word_cloud(%{display: "wall"})
+
+      for number <- 1..26 do
+        assert {:ok, _} =
+                 WordClouds.submit_entry(
+                   event_uuid,
+                   wall,
+                   "attendee-#{number}",
+                   "Answer #{number}"
+                 )
+      end
+
+      {:ok, wall} = WordClouds.hide_word(event_uuid, wall, "answer 26")
+      answers = WordClouds.list_visible_answers(wall)
+      assert length(answers) == 24
+      assert hd(answers).content == "Answer 25"
+      assert List.last(answers).content == "Answer 2"
+    end
+
     test "a hidden word leaves the cloud but its entries stay stored" do
       {word_cloud, event_uuid} = open_word_cloud()
       WordClouds.submit_entry(event_uuid, word_cloud, "a", "Elixir")

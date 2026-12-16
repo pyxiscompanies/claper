@@ -516,12 +516,14 @@ defmodule ClaperWeb.EventLive.Presenter do
     socket
     |> assign(:current_word_cloud, word_cloud)
     |> assign(:word_cloud_words, Claper.WordClouds.list_words(word_cloud))
+    |> assign(:wall_answers, Claper.WordClouds.list_visible_answers(word_cloud))
   end
 
   defp assign_word_cloud(socket, nil) do
     socket
     |> assign(:current_word_cloud, nil)
     |> assign(:word_cloud_words, [])
+    |> assign(:wall_answers, [])
   end
 
   defp list_posts(_socket, event_id) do

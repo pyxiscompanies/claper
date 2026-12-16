@@ -581,6 +581,7 @@ msgid "See current form"
 msgstr "Ver formulario actual"
 
 #: lib/claper_web/live/event_live/quiz_component.ex
+#: lib/claper_web/live/event_live/word_cloud_component.ex
 #, elixir-autogen, elixir-format
 msgid "Submit"
 msgstr "Enviar"
@@ -1062,9 +1063,10 @@ msgid "Provider"
 msgstr "Proveedor"
 
 #: lib/claper_web/live/poll_live/form_component.html.heex
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
 #, elixir-autogen, elixir-format
 msgid "Attendees can see the results on their device"
-msgstr "Los asistentes pueden ver los resultados en su dispositivo"
+msgstr "Los participantes pueden ver los resultados en su dispositivo"
 
 #: lib/claper_web/live/embed_live/form_component.html.heex
 #, elixir-autogen, elixir-format
@@ -3564,11 +3566,6 @@ msgstr[1] "%{count} participantes"
 
 #: lib/claper_web/live/word_cloud_live/form_component.html.heex
 #, elixir-autogen, elixir-format
-msgid "Attendees can see the word cloud on their device"
-msgstr "Los asistentes pueden ver la nube de palabras en su dispositivo"
-
-#: lib/claper_web/live/word_cloud_live/form_component.html.heex
-#, elixir-autogen, elixir-format
 msgid "Create word cloud"
 msgstr "Crear nube de palabras"
 
@@ -3680,11 +3677,6 @@ msgstr "Nubes de palabras"
 #, elixir-autogen, elixir-format
 msgid "Words"
 msgstr "Palabras"
-
-#: lib/claper_web/live/word_cloud_live/form_component.html.heex
-#, elixir-autogen, elixir-format
-msgid "Words per attendee"
-msgstr "Palabras por asistente"
 
 #: lib/claper_web/live/event_live/word_cloud_component.ex
 #, elixir-autogen, elixir-format
@@ -4122,3 +4114,101 @@ msgstr "Código fuente"
 #, elixir-autogen, elixir-format
 msgid "Change slides from the manage window."
 msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen
+msgid "Answer wall"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Hide answers from attendees"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Show answers to attendees"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "Answers"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "No answers yet"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen, fuzzy
+msgid "Hide this answer"
+msgstr "Ocultar esta palabra"
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Hidden answers"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen, fuzzy
+msgid "Show this answer again"
+msgstr "Volver a mostrar esta palabra"
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen, fuzzy
+msgid "You have already sent your answer."
+msgid_plural "You have already sent your %{count} answers."
+msgstr[0] "Ya has enviado tu palabra."
+msgstr[1] "Ya has enviado tus %{count} palabras."
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen, fuzzy
+msgid "You have already sent this answer."
+msgstr "Ya has enviado esta palabra."
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen
+msgid "Your answer could not be added. Please enter an answer of up to 140 characters."
+msgstr ""
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen, fuzzy
+msgid "You can send one more answer."
+msgid_plural "You can send %{count} more answers."
+msgstr[0] "Puedes enviar una palabra más."
+msgstr[1] "Puedes enviar %{count} palabras más."
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen, fuzzy
+msgid "Your answer"
+msgstr "Tu puntuación"
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "You have reached the answer limit."
+msgstr ""
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "Your answers"
+msgstr ""
+
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen, fuzzy
+msgid "Show answers as"
+msgstr "Mostrar todos los mensajes"
+
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen, fuzzy
+msgid "Word cloud"
+msgstr "Nube de palabras"
+
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen
+msgid "Entries per attendee"
+msgstr "Respuestas por participante"

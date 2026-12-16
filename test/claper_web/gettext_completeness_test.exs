@@ -17,7 +17,7 @@ defmodule ClaperWeb.GettextCompletenessTest do
 
   @msgids [
     "%{count} participant",
-    "Attendees can see the word cloud on their device",
+    "Attendees can see the results on their device",
     "Create word cloud",
     "Current word cloud",
     "Edit word cloud",
@@ -40,7 +40,7 @@ defmodule ClaperWeb.GettextCompletenessTest do
     "Word Cloud",
     "Word Clouds",
     "Words",
-    "Words per attendee",
+    "Entries per attendee",
     "You can send one more word.",
     "You have already sent this word.",
     "You have already sent your word.",

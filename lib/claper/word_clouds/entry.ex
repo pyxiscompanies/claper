@@ -13,10 +13,6 @@ defmodule Claper.WordClouds.Entry do
           updated_at: NaiveDateTime.t()
         }
 
-  # Attendees type free text, so without a limit the cloud would render a
-  # paragraph as one word.
-  @word_length 60
-
   schema "word_cloud_entries" do
     field :content, :string
     field :normalized_content, :string
@@ -30,7 +26,7 @@ defmodule Claper.WordClouds.Entry do
 
   @doc """
   The word as it is stored and shown: composed to NFC, surrounding whitespace
-  and invisible format characters removed, cut to #{@word_length} characters,
+  and invisible format characters removed,
   casing kept as typed.
 
   NFC makes a precomposed `ä` and an `a` followed by a combining diaeresis the
@@ -47,7 +43,6 @@ defmodule Claper.WordClouds.Entry do
       ~r/\A[\s\x{00AD}\x{034F}\x{180E}\x{200B}-\x{200F}\x{2060}-\x{2064}\x{FEFF}]+|[\s\x{00AD}\x{034F}\x{180E}\x{200B}-\x{200F}\x{2060}-\x{2064}\x{FEFF}]+\z/u,
       ""
     )
-    |> String.slice(0, @word_length)
   end
 
   @doc """
@@ -74,14 +69,15 @@ defmodule Claper.WordClouds.Entry do
   end
 
   @doc false
-  def changeset(entry, attrs) do
+  def changeset(entry, attrs, display \\ "cloud") do
     entry
     |> cast(attrs, [:content, :attendee_identifier, :user_id, :word_cloud_id])
     |> Claper.Moderation.ProfanityFilter.validate(:content)
-    |> update_change(:content, &word/1)
+    |> update_change(:content, &clean_content(&1, display))
     |> validate_required([:content, :word_cloud_id])
+    |> validate_length(:content, max: if(display == "wall", do: 140, else: 60))
     |> put_normalized_content()
-    # The cut above counts graphemes and the columns count code points, and one
+    # The length limit counts graphemes and the columns count code points; one
     # grapheme can carry any number of combining marks.
     |> validate_length(:content, max: 255, count: :codepoints)
     |> validate_key_length()
@@ -89,6 +85,19 @@ defmodule Claper.WordClouds.Entry do
     |> unique_constraint(:content, name: :word_cloud_entries_attendee_word_index)
     |> unique_constraint(:content, name: :word_cloud_entries_user_word_index)
   end
+
+  defp clean_content(content, "wall") do
+    content
+    |> :unicode.characters_to_nfc_binary()
+    |> String.replace(
+      ~r/[\x{00AD}\x{034F}\x{180E}\x{200B}-\x{200F}\x{2060}-\x{2064}\x{FEFF}]/u,
+      ""
+    )
+    |> String.replace(~r/\s+/u, " ")
+    |> String.trim()
+  end
+
+  defp clean_content(content, _display), do: word(content)
 
   defp put_normalized_content(changeset) do
     case get_field(changeset, :content) do

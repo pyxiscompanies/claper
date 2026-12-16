@@ -224,6 +224,18 @@ defmodule Claper.WordClouds do
   end
 
   @doc """
+  Returns the most recent visible answers, newest first.
+  """
+  def list_visible_answers(%WordCloud{id: id, hidden_words: hidden_words}) do
+    from(e in Entry,
+      where: e.word_cloud_id == ^id and e.normalized_content not in ^hidden_words,
+      order_by: [desc: e.id],
+      limit: 24
+    )
+    |> Repo.all()
+  end
+
+  @doc """
   Returns every entry of a word cloud, hidden words included, oldest first.
   """
   def list_entries(word_cloud_id, preload \\ []) do
@@ -310,7 +322,8 @@ defmodule Claper.WordClouds do
       |> Entry.changeset(
         identity
         |> identity_attrs()
-        |> Map.merge(%{content: content, word_cloud_id: word_cloud.id})
+        |> Map.merge(%{content: content, word_cloud_id: word_cloud.id}),
+        word_cloud.display
       )
       |> Repo.insert()
       |> case do

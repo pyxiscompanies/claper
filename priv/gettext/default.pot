@@ -583,6 +583,7 @@ msgid "See current form"
 msgstr ""
 
 #: lib/claper_web/live/event_live/quiz_component.ex
+#: lib/claper_web/live/event_live/word_cloud_component.ex
 #, elixir-autogen, elixir-format
 msgid "Submit"
 msgstr ""
@@ -1064,6 +1065,7 @@ msgid "Provider"
 msgstr ""
 
 #: lib/claper_web/live/poll_live/form_component.html.heex
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
 #, elixir-autogen, elixir-format
 msgid "Attendees can see the results on their device"
 msgstr ""
@@ -3566,11 +3568,6 @@ msgstr[1] ""
 
 #: lib/claper_web/live/word_cloud_live/form_component.html.heex
 #, elixir-autogen, elixir-format
-msgid "Attendees can see the word cloud on their device"
-msgstr ""
-
-#: lib/claper_web/live/word_cloud_live/form_component.html.heex
-#, elixir-autogen, elixir-format
 msgid "Create word cloud"
 msgstr ""
 
@@ -3681,11 +3678,6 @@ msgstr ""
 #: lib/claper_web/live/event_live/manage_interaction_options_component.ex
 #, elixir-autogen, elixir-format
 msgid "Words"
-msgstr ""
-
-#: lib/claper_web/live/word_cloud_live/form_component.html.heex
-#, elixir-autogen, elixir-format
-msgid "Words per attendee"
 msgstr ""
 
 #: lib/claper_web/live/event_live/word_cloud_component.ex
@@ -4123,4 +4115,102 @@ msgstr ""
 #: lib/claper_web/live/event_live/presenter.html.heex
 #, elixir-autogen, elixir-format
 msgid "Change slides from the manage window."
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen
+msgid "Answer wall"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Hide answers from attendees"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Show answers to attendees"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "Answers"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "No answers yet"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Hide this answer"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Hidden answers"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Show this answer again"
+msgstr ""
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen
+msgid "You have already sent your answer."
+msgid_plural "You have already sent your %{count} answers."
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen
+msgid "You have already sent this answer."
+msgstr ""
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen
+msgid "Your answer could not be added. Please enter an answer of up to 140 characters."
+msgstr ""
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "You can send one more answer."
+msgid_plural "You can send %{count} more answers."
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "Your answer"
+msgstr ""
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "You have reached the answer limit."
+msgstr ""
+
+#: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
+msgid "Your answers"
+msgstr ""
+
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen
+msgid "Show answers as"
+msgstr ""
+
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen
+msgid "Word cloud"
+msgstr ""
+
+#: lib/claper_web/live/word_cloud_live/form_component.html.heex
+#, elixir-autogen
+msgid "Entries per attendee"
 msgstr ""

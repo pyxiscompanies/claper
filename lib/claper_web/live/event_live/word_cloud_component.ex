@@ -15,17 +15,22 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
     <div class="font-display">
       <div id="extended-word-cloud" class="w-full rounded-2xl bg-gray-900 p-4 text-gray-100">
         <p class="word-cloud-eyebrow mb-1 text-xs font-semibold text-gray-400">
-          {gettext("Current word cloud")}
+          {if @word_cloud.display == "wall",
+            do: gettext("Answer wall"),
+            else: gettext("Current word cloud")}
         </p>
         <p class="word-cloud-title mb-1 text-lg font-bold leading-snug text-white">
           {@word_cloud.title}
         </p>
-        <p :if={@remaining > 0} class="word-cloud-helper mb-4 text-sm text-gray-400">
+        <p
+          :if={@remaining > 0 and @word_cloud.display == "cloud"}
+          class="word-cloud-helper mb-4 text-sm text-gray-400"
+        >
           {gettext("Type your own word or phrase")}
         </p>
 
         <form
-          :if={@remaining > 0}
+          :if={@remaining > 0 and @word_cloud.display == "cloud"}
           id={"#{@id}-form-#{length(@entries)}"}
           phx-submit="submit-word"
           class="flex items-center gap-2"
@@ -48,7 +53,66 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
           </button>
         </form>
 
-        <p :if={@remaining > 0 and @entries != []} class="mt-2 text-xs text-gray-400">
+        <form
+          :if={@remaining > 0 and @word_cloud.display == "wall"}
+          id={"#{@id}-answer-form-#{length(@entries)}"}
+          phx-submit="submit-word"
+          phx-hook="AnswerCounter"
+          class="mt-4 flex flex-col gap-2"
+        >
+          <label for={"#{@id}-answer"} class="text-sm font-semibold text-gray-200">
+            {gettext("Your answer")}
+          </label>
+          <textarea
+            id={"#{@id}-answer"}
+            name="word"
+            maxlength="140"
+            rows="4"
+            required
+            class="w-full resize-y rounded-lg border border-gray-500 bg-gray-800 p-3 text-base text-white"
+          ></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm text-gray-300" aria-live="polite">
+              <span data-answer-count>0</span> / 140
+            </span>
+            <button
+              type="submit"
+              phx-disable-with="..."
+              class="btn-gradient rounded-lg px-4 py-2 text-sm font-bold"
+            >
+              {gettext("Submit")}
+            </button>
+          </div>
+        </form>
+
+        <p
+          :if={@word_cloud.display == "wall" and @entries != [] and @remaining > 0}
+          class="mt-3 text-sm text-gray-300"
+        >
+          {ngettext(
+            "You can send one more answer.",
+            "You can send %{count} more answers.",
+            @remaining
+          )}
+        </p>
+        <p
+          :if={@word_cloud.display == "wall" and @remaining == 0}
+          data-submitted
+          class="mt-3 text-sm text-gray-300"
+        >
+          {gettext("You have reached the answer limit.")}
+        </p>
+        <p
+          :if={@word_cloud.display == "wall" and @entries != []}
+          class="mt-4 text-sm font-bold text-white"
+        >
+          {gettext("Your answers")}
+        </p>
+
+        <p
+          :if={@word_cloud.display == "cloud" and @remaining > 0 and @entries != []}
+          class="mt-2 text-xs text-gray-400"
+        >
           {ngettext(
             "You can send one more word.",
             "You can send %{count} more words.",
@@ -56,7 +120,11 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
           )}
         </p>
 
-        <p :if={@remaining == 0} data-submitted class="text-sm text-gray-400">
+        <p
+          :if={@word_cloud.display == "cloud" and @remaining == 0}
+          data-submitted
+          class="text-sm text-gray-400"
+        >
           {gettext("Thanks! Your word has been added to the cloud.")}
         </p>
 
@@ -69,8 +137,21 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
           </span>
         </div>
 
+        <div
+          :if={@word_cloud.display == "wall" and @word_cloud.show_results and @words != []}
+          class="mt-4 space-y-2"
+        >
+          <p class="text-sm font-bold text-white">{gettext("Answers")}</p>
+          <p
+            :for={answer <- @words}
+            class="rounded-lg bg-gray-800 p-3 text-sm text-gray-100 break-words"
+          >
+            {answer.text}
+          </p>
+        </div>
+
         <ClaperWeb.Component.WordCloud.cloud
-          :if={@word_cloud.show_results and @words != []}
+          :if={@word_cloud.display == "cloud" and @word_cloud.show_results and @words != []}
           id={"#{@id}-cloud"}
           words={@words}
           text_color="#E2C07A"

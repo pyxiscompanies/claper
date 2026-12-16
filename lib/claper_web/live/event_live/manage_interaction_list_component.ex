@@ -591,6 +591,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
   defp type_label(%Claper.Forms.Form{}), do: gettext("Form")
   defp type_label(%Claper.Embeds.Embed{}), do: gettext("Web content")
   defp type_label(%Claper.Quizzes.Quiz{}), do: gettext("Quiz")
+  defp type_label(%Claper.WordClouds.WordCloud{display: "wall"}), do: gettext("Answer wall")
   defp type_label(%Claper.WordClouds.WordCloud{}), do: gettext("Word Cloud")
   defp type_label(_), do: ""
 

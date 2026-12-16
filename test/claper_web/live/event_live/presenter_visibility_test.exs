@@ -99,6 +99,21 @@ defmodule ClaperWeb.EventLive.PresenterVisibilityTest do
     assert presenter_words(presenter, cloud) == ["Elixir", "Phoenix"]
   end
 
+  test "answer wall projects recent answers and removes hidden answers live", %{
+    conn: conn,
+    presentation_file: file,
+    event: event
+  } do
+    wall = word_cloud_fixture(%{presentation_file: file, title: "Share an idea", display: "wall"})
+    {:ok, _} = WordClouds.submit_entry(event.uuid, wall, "a", "First idea")
+    {:ok, presenter, _} = live(conn, ~p"/e/#{event.code}/presenter")
+    assert has_element?(presenter, "#answer-wall .answer-card", "First idea")
+    {:ok, _} = WordClouds.submit_entry(event.uuid, wall, "b", "Second idea")
+    assert has_element?(presenter, "#answer-wall .answer-card:first-child", "Second idea")
+    {:ok, _} = WordClouds.hide_word(event.uuid, wall, "second idea")
+    refute has_element?(presenter, "#answer-wall .answer-card", "Second idea")
+  end
+
   defp presentation_state(presentation_file) do
     Presentations.get_presentation_file!(presentation_file.id, [:presentation_state]).presentation_state
   end
