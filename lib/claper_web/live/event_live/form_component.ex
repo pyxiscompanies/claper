@@ -199,7 +199,7 @@ defmodule ClaperWeb.EventLive.FormComponent do
           )
         end
 
-        {:noreply, socket}
+        {:noreply, put_flash(socket, :error, form_error(changeset))}
     end
   end
 
@@ -238,9 +238,18 @@ defmodule ClaperWeb.EventLive.FormComponent do
           )
         end
 
-        {:noreply, socket}
+        {:noreply, put_flash(socket, :error, form_error(changeset))}
     end
   end
+
+  defp form_error(%Ecto.Changeset{errors: errors}) do
+    case errors[:response] do
+      {message, _} -> message
+      _ -> gettext("Could not send the response")
+    end
+  end
+
+  defp form_error(_), do: gettext("Could not send the response")
 
   defp field_key(name) when is_binary(name) do
     try do

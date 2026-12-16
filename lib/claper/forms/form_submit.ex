@@ -27,6 +27,7 @@ defmodule Claper.Forms.FormSubmit do
     |> cast(attrs, [:attendee_identifier, :user_id, :form_id, :response])
     |> validate_required([:form_id, :response])
     |> validate_user_or_attendee()
+    |> Claper.Moderation.ProfanityFilter.validate_response()
   end
 
   defp validate_user_or_attendee(changeset) do

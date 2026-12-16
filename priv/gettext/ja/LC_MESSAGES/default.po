@@ -4093,3 +4093,19 @@ msgstr "イベントが終了しました"
 msgid "This event ends automatically after %{count} day without activity."
 msgid_plural "This event ends automatically after %{count} days without activity."
 msgstr[0] "このイベントは%{count}日間アクティビティがないと自動的に終了します。"
+
+#: lib/claper_web/live/event_live/form_component.ex
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Could not send the response"
+msgstr "返信を送信できませんでした"
+
+#: lib/claper/moderation/profanity_filter.ex
+#, elixir-autogen, elixir-format
+msgid "Let's keep it clean. Please try different words."
+msgstr ""
+
+#: lib/claper_web/live/event_live/show.html.heex
+#: lib/claper_web/templates/layout/root.html.heex
+#, elixir-autogen, elixir-format
+msgid "Source code"
+msgstr ""

@@ -15,11 +15,11 @@
   <% captions_visible? =
     @transcription_config && @transcription_config.enabled &&
       @transcription_config.visibility in ["both", "attendee"] %>
-  <div class="h-[100dvh] overflow-hidden bg-black lg:bg-primary-700">
+  <div class="h-[100dvh] overflow-hidden bg-[#0B2A1C] lg:bg-[#021A0A]">
     <main
       id="attendee-room"
       class={[
-        "relative mx-auto grid h-[100dvh] w-full max-w-lg overflow-hidden bg-black font-display shadow-2xl",
+        "relative mx-auto grid h-[100dvh] w-full max-w-lg overflow-hidden bg-[#0B2A1C] font-display shadow-2xl",
         focus_content? && captions_visible? &&
           "grid-rows-[auto_auto_auto_minmax(0,1fr)]",
         focus_content? != captions_visible? && "grid-rows-[auto_auto_minmax(0,1fr)]",
@@ -109,7 +109,7 @@
 
       <header
         id="room-topbar"
-        class="relative z-30 bg-black px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]"
+        class="relative z-30 bg-[#021A0A] px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]"
       >
         <div id="banner" class="hidden w-full pb-2 text-center" phx-hook="EmbeddedBanner">
           <a href="https://claper.co" target="_blank" class="text-xs text-gray-400">
@@ -356,7 +356,7 @@
         </div>
       </section>
 
-      <section id="chat-panel" class="relative min-h-0 overflow-visible bg-black">
+      <section id="chat-panel" class="relative min-h-0 overflow-visible bg-[#0B2A1C]">
         <div
           id="chat-feed"
           class={[
@@ -547,6 +547,14 @@
             {gettext("Messages deactivated")}
           </div>
         <% end %>
+        <div class="pt-1 text-center">
+          <a
+            href="https://github.com/pyxiscompanies/claper"
+            class="text-xs text-[#C5D0C6] underline"
+          >
+            {gettext("Source code")}
+          </a>
+        </div>
       </footer>
     </main>
   </div>

@@ -2,21 +2,21 @@
   name: "claper";
   default: true;
   prefersdark: false;
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Map custom colors to DaisyUI semantic tokens */
-  --color-primary: #8611ed;           /* primary-500 */
-  --color-primary-content: #ffffff;
-  --color-secondary: #140553;         /* secondary-500 */
-  --color-secondary-content: #ffffff;
-  --color-accent: #507DAA;            /* neutral-500 */
-  --color-accent-content: #ffffff;
-  --color-neutral: #374151;           /* gray-700 */
-  --color-neutral-content: #ffffff;
-  --color-base-100: #ffffff;
-  --color-base-200: #f9fafb;          /* gray-50 */
-  --color-base-300: #e5e7eb;          /* gray-200 */
-  --color-base-content: #1f2937;      /* gray-800 */
+  --color-primary: #B8454B;           /* primary-500 */
+  --color-primary-content: #F8F4E9;
+  --color-secondary: #B9D4C0;         /* secondary-500 */
+  --color-secondary-content: #021A0A;
+  --color-accent: #E2C07A;            /* neutral-500 */
+  --color-accent-content: #021A0A;
+  --color-neutral: #14291F;           /* gray-700 */
+  --color-neutral-content: #F8F4E9;
+  --color-base-100: #14291F;
+  --color-base-200: #0B2A1C;          /* gray-50 */
+  --color-base-300: #021A0A;          /* gray-200 */
+  --color-base-content: #F8F4E9;      /* gray-800 */
   --color-info: #79bfe2;
   --color-info-content: #0e3649;
   --color-success: #10B981;           /* supporting-green-500 */
@@ -24,7 +24,7 @@
   --color-warning: #F59E0B;           /* supporting-yellow-500 */
   --color-warning-content: #78350F;   /* supporting-yellow-900 */
   --color-error: #E12D39;             /* supporting-red-500 */
-  --color-error-content: #ffffff;
+  --color-error-content: #F8F4E9;
 
   /* Border radius (preserve from admin.css) */
   --radius-selector: 1rem;
@@ -62,28 +62,28 @@
   --text-small-body: 14px;
 
   /* Primary Colors - Claper Purple (from old theme.css) */
-  --color-primary-50: #f3defa;
-  --color-primary-100: #e8bef5;
-  --color-primary-200: #d08def;
-  --color-primary-300: #b85ce9;
-  --color-primary-400: #9f2be3;
-  --color-primary-500: #8611ed;
-  --color-primary-600: #6b0dbe;
-  --color-primary-700: #500a8e;
-  --color-primary-800: #35065f;
-  --color-primary-900: #1a032f;
+  --color-primary-50: #faeeee;
+  --color-primary-100: #f4dadd;
+  --color-primary-200: #eab9bd;
+  --color-primary-300: #dc9297;
+  --color-primary-400: #ca6c73;
+  --color-primary-500: #B8454B;
+  --color-primary-600: #96343b;
+  --color-primary-700: #762830;
+  --color-primary-800: #541d24;
+  --color-primary-900: #321216;
 
   /* Secondary Colors - Navy Purple (from old theme.css) */
-  --color-secondary-50: #e8e6f0;
-  --color-secondary-100: #c5c0db;
-  --color-secondary-200: #9f97c2;
-  --color-secondary-300: #7a6ea9;
-  --color-secondary-400: #5d4f95;
-  --color-secondary-500: #140553;
-  --color-secondary-600: #100442;
-  --color-secondary-700: #0c0332;
-  --color-secondary-800: #080221;
-  --color-secondary-900: #040111;
+  --color-secondary-50: #eef6ef;
+  --color-secondary-100: #deede1;
+  --color-secondary-200: #cce2d1;
+  --color-secondary-300: #B9D4C0;
+  --color-secondary-400: #91b39a;
+  --color-secondary-500: #31573e;
+  --color-secondary-600: #31573e;
+  --color-secondary-700: #254331;
+  --color-secondary-800: #192e22;
+  --color-secondary-900: #0d1912;
 
   /* Neutral Colors - Wedgewood (from old theme.css) */
   --color-neutral-50: #F0F4F8;
@@ -91,7 +91,7 @@
   --color-neutral-200: #B9CCDF;
   --color-neutral-300: #97B3CE;
   --color-neutral-400: #7499BE;
-  --color-neutral-500: #507DAA;
+  --color-neutral-500: #E2C07A;
   --color-neutral-600: #3F6388;
   --color-neutral-700: #314D68;
   --color-neutral-800: #253B50;

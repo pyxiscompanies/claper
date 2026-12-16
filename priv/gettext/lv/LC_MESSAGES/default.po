@@ -4110,3 +4110,19 @@ msgid_plural "This event ends automatically after %{count} days without activity
 msgstr[0] "Šis pasākums automātiski beigsies pēc %{count} dienām bez aktivitātes."
 msgstr[1] "Šis pasākums automātiski beigsies pēc %{count} dienas bez aktivitātes."
 msgstr[2] "Šis pasākums automātiski beigsies pēc %{count} dienām bez aktivitātes."
+
+#: lib/claper_web/live/event_live/form_component.ex
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Could not send the response"
+msgstr "Neizdevās nosūtīt atbildi"
+
+#: lib/claper/moderation/profanity_filter.ex
+#, elixir-autogen, elixir-format
+msgid "Let's keep it clean. Please try different words."
+msgstr ""
+
+#: lib/claper_web/live/event_live/show.html.heex
+#: lib/claper_web/templates/layout/root.html.heex
+#, elixir-autogen, elixir-format
+msgid "Source code"
+msgstr ""

@@ -47,7 +47,7 @@
   <%= if @current_poll do %>
     <div
       id="poll"
-      class={"#{if @state.poll_visible, do: "opacity-100", else: "opacity-0 pointer-events-none"} h-full w-full flex flex-col overflow-y-auto bg-black/90 absolute z-30 left-1/2 top-1/2 transform -translate-y-1/2 -translate-x-1/2 p-10 transition-opacity"}
+      class={"#{if @state.poll_visible, do: "opacity-100", else: "opacity-0 pointer-events-none"} h-full w-full flex flex-col overflow-y-auto bg-[#021A0A] absolute z-30 left-1/2 top-1/2 transform -translate-y-1/2 -translate-x-1/2 p-10 transition-opacity"}
     >
       <div class="w-full md:w-1/2 mx-auto min-h-full shrink-0">
         <p class={"#{if @iframe, do: "text-xl mb-12", else: "text-5xl mb-24"} text-white font-bold  text-center"}>
@@ -56,19 +56,19 @@
 
         <div class={"#{if @iframe, do: "space-y-5", else: "space-y-8"} flex flex-col"}>
           <%= if (length @current_poll.poll_opts) > 0 do %>
-            <%= for opt <- @current_poll.poll_opts do %>
-              <div class={"#{if @iframe, do: "py-1", else: "py-4"} bg-gray-500 px-6 rounded-3xl flex justify-between items-center relative text-white"}>
+            <%= for {opt, idx} <- Enum.with_index(@current_poll.poll_opts) do %>
+              <div class={"#{if @iframe, do: "py-1", else: "py-4"} bg-[#14291F] px-6 rounded-3xl flex justify-between items-center relative text-white"}>
                 <div
-                  style={"width: #{opt.percentage}%;"}
-                  class="bg-primary rounded-3xl h-full absolute left-0 transition-all"
+                  style={"width: #{opt.percentage}%; background-color: #{Enum.at(["#E2C07A", "#B8454B", "#B9D4C0", "#F8F4E9"], rem(idx, 4))};"}
+                  class="rounded-3xl h-full absolute left-0 transition-all"
                 >
                 </div>
-                <div class="flex space-x-3 z-10 text-left">
+                <div class="flex space-x-3 z-10 text-left bg-[#021A0A] rounded-lg px-2">
                   <span class={"#{if @iframe, do: "text-base", else: "text-2xl"} flex-1 font-bold pr-2"}>
                     {opt.content}
                   </span>
                 </div>
-                <span class={"#{if @iframe, do: "text-base", else: "text-2xl"} z-10 font-bold"}>
+                <span class={"#{if @iframe, do: "text-base", else: "text-2xl"} z-10 font-bold bg-[#021A0A] rounded-lg px-2"}>
                   {opt.percentage}% ({opt.vote_count})
                 </span>
               </div>
@@ -91,7 +91,7 @@
   <div
     :if={@current_word_cloud}
     id="word-cloud"
-    class={"#{if @state.poll_visible, do: "opacity-100", else: "opacity-0 pointer-events-none"} h-full w-full flex flex-col justify-center bg-black/90 absolute z-30 left-1/2 top-1/2 transform -translate-y-1/2 -translate-x-1/2 p-10 transition-opacity"}
+    class={"#{if @state.poll_visible, do: "opacity-100", else: "opacity-0 pointer-events-none"} h-full w-full flex flex-col justify-center bg-[#021A0A] absolute z-30 left-1/2 top-1/2 transform -translate-y-1/2 -translate-x-1/2 p-10 transition-opacity"}
   >
     <div class="w-full mx-auto h-full flex flex-col justify-center">
       <header class={[
@@ -109,7 +109,7 @@
       <ClaperWeb.Component.WordCloud.cloud
         id={"word-cloud-#{@current_word_cloud.id}-words"}
         words={@word_cloud_words}
-        text_color="var(--color-primary-200)"
+        text_color="#E2C07A"
         class={[
           "w-full",
           if(@iframe,
@@ -124,14 +124,14 @@
   <!-- MESSAGES -->
   <div
     id="slider-wrapper"
-    class={"w-full min-h-screen grid #{if (@state.chat_visible && (@event.presentation_file.length || 0) > 0) || (@current_embed && (@event.presentation_file.length || 0) == 0), do: "grid-cols-[1fr_10px_1fr]", else: "grid-cols-[1fr]"} items-center justify-center relative bg-black"}
+    class={"w-full min-h-screen grid #{if (@state.chat_visible && (@event.presentation_file.length || 0) > 0) || (@current_embed && (@event.presentation_file.length || 0) == 0), do: "grid-cols-[1fr_10px_1fr]", else: "grid-cols-[1fr]"} items-center justify-center relative bg-[#021A0A]"}
     phx-hook="Split"
     data-type="column"
     data-gutter=".gutter-1"
   >
     <div
       :if={@state.chat_visible}
-      class="px-5 transition-all duration-150 flex flex-col h-screen py-5 justify-end max-h-screen bg-black"
+      class="px-5 transition-all duration-150 flex flex-col h-screen py-5 justify-end max-h-screen bg-[#0B2A1C]"
       id="post-list-wrapper"
       phx-update="replace"
     >

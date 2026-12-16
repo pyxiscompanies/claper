@@ -62,6 +62,7 @@ defmodule Claper.Posts.Post do
     post
     |> cast(attrs, [:body])
     |> validate_content()
+    |> Claper.Moderation.ProfanityFilter.validate(:body)
   end
 
   defp validate_content(changeset) do
@@ -75,5 +76,6 @@ defmodule Claper.Posts.Post do
     |> cast(attrs, [:name])
     |> validate_required([:name])
     |> validate_length(:name, min: 2, max: 20)
+    |> Claper.Moderation.ProfanityFilter.validate(:name)
   end
 end

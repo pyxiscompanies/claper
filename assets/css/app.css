@@ -17,11 +17,11 @@
 }
 
 @utility btn-gradient {
-  background: linear-gradient(to bottom right, var(--color-cyan-500, #06b6d4), var(--color-primary-500, #8611ed));
+  background: linear-gradient(to bottom right, #96343b, #a43b42);
   border: none;
   color: white;
   &:hover {
-    background: linear-gradient(to bottom right, var(--color-cyan-600, #0891b2), var(--color-primary-600, #6b0dbe));
+    background: linear-gradient(to bottom right, #7f2931, #96343b);
   }
 }
 
@@ -77,8 +77,8 @@
 .attendee-composer {
   background: linear-gradient(
     333deg,
-    rgba(17, 134, 213, 0.8) 0%,
-    rgba(163, 39, 255, 0.8) 100%
+    rgba(20, 41, 31, 0.98) 0%,
+    rgba(11, 42, 28, 0.98) 100%
   );
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
   backdrop-filter: blur(18px) saturate(140%);

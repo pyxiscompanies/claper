@@ -87,10 +87,9 @@ defmodule ClaperWeb.EventLive.PollComponent do
                     !voted && "border-gray-700"
                   ]}>
                     <div
-                      style={"width: #{if @show_results, do: opt.percentage, else: 0}%;"}
+                      style={"width: #{if @show_results, do: opt.percentage, else: 0}%; background-color: #{Enum.at(["#E2C07A40", "#B8454B40", "#B9D4C040", "#F8F4E940"], rem(idx, 4))};"}
                       class={[
-                        "absolute inset-y-0 left-0 rounded-lg bg-primary-900/40 transition-all duration-700",
-                        voted && "bg-primary-700/60"
+                        "absolute inset-y-0 left-0 rounded-lg transition-all duration-700"
                       ]}
                     >
                     </div>
@@ -133,8 +132,8 @@ defmodule ClaperWeb.EventLive.PollComponent do
                     ]}
                   >
                     <div
-                      style={"width: #{if @show_results, do: opt.percentage, else: 0}%;"}
-                      class="absolute inset-y-0 left-0 rounded-lg bg-primary-900/40 transition-all duration-700"
+                      style={"width: #{if @show_results, do: opt.percentage, else: 0}%; background-color: #{Enum.at(["#E2C07A40", "#B8454B40", "#B9D4C040", "#F8F4E940"], rem(idx, 4))};"}
+                      class="absolute inset-y-0 left-0 rounded-lg transition-all duration-700"
                     >
                     </div>
                     <div class="z-10 flex min-w-0 items-center gap-3 text-left">

@@ -461,8 +461,13 @@ defmodule ClaperWeb.EventLive.Show do
       {:error, reason} when reason in [:not_found, :forbidden] ->
         {:noreply, put_flash(socket, :error, gettext("You cannot reply to this message"))}
 
-      {:error, _changeset} ->
-        {:noreply, put_flash(socket, :error, gettext("Could not send the reply"))}
+      {:error, %Ecto.Changeset{} = changeset} ->
+        {:noreply,
+         put_flash(
+           socket,
+           :error,
+           submission_error(changeset, :body, gettext("Could not send the reply"))
+         )}
     end
   end
 
@@ -507,7 +512,13 @@ defmodule ClaperWeb.EventLive.Show do
          |> push_event("post-saved", %{})}
 
       {:error, %Ecto.Changeset{} = changeset} ->
-        {:noreply, assign(socket, post_changeset: changeset)}
+        {:noreply,
+         socket
+         |> assign(post_changeset: changeset)
+         |> put_flash(
+           :error,
+           submission_error(changeset, :body, gettext("Could not send the reply"))
+         )}
 
       {:error, :chat_disabled} ->
         SecurityAudit.observe(socket, "message", nil, "chat_disabled")
@@ -531,7 +542,13 @@ defmodule ClaperWeb.EventLive.Show do
         {:noreply, socket |> assign(:nickname, post_params["name"])}
 
       false ->
-        {:noreply, assign(socket, post_changeset: %{changeset | action: :insert})}
+        {:noreply,
+         socket
+         |> assign(post_changeset: %{changeset | action: :insert})
+         |> put_flash(
+           :error,
+           submission_error(changeset, :name, gettext("Could not send the reply"))
+         )}
     end
   end
 
@@ -578,7 +595,13 @@ defmodule ClaperWeb.EventLive.Show do
         if changeset.valid? do
           {:noreply, assign(socket, :nickname, nickname)}
         else
-          {:noreply, assign(socket, :post_changeset, %{changeset | action: :insert})}
+          {:noreply,
+           socket
+           |> assign(:post_changeset, %{changeset | action: :insert})
+           |> put_flash(
+             :error,
+             submission_error(changeset, :name, gettext("Could not send the reply"))
+           )}
         end
     end
   end
@@ -1172,10 +1195,24 @@ defmodule ClaperWeb.EventLive.Show do
   defp identity(%{assigns: %{attendee_identifier: attendee_identifier}}),
     do: attendee_identifier
 
-  defp word_rejected_message(%Ecto.Changeset{errors: errors}) do
+  defp submission_error(changeset, field, fallback) do
+    case changeset.errors[field] do
+      {message, _} -> message
+      _ -> fallback
+    end
+  end
+
+  defp word_rejected_message(%Ecto.Changeset{errors: errors} = changeset) do
     case errors[:content] do
-      {_message, [constraint: :unique] ++ _} -> gettext("You have already sent this word.")
-      _ -> gettext("Your word could not be added. Please type a word or a short phrase.")
+      {_message, [constraint: :unique] ++ _} ->
+        gettext("You have already sent this word.")
+
+      _ ->
+        submission_error(
+          changeset,
+          :content,
+          gettext("Your word could not be added. Please type a word or a short phrase.")
+        )
     end
   end
 

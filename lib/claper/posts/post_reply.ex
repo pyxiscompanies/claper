@@ -43,9 +43,16 @@ defmodule Claper.Posts.PostReply do
     |> validate_required([:body, :author_role, :post_id])
     |> validate_length(:body, min: 1, max: 255)
     |> validate_length(:author_name, max: 20)
+    |> validate_participant_body()
     |> validate_author_identity()
     |> check_constraint(:author_role, name: :valid_author_role)
     |> check_constraint(:user_id, name: :one_reply_author)
+  end
+
+  defp validate_participant_body(changeset) do
+    if get_field(changeset, :author_role) == :attendee,
+      do: Claper.Moderation.ProfanityFilter.validate(changeset, :body),
+      else: changeset
   end
 
   defp validate_author_identity(changeset) do

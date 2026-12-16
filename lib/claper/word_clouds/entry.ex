@@ -77,6 +77,7 @@ defmodule Claper.WordClouds.Entry do
   def changeset(entry, attrs) do
     entry
     |> cast(attrs, [:content, :attendee_identifier, :user_id, :word_cloud_id])
+    |> Claper.Moderation.ProfanityFilter.validate(:content)
     |> update_change(:content, &word/1)
     |> validate_required([:content, :word_cloud_id])
     |> put_normalized_content()

@@ -3,7 +3,7 @@
     background:
       radial-gradient(circle at top, rgba(134, 17, 237, 0.18), transparent 35%),
       radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.1), transparent 30%),
-      linear-gradient(180deg, #120641 0%, #0c0332 100%);
+      linear-gradient(180deg, #0B2A1C 0%, #021A0A 100%);
     min-height: 100vh;
   }
 
@@ -146,7 +146,7 @@
             <p class="text-sm text-white/45">{gettext("Return to your last event")}</p>
             <.link
               href={~p"/e/#{@last_event.code}"}
-              class="mt-2 inline-flex items-center gap-2 text-base font-medium text-white hover:text-cyan-300 transition-colors"
+              class="mt-2 inline-flex items-center gap-2 text-base font-medium text-white hover:text-[#E2C07A] transition-colors"
             >
               <span>{@last_event.name}</span>
               <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -167,7 +167,7 @@
         <span>{gettext("Are you a presenter?")}</span>
         <a
           href="https://get.claper.co/"
-          class="ml-2 font-medium text-cyan-400 transition-colors hover:text-cyan-300"
+          class="ml-2 font-medium text-[#E2C07A] transition-colors hover:text-[#E2C07A]"
         >
           {gettext("Start creating for free")}
         </a>
