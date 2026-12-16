@@ -80,15 +80,16 @@ Hooks.AnswerWall = {
     more.classList.add("hidden");
     this.el.scrollTop = 0;
     if (this.motion.matches) {
-      // Reserve a line for the count before measuring which complete cards fit.
+      // Reserve a line for the count, then hide the oldest cards (they come first) until the
+      // newest one fits, so a still wall shows the latest answers.
       more.classList.remove("hidden");
       let hidden = 0;
-      cards.forEach(card => {
-        if (card.getBoundingClientRect().bottom > this.el.getBoundingClientRect().bottom) {
-          card.style.display = "none";
-          hidden++;
-        }
-      });
+      const last = cards[cards.length - 1];
+      while (last && hidden < cards.length - 1 &&
+             last.getBoundingClientRect().bottom > this.el.getBoundingClientRect().bottom) {
+        cards[hidden].style.display = "none";
+        hidden++;
+      }
       more.textContent = this.el.dataset.moreLabel.replace("{count}", hidden);
       more.classList.toggle("hidden", hidden === 0);
       return;
