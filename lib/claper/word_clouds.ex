@@ -4,10 +4,31 @@ defmodule Claper.WordClouds do
   """
 
   import Ecto.Query, warn: false
+  use Gettext, backend: ClaperWeb.Gettext
   alias Claper.Repo
 
   alias Claper.WordClouds.Entry
   alias Claper.WordClouds.WordCloud
+
+  @doc "Returns the stable group assigned to an attendee."
+  def group_for(%WordCloud{groups: []}, _identity), do: nil
+
+  def group_for(%WordCloud{id: id, groups: groups}, identity) do
+    number = :erlang.phash2({id, identity}, length(groups)) + 1
+    group = Enum.at(groups, number - 1)
+
+    %{
+      number: number,
+      label: Map.get(group, "label", gettext("Group %{number}", number: number)),
+      reference: group["reference"],
+      text: group["text"]
+    }
+  end
+
+  @doc "Returns the group assigned to the author of an entry."
+  def entry_group(%WordCloud{} = word_cloud, %Entry{} = entry) do
+    group_for(word_cloud, entry.user_id || entry.attendee_identifier)
+  end
 
   @doc """
   Returns the list of word clouds for a given presentation file.

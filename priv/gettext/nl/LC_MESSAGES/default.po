@@ -473,11 +473,6 @@ msgstr "Betrokkenheidspercentage"
 msgid "Error when processing the file"
 msgstr "Fout bij het verwerken van het bestand"
 
-#: lib/claper_web/live/event_live/join.html.heex
-#, elixir-autogen, elixir-format
-msgid "About"
-msgstr "Over"
-
 #: lib/claper_web/live/event_live/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "Or use the code:"
@@ -581,7 +576,6 @@ msgid "See current form"
 msgstr "Bekijk huidig formulier"
 
 #: lib/claper_web/live/event_live/quiz_component.ex
-#: lib/claper_web/live/event_live/word_cloud_component.ex
 #, elixir-autogen, elixir-format
 msgid "Submit"
 msgstr "Indienen"
@@ -1180,6 +1174,7 @@ msgstr "Voeg een quiz toe om kennis te testen."
 msgid "Allow anonymous messages"
 msgstr "Anonieme berichten toestaan"
 
+#: lib/claper_web/live/event_live/word_cloud_component.ex
 #: lib/claper_web/live/quiz_live/quiz_component.html.heex
 #, elixir-autogen, elixir-format
 msgid "Answer %{index}"
@@ -2310,18 +2305,8 @@ msgstr "Minimaal 6 tekens"
 
 #: lib/claper_web/templates/user_registration/new.html.heex
 #, elixir-autogen, elixir-format
-msgid "Thousands of presenters already use Claper to engage their audience in real time."
-msgstr "Duizenden sprekers gebruiken Claper al om hun publiek in real-time te laten participeren."
-
-#: lib/claper_web/templates/user_registration/new.html.heex
-#, elixir-autogen, elixir-format
 msgid "By creating an account, you agree to our"
 msgstr "Door een account aan te maken, ga je akkoord met onze"
-
-#: lib/claper_web/templates/user_registration/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "Join 6,000+ speakers"
-msgstr "Sluit je aan bij 6.000+ sprekers"
 
 #: lib/claper_web/live/event_live/join.html.heex
 #: lib/claper_web/templates/user_registration/new.html.heex
@@ -2350,11 +2335,6 @@ msgstr "Maak je account aan."
 msgid "Terms of Service"
 msgstr "Servicevoorwaarden"
 
-#: lib/claper_web/templates/user_registration/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "Make your presentations stand out with live audience interaction."
-msgstr "Maak je presentaties indrukwekkender met live publieksinteractie."
-
 #: lib/claper_web/templates/user_reset_password/edit.html.heex
 #, elixir-autogen, elixir-format
 msgid "Use at least 6 characters so your account is ready to go."
@@ -2371,11 +2351,6 @@ msgstr "en"
 #, elixir-autogen, elixir-format
 msgid "you@example.com"
 msgstr "you@example.com"
-
-#: lib/claper_web/templates/user_confirmation/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "Open your dashboard, launch a session, and let your audience interact in real time."
-msgstr "Open je dashboard, start een sessie en laat je publiek in real-time meedoen."
 
 #: lib/claper_web/templates/user_reset_password/edit.html.heex
 #, elixir-autogen, elixir-format
@@ -2397,11 +2372,6 @@ msgstr "Wachtwoord vergeten?"
 msgid "Need a new account?"
 msgstr "Een nieuw account nodig?"
 
-#: lib/claper_web/templates/user_confirmation/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "Your audience is waiting"
-msgstr "Je publiek wacht"
-
 #: lib/claper_web/templates/user_reset_password/new.html.heex
 #, elixir-autogen, elixir-format
 msgid "Remembered it?"
@@ -2416,11 +2386,6 @@ msgstr "Herhaal je nieuwe wachtwoord"
 #, elixir-autogen, elixir-format
 msgid "Set a new password below, then use it the next time you log in."
 msgstr "Stel hieronder een nieuw wachtwoord in en gebruik het bij je volgende aanmelding."
-
-#: lib/claper_web/templates/user_confirmation/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "Run live polls, Q&A, and reactions right from your slides."
-msgstr "Start live polls, vraag-en-antwoordsessies en reacties rechtstreeks vanuit je slides."
 
 #: lib/claper_web/templates/user_confirmation/new.html.heex
 #: lib/claper_web/templates/user_reset_password/new.html.heex
@@ -4164,6 +4129,8 @@ msgstr "Wis cookies (ten minste voor het Claper-domein)"
 msgid "Eyes up front"
 msgstr ""
 
+#: lib/claper_web/templates/user_confirmation/new.html.heex
+#: lib/claper_web/templates/user_registration/new.html.heex
 #: lib/claper_web/templates/user_reset_password/edit.html.heex
 #: lib/claper_web/templates/user_reset_password/new.html.heex
 #: lib/claper_web/templates/user_session/new.html.heex
@@ -4197,16 +4164,33 @@ msgid "and %{count} more"
 msgstr ""
 
 #: lib/claper_web/live/event_live/word_cloud_component.ex
+#, elixir-autogen
 msgid "Fill in the box, then tap Send."
 msgid_plural "Fill in the boxes, then tap Send."
 msgstr[0] ""
 msgstr[1] ""
 
 #: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen
 msgid "Type an answer first."
 msgstr ""
 
 #: lib/claper_web/live/event_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Answer %{number}: %{message}"
+msgstr ""
+
+#: lib/claper/word_clouds.ex
+#, elixir-autogen, elixir-format
+msgid "Group %{number}"
+msgstr ""
+
+#: lib/claper/word_clouds/word_cloud.ex
+#, elixir-autogen, elixir-format
+msgid "can't be blank"
+msgstr ""
+
+#: lib/claper/word_clouds/word_cloud.ex
+#, elixir-autogen, elixir-format
+msgid "must contain at most 12 valid groups"
 msgstr ""

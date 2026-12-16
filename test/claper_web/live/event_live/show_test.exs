@@ -460,6 +460,46 @@ defmodule ClaperWeb.EventLive.ShowTest do
       %{presentation_file: presentation_file, event: presentation_file.event}
     end
 
+    test "grouped wall shows the passage before the prompt and answer form", %{
+      presentation_file: presentation_file,
+      event: event
+    } do
+      open_word_cloud(presentation_file, %{
+        display: "wall",
+        title: "Look up your verse",
+        groups: [%{"reference" => "Matthew 8:20", "text" => "A passage to read"}]
+      })
+
+      {:ok, view, html} = live(build_conn(), ~p"/e/#{event.code}")
+      assert has_element?(view, "#wall-group[data-group-number='1']", "Matthew 8:20")
+      assert has_element?(view, "#wall-group", "A passage to read")
+      assert :binary.match(html, "A passage to read") < :binary.match(html, "Look up your verse")
+      assert :binary.match(html, "Look up your verse") < :binary.match(html, "Your answer")
+      assert has_element?(view, ~s(form[phx-submit="submit-word"]))
+    end
+
+    test "ungrouped walls have no group card", %{
+      presentation_file: presentation_file,
+      event: event
+    } do
+      open_word_cloud(presentation_file, %{display: "wall"})
+      {:ok, view, _} = live(build_conn(), ~p"/e/#{event.code}")
+      refute has_element?(view, "#wall-group")
+    end
+
+    test "word clouds do not show a group card", %{
+      presentation_file: presentation_file,
+      event: event
+    } do
+      open_word_cloud(presentation_file, %{
+        display: "cloud",
+        groups: [%{"reference" => "Matthew 8:20", "text" => "A passage to read"}]
+      })
+
+      {:ok, view, _} = live(build_conn(), ~p"/e/#{event.code}")
+      refute has_element?(view, "#wall-group")
+    end
+
     test "wall displays each visible submission and restores a hidden answer's slot", %{
       presentation_file: presentation_file,
       event: event
@@ -504,6 +544,32 @@ defmodule ClaperWeb.EventLive.ShowTest do
       assert has_element?(view, "label", "Answer 2")
       refute has_element?(view, "label", "Answer 1")
       assert has_element?(view, ~s(textarea[name="words[]"]))
+    end
+
+    test "crafted answer params neither crash the attendee view nor pass the limit", %{
+      presentation_file: presentation_file,
+      event: event
+    } do
+      wall = open_word_cloud(presentation_file, %{display: "wall", max_entries: 2})
+      {:ok, view, _} = live(build_conn(), ~p"/e/#{event.code}")
+
+      for params <- [
+            %{"words" => List.duplicate("flood", 500)},
+            %{"words" => %{"0" => "a", "1" => "b"}},
+            %{"words" => [1, 2]},
+            %{"words" => [nil, "x"]},
+            %{"words" => "just a string"},
+            %{"words" => [["nested"]]},
+            %{"word" => "old single box on a wall"},
+            %{}
+          ] do
+        render_hook(view, "submit-word", params)
+        assert Process.alive?(view.pid), inspect(params)
+      end
+
+      assert Claper.WordClouds.list_visible_answers(wall) == []
+      render_hook(view, "submit-word", %{"words" => ["one", "two"]})
+      assert length(Claper.WordClouds.list_visible_answers(wall)) == 2
     end
 
     test "wall keeps rejected answers and names the invalid box", %{

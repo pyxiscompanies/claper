@@ -6,6 +6,7 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
     assigns =
       assigns
       |> assign_new(:rejected_answers, fn -> [] end)
+      |> assign_new(:group, fn -> nil end)
       |> assign(
         :own_words,
         Enum.reject(assigns.entries, &(&1.normalized_content in assigns.word_cloud.hidden_words))
@@ -26,6 +27,18 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
             do: gettext("Answer wall"),
             else: gettext("Current word cloud")}
         </p>
+        <div
+          :if={@word_cloud.display == "wall" and @group}
+          id="wall-group"
+          data-group-number={@group.number}
+          class="mb-3 rounded-xl border border-[#D5B56D] bg-[#0D3520] p-3 text-[#F8F4E9]"
+        >
+          <p class="mb-1 text-sm font-bold">{@group.label} · {@group.reference}</p>
+          <p
+            phx-no-format
+            class="max-h-32 overflow-y-auto whitespace-pre-line font-serif text-base leading-snug"
+          >{@group.text}</p>
+        </div>
         <p class="word-cloud-title mb-1 text-lg font-bold leading-snug text-white">
           {@word_cloud.title}
         </p>

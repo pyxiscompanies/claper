@@ -230,6 +230,7 @@
                   module={ClaperWeb.EventLive.WordCloudComponent}
                   id={"#{@current_interaction.id}-word-cloud"}
                   word_cloud={@current_interaction}
+                  group={@word_cloud_group}
                   entries={@word_cloud_entries}
                   rejected_answers={
                     if @rejected_wall_id == @current_interaction.id,

@@ -142,6 +142,46 @@ defmodule Claper.WordCloudsTest do
     end
   end
 
+  describe "groups" do
+    test "validates group definitions and casts updates" do
+      {wall, event_uuid} = open_word_cloud(%{display: "wall"})
+      group = %{"reference" => "Matthew 8:20", "text" => "The verse", "label" => "Detectives"}
+      assert {:ok, updated} = WordClouds.update_word_cloud(event_uuid, wall, %{groups: [group]})
+      assert WordClouds.get_word_cloud!(updated.id).groups == [group]
+
+      for groups <- [
+            [%{"text" => "Missing reference"}],
+            List.duplicate(group, 13),
+            [%{group | "text" => String.duplicate("x", 1201)}],
+            [%{group | "label" => ""}],
+            [%{reference: "Atom key", text: "Verse"}],
+            nil
+          ] do
+        assert {:error, changeset} =
+                 WordClouds.update_word_cloud(event_uuid, wall, %{groups: groups})
+
+        assert changeset.errors[:groups]
+      end
+    end
+
+    test "assignments are stable and distributed and match entry authors" do
+      groups = for n <- 1..4, do: %{"reference" => "Reference #{n}", "text" => "Verse #{n}"}
+      wall = %WordCloud{id: 42, groups: groups}
+      assert WordClouds.group_for(%WordCloud{id: 42}, "person") == nil
+      assert WordClouds.entry_group(%WordCloud{id: 42}, %Entry{user_id: 5}) == nil
+      group = WordClouds.group_for(wall, "person")
+      assert group == WordClouds.group_for(wall, "person")
+      assert group.label == "Group #{group.number}"
+      assert group == WordClouds.entry_group(wall, %Entry{attendee_identifier: "person"})
+
+      assert WordClouds.group_for(wall, 5) ==
+               WordClouds.entry_group(wall, %Entry{user_id: 5, attendee_identifier: "person"})
+
+      counts = Enum.frequencies_by(1..400, &WordClouds.group_for(wall, &1).number)
+      assert Enum.all?(1..4, &(Map.get(counts, &1, 0) in 60..140))
+    end
+  end
+
   describe "words" do
     test "entries that differ only in case and surrounding whitespace form one word" do
       {word_cloud, event_uuid} = open_word_cloud()
