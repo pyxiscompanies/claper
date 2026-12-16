@@ -115,6 +115,9 @@ defmodule Claper.Moderation.ProfanityFilter do
       text
     )
     |> Enum.any?(fn [word] ->
+      # Ordinary sentence punctuation at the END of a word is never a mask
+      # ("such as.", "Thanks Ana!", "pi.", "in a bit!!"); only * # % @ $ can be.
+      word = String.replace(word, ~r/[._\-!]+\z/, "")
       # "f***" is a common fully masked form with only one visible letter.
       if Regex.match?(
            ~r/\Af[*._\-#!%@\$]{3}\z|[a-z]{2,}[*._\-#!%@\$]{1,3}\z|[a-z][*._\-#!%@\$]{1,3}[a-z]/,

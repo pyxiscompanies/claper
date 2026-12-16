@@ -270,4 +270,33 @@ defmodule Claper.Moderation.ProfanityFilterTest do
              user_id: 1
            }).valid?
   end
+
+  test "sentence punctuation at the end of a word is not a mask" do
+    for text <- [
+          "such as.",
+          "same as!",
+          "as...",
+          "Thanks Ana!",
+          "Ana.",
+          "an!!",
+          "an...",
+          "in a bit!!",
+          "bit...",
+          "I'm bi!!!",
+          "I calculated pi.",
+          "pi!",
+          "my twin!!!",
+          "twin...",
+          "call a cab!!!",
+          "cab...",
+          "what--",
+          "ok_"
+        ] do
+      refute ProfanityFilter.profane?(text), text
+    end
+
+    for text <- ["f***", "sh**", "f**k!", "s**t.", "f.ck!", "f-ck...", "b*tch!!"] do
+      assert ProfanityFilter.profane?(text), text
+    end
+  end
 end
