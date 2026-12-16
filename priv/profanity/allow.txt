@@ -15,3 +15,5 @@ heroína
 infierno
 # Common description of intense sports, music or games.
 hardcore
+# The same description written as two words.
+hard core

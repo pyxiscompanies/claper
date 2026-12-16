@@ -6,6 +6,85 @@ defmodule Claper.Moderation.ProfanityFilterTest do
   alias Claper.Forms.FormSubmit
   alias Claper.WordClouds.Entry
 
+  test "only collapses runs of at least three repeated letters" do
+    for text <- ["fuuuuck", "shiiiit", "sh1tttt", "bitchhh", "assss"] do
+      assert ProfanityFilter.profane?(text), text
+    end
+
+    for text <- [
+          "rapping",
+          "Rapping",
+          "we were rapping",
+          "I was rapping at the dance",
+          "annal",
+          "class",
+          "button",
+          "pass",
+          "glass",
+          "coffee",
+          "balloon",
+          "bookkeeper"
+        ] do
+      refute ProfanityFilter.profane?(text), text
+    end
+  end
+
+  test "allows phrases with different separators without hiding other profanity" do
+    for text <- ["hard core", "hard-core", "hard-core game", "hard...core"] do
+      refute ProfanityFilter.profane?(text), text
+    end
+
+    assert ProfanityFilter.profane?("hard-core game ass")
+  end
+
+  test "recognizes masked words without blocking ordinary punctuation" do
+    for text <- [
+          "f**k",
+          "f**ck",
+          "s**t",
+          "f***",
+          "sh**",
+          "f.ck",
+          "sh.t",
+          "f_ck",
+          "f-ck",
+          "b*tch",
+          "b**ch"
+        ] do
+      assert ProfanityFilter.profane?(text), text
+    end
+
+    for text <- [
+          "e.g.",
+          "U.S.A",
+          "re-enter",
+          "t-shirt",
+          "e-mail",
+          "x-ray",
+          "self-care",
+          "ice_cream",
+          "snake_case",
+          "Q&A",
+          "rock-n-roll",
+          "co-op",
+          "I.D.",
+          "well-being",
+          "know-how",
+          "3 * 4",
+          "#1",
+          "Mr. T",
+          "Matthew 26:52-54",
+          "1 Nephi 3:7",
+          "shell.",
+          "she'll",
+          "class-act",
+          "pass-fail",
+          "grass-fed"
+        ] do
+      refute ProfanityFilter.profane?(text), text
+    end
+  end
+
   test "normalizes and matches whole words and phrases" do
     for text <- ["ASS", "Cabrón", "cabr0n", "a$$", "assss", "hijo...de--puta"] do
       assert ProfanityFilter.profane?(text), text
@@ -54,7 +133,25 @@ defmodule Claper.Moderation.ProfanityFilterTest do
   end
 
   test "handles invisible characters, symbols and separator boundaries" do
-    for invisible <- ["\u200B", "\u200C", "\u200D", "\u2060", "\uFEFF", "\u00AD"] do
+    for invisible <- [
+          "\u200B",
+          "\u200C",
+          "\u200D",
+          "\u200E",
+          "\u200F",
+          "\u202A",
+          "\u202B",
+          "\u202C",
+          "\u202D",
+          "\u202E",
+          "\u2060",
+          "\u2066",
+          "\u2067",
+          "\u2068",
+          "\u2069",
+          "\uFEFF",
+          "\u00AD"
+        ] do
       assert ProfanityFilter.profane?("f#{invisible}uck")
     end
 

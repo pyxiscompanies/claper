@@ -3,7 +3,10 @@ defmodule Claper.Moderation.ProfanityNormalizer do
 
   def normalize(text, leet \\ true) do
     text
-    |> String.replace(~r/[\x{200B}\x{200C}\x{200D}\x{2060}\x{FEFF}\x{00AD}]/u, "")
+    |> String.replace(
+      ~r/[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}\x{2066}-\x{2069}\x{FEFF}\x{00AD}]/u,
+      ""
+    )
     |> String.downcase()
     |> :unicode.characters_to_nfkd_binary()
     |> String.replace(~r/\p{M}+/u, "")
@@ -44,24 +47,21 @@ defmodule Claper.Moderation.ProfanityFilter do
                |> String.split("\n", trim: true)
                |> Enum.reject(&String.starts_with?(&1, "#"))
                |> Enum.map(&Claper.Moderation.ProfanityNormalizer.normalize/1)
+               |> Enum.map(&Enum.join(String.split(&1, ~r/[^\p{L}\p{N}]+/u, trim: true), " "))
                |> MapSet.new()
   @terms @paths
          |> Enum.flat_map(&(File.read!(&1) |> String.split("\n", trim: true)))
          |> Enum.map(&Claper.Moderation.ProfanityNormalizer.normalize/1)
-         |> Enum.reject(&MapSet.member?(@allow_terms, &1))
+         |> Enum.reject(fn term ->
+           MapSet.member?(
+             @allow_terms,
+             Enum.join(String.split(term, ~r/[^\p{L}\p{N}]+/u, trim: true), " ")
+           )
+         end)
   @raw_terms @paths
              |> Enum.flat_map(&(File.read!(&1) |> String.split("\n", trim: true)))
              |> Enum.reject(&Regex.match?(~r/[\p{L}\p{N}]/u, &1))
-  @wildcard_terms @terms
-                  |> Enum.filter(&Regex.match?(~r/\A[a-z]+\z/, &1))
-                  |> Enum.flat_map(fn term ->
-                    chars = String.graphemes(term)
-
-                    for index <- 1..(length(chars) - 2)//1, length(chars) >= 3 do
-                      chars |> List.replace_at(index, "*") |> Enum.join()
-                    end
-                  end)
-                  |> MapSet.new()
+  @wildcard_terms Enum.filter(@terms, &Regex.match?(~r/\A[a-z]+\z/, &1))
   @patterns @terms
             |> Enum.map(fn term ->
               term
@@ -77,10 +77,10 @@ defmodule Claper.Moderation.ProfanityFilter do
 
   def profane?(text) when is_binary(text) do
     normalized = Claper.Moderation.ProfanityNormalizer.normalize(text)
-    separated = Claper.Moderation.ProfanityNormalizer.normalize(text, false)
-    separated = String.replace(separated, ~r/[^\p{L}]+/u, " ")
+    masked = Claper.Moderation.ProfanityNormalizer.normalize(text, false)
+    separated = String.replace(masked, ~r/[^\p{L}]+/u, " ")
 
-    Enum.any?(@raw_terms, &String.contains?(text, &1)) ||
+    Enum.any?(@raw_terms, &String.contains?(text, &1)) || wildcard_match?(masked) ||
       Enum.any?([normalized, join_spelled_words(normalized), separated], fn candidate ->
         Enum.any?(
           [candidate, collapse_runs(candidate, 1), collapse_runs(candidate, 2)],
@@ -94,7 +94,7 @@ defmodule Claper.Moderation.ProfanityFilter do
   def profane?(_), do: false
 
   defp collapse_runs(text, count) do
-    String.replace(text, ~r/([a-z])\1+/u, fn run ->
+    String.replace(text, ~r/([a-z])\1{2,}/u, fn run ->
       String.duplicate(String.first(run), min(String.length(run), count))
     end)
   end
@@ -110,9 +110,29 @@ defmodule Claper.Moderation.ProfanityFilter do
   end
 
   defp wildcard_match?(text) do
-    Regex.scan(~r/(?<![\p{L}\p{N}])[a-z]+[*!#%][a-z]+(?![\p{L}\p{N}])/u, text)
+    Regex.scan(
+      ~r/(?<![\p{L}\p{N}])[a-z]+(?:[*._\-#!%@\$]{1,3}[a-z]+)*(?:[*._\-#!%@\$]{1,3})?(?![\p{L}\p{N}*._\-#!%@\$])/u,
+      text
+    )
     |> Enum.any?(fn [word] ->
-      MapSet.member?(@wildcard_terms, String.replace(word, ~r/[*!#%]/, "*"))
+      # "f***" is a common fully masked form with only one visible letter.
+      if Regex.match?(
+           ~r/\Af[*._\-#!%@\$]{3}\z|[a-z]{2,}[*._\-#!%@\$]{1,3}\z|[a-z][*._\-#!%@\$]{1,3}[a-z]/,
+           word
+         ) do
+        pattern =
+          Regex.scan(~r/[a-z]+|[*._\-#!%@\$]+/, word)
+          |> Enum.map_join(fn [part] ->
+            if Regex.match?(~r/\A[a-z]+\z/, part),
+              do: part,
+              else: "[a-z]{1,#{String.length(part)}}"
+          end)
+
+        regex = Regex.compile!("\\A" <> pattern <> "\\z")
+        Enum.any?(@wildcard_terms, &Regex.match?(regex, &1))
+      else
+        false
+      end
     end)
   end
 
