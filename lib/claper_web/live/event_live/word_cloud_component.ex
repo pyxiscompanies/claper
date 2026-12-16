@@ -109,7 +109,7 @@ defmodule ClaperWeb.EventLive.WordCloudComponent do
           {gettext("You have reached the answer limit.")}
         </p>
         <p
-          :if={@word_cloud.display == "wall" and @entries != []}
+          :if={@word_cloud.display == "wall" and @own_words != []}
           class="mt-4 text-sm font-bold text-white"
         >
           {gettext("Your answers")}

@@ -122,7 +122,7 @@
   --color-supporting-yellow-600: #D97706;
   --color-supporting-yellow-700: #B45309;
   --color-supporting-yellow-800: #92400E;
-  --color-supporting-yellow-900: #FAF7F2;
+  --color-supporting-yellow-900: #544022;  /* text on the light yellows: the reconnecting pill, Host and Pinned badges */
 
   /* Supporting Green Colors (from old theme.css) */
   --color-supporting-green-50: #ECFDF5;

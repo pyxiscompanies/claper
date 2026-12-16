@@ -75,7 +75,18 @@ defmodule Claper.Moderation.ProfanityFilter do
              "u"
            )
 
+  # Bidirectional embedding, override and isolate controls (U+202A-U+202E, U+2066-U+2069)
+  # reorder what a screen draws, so "\u202EkcuF" is checked as "kcuf" but shown as a swear
+  # word. Nobody needs them to type an answer: text carrying one is refused outright.
+  @bidi_controls ~r/[\x{202A}-\x{202E}\x{2066}-\x{2069}]/u
+
   def profane?(text) when is_binary(text) do
+    Regex.match?(@bidi_controls, text) || screened_profane?(text)
+  end
+
+  def profane?(_), do: false
+
+  defp screened_profane?(text) do
     normalized = Claper.Moderation.ProfanityNormalizer.normalize(text)
     masked = Claper.Moderation.ProfanityNormalizer.normalize(text, false)
     separated = String.replace(masked, ~r/[^\p{L}]+/u, " ")
@@ -90,8 +101,6 @@ defmodule Claper.Moderation.ProfanityFilter do
         )
       end)
   end
-
-  def profane?(_), do: false
 
   defp collapse_runs(text, count) do
     String.replace(text, ~r/([a-z])\1{2,}/u, fn run ->

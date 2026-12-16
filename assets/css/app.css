@@ -70,6 +70,10 @@
   scrollbar-gutter: auto;
 }
 
+/* LiveView 1.0 marks a dropped connection with phx-client-error (or phx-server-error while a
+   crashed view rejoins); phx-disconnected is the pre-0.19 name and never appears now. */
+.phx-client-error #connection-status,
+.phx-server-error #connection-status,
 .phx-disconnected #connection-status {
   display: flex;
 }

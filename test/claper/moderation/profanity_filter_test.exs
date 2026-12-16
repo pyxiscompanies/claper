@@ -6,6 +6,39 @@ defmodule Claper.Moderation.ProfanityFilterTest do
   alias Claper.Forms.FormSubmit
   alias Claper.WordClouds.Entry
 
+  test "refuses text carrying bidirectional controls, which reorder what screens show" do
+    for text <- [
+          "\u202EkcuF",
+          "\u2067tihs\u2069",
+          "nice \u202Dsay\u202C",
+          "\u202E\u202C",
+          "\u202Ahello\u202C",
+          "\u2066hi\u2069"
+        ] do
+      assert ProfanityFilter.profane?(text), inspect(text)
+    end
+
+    for display <- ["wall", "cloud"] do
+      changeset =
+        Entry.changeset(
+          %Entry{},
+          %{content: "\u202EkcuF", word_cloud_id: 1, attendee_identifier: "a"},
+          display
+        )
+
+      refute changeset.valid?, display
+    end
+
+    for text <- [
+          "Prayer",
+          "help my friends",
+          "\u05E9\u05DC\u05D5\u05DD",
+          "\u0645\u0631\u062D\u0628\u0627"
+        ] do
+      refute ProfanityFilter.profane?(text), inspect(text)
+    end
+  end
+
   test "only collapses runs of at least three repeated letters" do
     for text <- ["fuuuuck", "shiiiit", "sh1tttt", "bitchhh", "assss"] do
       assert ProfanityFilter.profane?(text), text

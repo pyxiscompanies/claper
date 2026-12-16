@@ -103,7 +103,7 @@ defmodule ClaperWeb.EventLive.QuizComponent do
                   <div class={[
                     "relative flex items-center justify-between rounded-xl border px-3 py-2 text-sm font-semibold transition-colors",
                     opt.is_correct &&
-                      "border-supporting-green-500 bg-supporting-green-900/40 text-supporting-green-200",
+                      "border-[#D5B56D] bg-[#0D3520] text-[#F8F4E9]",
                     !opt.is_correct && selected &&
                       "border-supporting-red-400 bg-supporting-red-900/40 text-supporting-red-200",
                     !opt.is_correct && !selected &&

@@ -273,6 +273,12 @@ const Hooks = {
       input.addEventListener("input", this.updateCount);
       this.updateCount();
     },
+    // Another person's answer re-renders the form and writes the server's "0" back.
+    updated() {
+      const input = this.el.querySelector("textarea");
+      const counter = this.el.querySelector("[data-answer-count]");
+      if (input && counter) counter.textContent = input.value.length;
+    },
     destroyed() {
       this.el.querySelector("textarea")?.removeEventListener("input", this.updateCount);
     }

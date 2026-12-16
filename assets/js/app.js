@@ -63,7 +63,15 @@ Hooks.AnswerWall = {
   // type, and each restart jumped to the top and paused). The running tick reads the new
   // bounds every frame. A different wall, or reduced motion, still starts over.
   updated() {
-    if (this.motion.matches || this.el.dataset.wallId !== this.wallId) this.startWall();
+    if (this.motion.matches || this.el.dataset.wallId !== this.wallId) return this.startWall();
+    // Newest answers are added at the top: move down by what was added so the cards on
+    // screen stay on screen (only while scrolled away from the top).
+    const grown = this.el.scrollHeight - this.lastHeight;
+    if (this.wall && this.wall.position > 0 && grown !== 0) {
+      this.wall.position = Math.max(0, this.wall.position + grown);
+      this.el.scrollTop = this.wall.position;
+    }
+    this.lastHeight = this.el.scrollHeight;
   },
   destroyed() {
     cancelAnimationFrame(this.frame);
@@ -92,13 +100,15 @@ Hooks.AnswerWall = {
       more.classList.toggle("hidden", hidden === 0);
       return;
     }
-    let previous = null, pauseUntil = performance.now() + 3000, direction = 1, position = 0;
+    let previous = null, pauseUntil = performance.now() + 3000, direction = 1;
+    const wall = this.wall = { position: 0 };
+    this.lastHeight = this.el.scrollHeight;
     const tick = now => {
       const max = this.el.scrollHeight - this.el.clientHeight;
-      if (max <= 0) { position = 0; direction = 1; }
+      if (max <= 0) { wall.position = 0; direction = 1; }
       if (max > 0 && now >= pauseUntil && previous !== null) {
-        position = Math.max(0, Math.min(max, position + direction * Math.min(now - previous, 100) * 0.025));
-        this.el.scrollTop = position;
+        wall.position = Math.max(0, Math.min(max, wall.position + direction * Math.min(now - previous, 100) * 0.025));
+        this.el.scrollTop = wall.position;
         if ((direction === 1 && this.el.scrollTop >= max - 1) ||
             (direction === -1 && this.el.scrollTop <= 0)) {
           direction *= -1;
