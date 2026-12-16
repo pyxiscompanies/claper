@@ -1245,31 +1245,36 @@ liveSocket.on("presence_state", (state) => {
 });
 
 // After a phone wakes (locked screen, app switch), iOS Safari can leave the websocket
-// half-open: it looks connected but delivers nothing, so the attendee stays on an old
-// slide. On wake, ask the server for a heartbeat; if it answers, do nothing (keeps any
-// unsent poll choice or typed word). If it does not answer in time, reload the page,
-// which rebuilds the room from the server (message drafts are kept in localStorage).
+// half-open (looks connected, delivers nothing) or stuck mid-handshake, so the attendee
+// stays on an old slide. Each wake starts one check (a newer wake supersedes it): ping the
+// server, and 3 seconds later leave the page alone if the ping answered, or if the socket
+// has reconnected on its own since the wake, or if the page is hidden again; otherwise
+// reload, which rebuilds the room from the server (message drafts are in localStorage).
 let hiddenAt = document.hidden ? Date.now() : null;
-let wakeCheckInFlight = false;
+let wakeCheckId = 0;
+let socketOpens = 0;
+liveSocket.getSocket().onOpen(() => {
+  socketOpens += 1;
+});
 
 function checkAttendeeConnection() {
   if (!document.querySelector("#attendee-room, #waiting-ticket")) return;
-  if (wakeCheckInFlight) return;
   const socket = liveSocket.getSocket();
-  if (!socket.isConnected()) return; // closed sockets reconnect on their own
-  wakeCheckInFlight = true;
+  const id = ++wakeCheckId;
+  const opensAtWake = socketOpens;
   let answered = false;
-  const sent = socket.ping(() => {
-    answered = true;
-    wakeCheckInFlight = false;
-  });
-  if (!sent) {
-    wakeCheckInFlight = false;
-    return;
+  if (socket.isConnected()) {
+    socket.ping(() => {
+      answered = true;
+    });
   }
   setTimeout(() => {
-    if (!answered) window.location.reload();
-  }, 2500);
+    if (id !== wakeCheckId) return; // a newer wake owns the check
+    if (document.hidden) return; // hidden again: the next wake checks
+    if (answered) return; // healthy socket: keep unsent choices
+    if (socket.isConnected() && socketOpens !== opensAtWake) return; // reconnected itself
+    window.location.reload();
+  }, 3000);
 }
 
 document.addEventListener("visibilitychange", () => {
