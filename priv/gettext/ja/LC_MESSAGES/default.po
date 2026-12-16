@@ -4182,3 +4182,11 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "must contain at most 12 valid groups"
 msgstr ""
+
+#: lib/claper_web/live/event_live/manage.html.heex
+msgid "TV: Slide"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage.html.heex
+msgid "TV: Answers"
+msgstr ""

@@ -128,14 +128,20 @@ defmodule ClaperWeb.EventLive.Presenter do
 
   @impl true
   def handle_info({:state_updated, state}, socket) do
-    {:noreply,
-     socket
-     |> assign(:state, state)
-     |> push_event("page", %{current_page: state.position})
-     |> push_event("reset-global-react", %{})
-     |> poll_at_position
-     |> embed_at_position
-     |> word_cloud_at_position}
+    if state.position != socket.assigns.state.position do
+      {:noreply,
+       socket
+       |> assign(:state, state)
+       |> push_event("page", %{current_page: state.position})
+       |> push_event("reset-global-react", %{})
+       |> poll_at_position
+       |> form_at_position
+       |> quiz_at_position
+       |> embed_at_position
+       |> word_cloud_at_position}
+    else
+      {:noreply, assign(socket, :state, state)}
+    end
   end
 
   @impl true
@@ -176,6 +182,12 @@ defmodule ClaperWeb.EventLive.Presenter do
     {:noreply,
      socket
      |> update(:current_poll, fn _current_poll -> nil end)}
+  end
+
+  @impl true
+  def handle_info({event, _submission}, socket)
+      when event in [:form_submit_created, :form_submit_updated, :form_submit_deleted] do
+    {:noreply, form_at_position(socket)}
   end
 
   @impl true
@@ -269,14 +281,6 @@ defmodule ClaperWeb.EventLive.Presenter do
   end
 
   @impl true
-  def handle_info({:poll_visible, value}, socket) do
-    {:noreply,
-     socket
-     |> push_event("poll-visible", %{value: value})
-     |> update(:poll_visible, fn _poll_visible -> value end)}
-  end
-
-  @impl true
   def handle_info({:join_screen_visible, value}, socket) do
     {:noreply,
      socket
@@ -327,6 +331,7 @@ defmodule ClaperWeb.EventLive.Presenter do
     {:noreply,
      socket
      |> assign(:current_form, interaction)
+     |> assign(:form_answers, Presentations.form_answers(interaction))
      |> assign(:current_poll, nil)
      |> assign(:current_embed, nil)
      |> assign(:current_quiz, nil)
@@ -478,7 +483,9 @@ defmodule ClaperWeb.EventLive.Presenter do
              event.presentation_file.id,
              state.position
            ) do
-      socket |> assign(:current_form, form)
+      socket
+      |> assign(:current_form, form)
+      |> assign(:form_answers, if(form, do: Presentations.form_answers(form), else: []))
     end
   end
 

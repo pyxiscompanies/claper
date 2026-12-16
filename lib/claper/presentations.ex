@@ -258,6 +258,46 @@ defmodule Claper.Presentations do
     |> broadcast(:state_updated)
   end
 
+  @doc "Whether the current interaction's answers are shown on the TV."
+  def answers_visible?(state, interaction) do
+    case state.answers_view do
+      "answers" -> answer_interaction?(interaction)
+      "slide" -> false
+      nil -> has_responses?(interaction)
+    end
+  end
+
+  def answers_visible?(state, interaction, _updates), do: answers_visible?(state, interaction)
+
+  def answer_interaction?(%Claper.Polls.Poll{}), do: true
+  def answer_interaction?(%Claper.Forms.Form{}), do: true
+  def answer_interaction?(%Claper.Quizzes.Quiz{}), do: true
+  def answer_interaction?(%Claper.WordClouds.WordCloud{}), do: true
+  def answer_interaction?(_), do: false
+
+  def has_responses?(%Claper.Polls.Poll{id: id}),
+    do: Repo.exists?(from v in Claper.Polls.PollVote, where: v.poll_id == ^id)
+
+  def has_responses?(%Claper.Forms.Form{id: id}),
+    do: Repo.exists?(from s in Claper.Forms.FormSubmit, where: s.form_id == ^id)
+
+  def has_responses?(%Claper.Quizzes.Quiz{id: id}),
+    do: Repo.exists?(from r in Claper.Quizzes.QuizResponse, where: r.quiz_id == ^id)
+
+  def has_responses?(%Claper.WordClouds.WordCloud{} = cloud),
+    do: Claper.WordClouds.list_visible_answers(cloud) != []
+
+  def has_responses?(_), do: false
+
+  def toggle_answers_view(state, interaction) do
+    view = if answers_visible?(state, interaction), do: "slide", else: "answers"
+    update_presentation_state(state, %{answers_view: view})
+  end
+
+  def form_answers(%Claper.Forms.Form{id: id}) do
+    Repo.all(from s in Claper.Forms.FormSubmit, where: s.form_id == ^id, order_by: [asc: s.id])
+  end
+
   @interaction_schemas [
     Claper.Polls.Poll,
     Claper.Forms.Form,

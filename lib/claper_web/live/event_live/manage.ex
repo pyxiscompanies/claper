@@ -238,6 +238,7 @@ defmodule ClaperWeb.EventLive.Manage do
     {:noreply,
      socket
      |> stream_insert(:form_submits, fs)
+     |> interactions_at_position(socket.assigns.state.position)
      |> update(:form_submit_count, fn form_submit_count -> form_submit_count + 1 end)
      |> push_event("scroll", %{})}
   end
@@ -338,7 +339,10 @@ defmodule ClaperWeb.EventLive.Manage do
         word_cloud -> WordClouds.list_words(word_cloud)
       end
 
-    {:noreply, assign(socket, :word_cloud_words, words)}
+    {:noreply,
+     socket
+     |> assign(:word_cloud_words, words)
+     |> interactions_at_position(socket.assigns.state.position)}
   end
 
   @impl true
@@ -882,20 +886,18 @@ defmodule ClaperWeb.EventLive.Manage do
   end
 
   @impl true
-  def handle_event(
-        "checked",
-        %{"key" => "poll_visible", "value" => value},
-        %{assigns: %{state: state}} = socket
-      ) do
-    {:ok, new_state} =
-      Claper.Presentations.update_presentation_state(
-        state,
-        %{
-          :poll_visible => value
-        }
-      )
+  def handle_event("checked", %{"key" => "answers_view"}, socket), do: toggle_answers(socket)
 
-    {:noreply, socket |> assign(:state, new_state)}
+  @impl true
+  def handle_event("toggle-answers", _, socket), do: toggle_answers(socket)
+
+  defp toggle_answers(%{assigns: %{state: state, current_interaction: interaction}} = socket) do
+    if Presentations.answer_interaction?(interaction) do
+      {:ok, state} = Presentations.toggle_answers_view(state, interaction)
+      {:noreply, assign(socket, :state, state)}
+    else
+      {:noreply, socket}
+    end
   end
 
   @impl true

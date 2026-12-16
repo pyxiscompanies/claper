@@ -181,6 +181,18 @@ defmodule Claper.PresentationsTest do
                Presentations.create_presentation_state(valid_attrs)
     end
 
+    test "changing the slide resets the manual answers choice" do
+      state = presentation_state_fixture(%{position: 0})
+      {:ok, state} = Presentations.update_presentation_state(state, %{answers_view: "answers"})
+      {:ok, state} = Presentations.update_presentation_state(state, %{position: 0})
+      assert state.answers_view == "answers"
+      {:ok, state} = Presentations.update_presentation_state(state, %{position: 1})
+      assert state.answers_view == nil
+
+      assert {:error, _} =
+               Presentations.update_presentation_state(state, %{answers_view: "invalid"})
+    end
+
     test "update_presentation_state/2 with valid data updates the presentation_state" do
       presentation_state = presentation_state_fixture()
       update_attrs = %{}

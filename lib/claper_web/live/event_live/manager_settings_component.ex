@@ -8,6 +8,7 @@ defmodule ClaperWeb.EventLive.ManagerSettingsComponent do
     <div class="flex flex-col gap-4 p-4">
       <ClaperWeb.EventLive.ManageInteractionOptionsComponent.render
         current_interaction={@current_interaction}
+        answers_visible={@answers_visible}
         word_cloud_words={@word_cloud_words}
         state={@state}
         create={@create}

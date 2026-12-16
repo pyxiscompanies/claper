@@ -71,24 +71,6 @@ export class Presenter {
       }
     });
 
-    this.context.handleEvent("poll-visible", (data) => {
-      if (data.value) {
-        document
-          .getElementById("poll")
-          .classList.remove("animate__animated", "animate__fadeOut");
-        document
-          .getElementById("poll")
-          .classList.add("animate__animated", "animate__fadeIn");
-      } else {
-        document
-          .getElementById("poll")
-          .classList.remove("animate__animated", "animate__fadeIn");
-        document
-          .getElementById("poll")
-          .classList.add("animate__animated", "animate__fadeOut");
-      }
-    });
-
     this.context.handleEvent("join-screen-visible", (data) => {
       if (data.value) {
         document
@@ -114,6 +96,11 @@ export class Presenter {
           case "f": // F
             e.preventDefault();
             this.fullscreen();
+            break;
+          case "z":
+          case "Z":
+            e.preventDefault();
+            this.changeSlide("z");
             break;
           case "ArrowLeft":
           case "PageUp":
