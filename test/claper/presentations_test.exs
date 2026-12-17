@@ -177,7 +177,7 @@ defmodule Claper.PresentationsTest do
     test "create_presentation_state/1 with valid data creates a presentation_state" do
       valid_attrs = %{}
 
-      assert {:ok, %PresentationState{slides_on_phones: false}} =
+      assert {:ok, %PresentationState{slides_on_phones: false, answers_layout: "panel"}} =
                Presentations.create_presentation_state(valid_attrs)
     end
 
@@ -191,6 +191,22 @@ defmodule Claper.PresentationsTest do
 
       assert {:error, _} =
                Presentations.update_presentation_state(state, %{answers_view: "invalid"})
+    end
+
+    test "answer layout toggles, survives slide changes, and rejects invalid values" do
+      state = presentation_state_fixture(%{position: 0})
+      assert state.answers_layout == "panel"
+      {:ok, state} = Presentations.toggle_answers_layout(state)
+      assert state.answers_layout == "full"
+      {:ok, state} = Presentations.update_presentation_state(state, %{position: 1})
+      assert state.answers_layout == "full"
+
+      assert {:error, _} =
+               Presentations.update_presentation_state(state, %{answers_layout: "invalid"})
+
+      assert {:error, _} = Presentations.update_presentation_state(state, %{answers_layout: nil})
+      {:ok, state} = Presentations.toggle_answers_layout(state)
+      assert state.answers_layout == "panel"
     end
 
     test "update_presentation_state/2 with valid data updates the presentation_state" do

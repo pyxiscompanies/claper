@@ -56,6 +56,62 @@ defmodule ClaperWeb.EventLive.PresenterVisibilityTest do
     refute has_element?(manager, "#tv-answers-toggle")
   end
 
+  test "layout controls update the TV and persist across slides", %{
+    conn: conn,
+    presentation_file: file,
+    event: event
+  } do
+    poll_fixture(%{presentation_file_id: file.id})
+    {:ok, manager, _} = live(conn, ~p"/e/#{event.code}/manage")
+    {:ok, presenter, _} = live(conn, ~p"/e/#{event.code}/presenter")
+
+    manager |> element("#tv-answers-toggle") |> render_click()
+    assert has_element?(presenter, "#poll.opacity-100")
+    assert has_element?(manager, "#tv-layout-toggle", "Side panel")
+    assert has_element?(presenter, ~s(#poll[class*="w-[38%]"][class*="backdrop-blur"]))
+    shortcut = ~s(aside button[phx-value-key="answers_layout"][phx-key="L"])
+    assert has_element?(manager, shortcut)
+    manager |> element(shortcut) |> render_keydown()
+    assert presentation_state(file).answers_layout == "full"
+    assert has_element?(manager, "#tv-layout-toggle", "Full screen")
+    assert has_element?(presenter, ~s(#poll[class*="w-full"][class*="bg-[#021A0A]"]))
+    assert has_element?(presenter, "#poll .text-5xl")
+    manager |> element("#tv-layout-toggle") |> render_click()
+    assert presentation_state(file).answers_layout == "panel"
+    assert has_element?(manager, "#tv-layout-toggle", "Side panel")
+    manager |> element("#tv-layout-toggle") |> render_click()
+    {:ok, _} = Presentations.update_presentation_state(presentation_state(file), %{position: 1})
+    assert presentation_state(file).answers_layout == "full"
+    refute has_element?(manager, "#tv-layout-toggle")
+  end
+
+  test "answer wall switches layouts without changing its cards", %{
+    conn: conn,
+    presentation_file: file,
+    event: event
+  } do
+    wall = word_cloud_fixture(%{presentation_file: file, display: "wall"})
+    {:ok, entry} = WordClouds.submit_entry(event.uuid, wall, "a", "First idea")
+    {:ok, manager, _} = live(conn, ~p"/e/#{event.code}/manage")
+    {:ok, presenter, _} = live(conn, ~p"/e/#{event.code}/presenter")
+    assert has_element?(presenter, ~s(#word-cloud[class*="w-[38%]"][class*="backdrop-blur"]))
+
+    assert has_element?(
+             presenter,
+             ~s(#answer-wall[phx-hook="AnswerWall"][data-wall-id="#{wall.id}"] [data-wall-grid][class*="grid-cols-1"])
+           )
+
+    manager |> element("#tv-layout-toggle") |> render_click()
+    assert has_element?(presenter, ~s(#word-cloud[class*="w-full"][class*="bg-[#021A0A]"]))
+
+    assert has_element?(
+             presenter,
+             ~s(#answer-wall [data-wall-grid][class*="sm:grid-cols-3"][class*="xl:grid-cols-4"])
+           )
+
+    assert has_element?(presenter, ~s(#answer-#{entry.id}[style*="2.6rem"]), "First idea")
+  end
+
   test "a vote landing after the slide changed does not put the old poll on the TV", %{
     conn: conn,
     presentation_file: file,

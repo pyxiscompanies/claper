@@ -93,9 +93,14 @@ export class Presenter {
       if (e.target.tagName.toLowerCase() != "input") {
 
         switch (e.key) {
-          case "f": // F
+          case "f": // F: browser full screen on the TV window (upstream; hosts rely on it)
             e.preventDefault();
             this.fullscreen();
+            break;
+          case "l":
+          case "L": // L: answers layout (side panel / full screen), forwarded to the manage window
+            e.preventDefault();
+            this.changeSlide("l");
             break;
           case "z":
           case "Z":

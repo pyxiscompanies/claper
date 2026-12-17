@@ -8,6 +8,7 @@ defmodule Claper.Presentations.PresentationState do
           chat_visible: boolean() | nil,
           poll_visible: boolean() | nil,
           answers_view: String.t() | nil,
+          answers_layout: String.t(),
           join_screen_visible: boolean() | nil,
           chat_enabled: boolean() | nil,
           anonymous_chat_enabled: boolean() | nil,
@@ -26,6 +27,7 @@ defmodule Claper.Presentations.PresentationState do
     field :chat_visible, :boolean
     field :poll_visible, :boolean
     field :answers_view, :string
+    field :answers_layout, :string, default: "panel"
     field :join_screen_visible, :boolean
     field :chat_enabled, :boolean
     field :anonymous_chat_enabled, :boolean
@@ -48,6 +50,7 @@ defmodule Claper.Presentations.PresentationState do
       :chat_visible,
       :poll_visible,
       :answers_view,
+      :answers_layout,
       :join_screen_visible,
       :banned,
       :presentation_file_id,
@@ -59,8 +62,9 @@ defmodule Claper.Presentations.PresentationState do
       :message_reaction_enabled
     ])
     |> validate_inclusion(:answers_view, ["slide", "answers"])
+    |> validate_inclusion(:answers_layout, ["panel", "full"])
     |> reset_answers_on_position_change()
-    |> validate_required([])
+    |> validate_required([:answers_layout])
   end
 
   defp reset_answers_on_position_change(changeset) do

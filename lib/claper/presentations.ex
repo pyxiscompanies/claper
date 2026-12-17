@@ -299,6 +299,11 @@ defmodule Claper.Presentations do
     update_presentation_state(state, %{answers_view: view})
   end
 
+  def toggle_answers_layout(state) do
+    layout = if state.answers_layout == "panel", do: "full", else: "panel"
+    update_presentation_state(state, %{answers_layout: layout})
+  end
+
   def form_answers(%Claper.Forms.Form{id: id}) do
     Repo.all(from s in Claper.Forms.FormSubmit, where: s.form_id == ^id, order_by: [asc: s.id])
   end

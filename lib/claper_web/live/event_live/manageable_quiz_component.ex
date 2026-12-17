@@ -29,10 +29,14 @@ defmodule ClaperWeb.EventLive.ManageableQuizComponent do
     ~H"""
     <div
       id={"#{@id}"}
-      class={"#{if @answers_visible, do: "opacity-100", else: "opacity-0 pointer-events-none"} h-full w-[38%] flex flex-col overflow-y-auto bg-[#021A0A]/90 backdrop-blur border-l border-[#D5B56D] absolute z-30 right-0 top-0 p-5 transition-opacity"}
+      class={"#{if @answers_visible, do: "opacity-100", else: "opacity-0 pointer-events-none"} #{if @answers_layout == "full", do: "h-full w-full flex flex-col overflow-y-auto bg-[#021A0A] absolute z-30 left-0 top-0 p-10 transition-opacity", else: "h-full w-[38%] flex flex-col overflow-y-auto bg-[#021A0A]/90 backdrop-blur border-l border-[#D5B56D] absolute z-30 right-0 top-0 p-5 transition-opacity"}"}
     >
-      <div class="w-full mx-auto h-full">
-        <p class={"#{if @iframe, do: "text-base mb-4", else: "text-2xl mb-6"} text-white font-bold text-center line-clamp-2"}>
+      <div class={
+        if @answers_layout == "full",
+          do: "w-full md:w-1/2 mx-auto h-full",
+          else: "w-full mx-auto h-full"
+      }>
+        <p class={"#{if @answers_layout == "full", do: (if @iframe, do: "text-xl mb-12", else: "text-5xl mb-24"), else: (if @iframe, do: "text-base mb-4", else: "text-2xl mb-6")} text-white font-bold text-center line-clamp-2"}>
           <span :if={@current_question_idx < 0}>{@quiz.title}</span>
           <span :if={@current_question_idx >= 0}>
             {Enum.at(@quiz.quiz_questions, @current_question_idx).content}

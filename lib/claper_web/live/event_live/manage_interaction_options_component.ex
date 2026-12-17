@@ -238,6 +238,27 @@ defmodule ClaperWeb.EventLive.ManageInteractionOptionsComponent do
         </svg>
       </:icon>
     </.toggle_row>
+    <.toggle_row
+      label={gettext("Full screen answers")}
+      checked={@state.answers_layout == "full"}
+      key={:answers_layout}
+      shortcut={if @create == nil && @show_shortcut, do: "L", else: nil}
+      show_shortcut={@show_shortcut}
+    >
+      <:icon>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="h-5 w-5"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" />
+        </svg>
+      </:icon>
+    </.toggle_row>
     """
   end
 

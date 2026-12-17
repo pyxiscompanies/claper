@@ -526,6 +526,28 @@
             do: gettext("TV: Answers"),
             else: gettext("TV: Slide")}
       </button>
+      <button
+        :if={Presentations.answer_interaction?(@current_interaction)}
+        id="tv-layout-toggle"
+        type="button"
+        phx-click="toggle-layout"
+        class="btn btn-tertiary whitespace-nowrap"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="w-5 h-5"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" />
+        </svg>
+        {if @state.answers_layout == "full",
+          do: gettext("Full screen"),
+          else: gettext("Side panel")}
+      </button>
       <a href={~p"/e/#{@event.code}"} target="_blank" class="hidden sm:flex btn btn-tertiary">
         <!-- User icon -->
         <svg

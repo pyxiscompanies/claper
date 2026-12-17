@@ -60,17 +60,21 @@
   <%= if @current_poll do %>
     <div
       id="poll"
-      class={"#{if Presentations.answers_visible?(@state, @current_poll), do: "opacity-100", else: "opacity-0 pointer-events-none"} h-full w-[38%] flex flex-col overflow-y-auto bg-[#021A0A]/90 backdrop-blur border-l border-[#D5B56D] absolute z-30 right-0 top-0 p-5 transition-opacity"}
+      class={"#{if Presentations.answers_visible?(@state, @current_poll), do: "opacity-100", else: "opacity-0 pointer-events-none"} #{if @state.answers_layout == "full", do: "h-full w-full flex flex-col overflow-y-auto bg-[#021A0A] absolute z-30 left-0 top-0 p-10 transition-opacity", else: "h-full w-[38%] flex flex-col overflow-y-auto bg-[#021A0A]/90 backdrop-blur border-l border-[#D5B56D] absolute z-30 right-0 top-0 p-5 transition-opacity"}"}
     >
-      <div class="w-full mx-auto min-h-full shrink-0">
-        <p class={"#{if @iframe, do: "text-base mb-4", else: "text-3xl mb-8 leading-snug"} text-white font-bold text-center line-clamp-3"}>
+      <div class={
+        if @state.answers_layout == "full",
+          do: "w-full md:w-1/2 mx-auto min-h-full shrink-0",
+          else: "w-full mx-auto min-h-full shrink-0"
+      }>
+        <p class={"#{if @state.answers_layout == "full", do: (if @iframe, do: "text-xl mb-12", else: "text-5xl mb-24"), else: (if @iframe, do: "text-base mb-4", else: "text-3xl mb-8 leading-snug")} text-white font-bold text-center line-clamp-3"}>
           {@current_poll.title}
         </p>
 
-        <div class={"#{if @iframe, do: "space-y-2", else: "space-y-5"} flex flex-col"}>
+        <div class={"#{if @state.answers_layout == "full", do: (if @iframe, do: "space-y-5", else: "space-y-8"), else: (if @iframe, do: "space-y-2", else: "space-y-5")} flex flex-col"}>
           <%= if (length @current_poll.poll_opts) > 0 do %>
             <%= for {opt, idx} <- Enum.with_index(@current_poll.poll_opts) do %>
-              <div class={"#{if @iframe, do: "py-1", else: "py-5"} bg-[#14291F] px-6 rounded-3xl flex justify-between items-center relative text-white"}>
+              <div class={"#{if @iframe, do: "py-1", else: (if @state.answers_layout == "full", do: "py-4", else: "py-5")} bg-[#14291F] px-6 rounded-3xl flex justify-between items-center relative text-white"}>
                 <div
                   style={"width: #{opt.percentage}%; background-color: #{Enum.at(["#E2C07A", "#B8454B", "#B9D4C0", "#F8F4E9"], rem(idx, 4))};"}
                   class="rounded-3xl h-full absolute left-0 transition-all"
@@ -99,22 +103,29 @@
       quiz={@current_quiz}
       iframe={@iframe}
       answers_visible={Presentations.answers_visible?(@state, @current_quiz)}
+      answers_layout={@state.answers_layout}
     />
   <% end %>
   <!-- WORD CLOUD -->
   <div
     :if={@current_word_cloud}
     id="word-cloud"
-    class={"#{if Presentations.answers_visible?(@state, @current_word_cloud, @wall_answers), do: "opacity-100", else: "opacity-0 pointer-events-none"} h-full w-[38%] flex flex-col justify-center bg-[#021A0A]/90 backdrop-blur border-l border-[#D5B56D] absolute z-30 right-0 top-0 p-5 transition-opacity"}
+    class={"#{if Presentations.answers_visible?(@state, @current_word_cloud, @wall_answers), do: "opacity-100", else: "opacity-0 pointer-events-none"} #{if @state.answers_layout == "full", do: "h-full w-full flex flex-col justify-center bg-[#021A0A] absolute z-30 left-0 top-0 p-10 transition-opacity", else: "h-full w-[38%] flex flex-col justify-center bg-[#021A0A]/90 backdrop-blur border-l border-[#D5B56D] absolute z-30 right-0 top-0 p-5 transition-opacity"}"}
   >
     <div class="w-full mx-auto h-full flex flex-col justify-center">
       <header class={[
         "border-b border-gray-700 text-center",
-        if(@iframe, do: "mb-3 pb-2", else: "mb-5 pb-3")
+        if(@state.answers_layout == "full",
+          do: if(@iframe, do: "mb-6 pb-4", else: "mb-10 pb-6"),
+          else: if(@iframe, do: "mb-3 pb-2", else: "mb-5 pb-3")
+        )
       ]}>
         <h2 class={[
           "text-gray-300 font-semibold leading-tight line-clamp-3",
-          if(@iframe, do: "text-base", else: "text-3xl")
+          if(@state.answers_layout == "full",
+            do: if(@iframe, do: "text-2xl", else: "text-[clamp(2.5rem,4vw,8rem)]"),
+            else: if(@iframe, do: "text-base", else: "text-3xl")
+          )
         ]}>
           {@current_word_cloud.title}
         </h2>
@@ -128,12 +139,19 @@
           class="min-h-0 flex-1 overflow-y-auto"
           data-more-label={gettext("and %{count} more", count: "{count}")}
         >
-          <div data-wall-grid class="grid grid-cols-1 gap-3 xl:grid-cols-2">
+          <div
+            data-wall-grid
+            class={
+              if @state.answers_layout == "full",
+                do: "grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4",
+                else: "grid grid-cols-1 gap-3 xl:grid-cols-2"
+            }
+          >
             <div
               :for={answer <- @wall_answers}
               id={"answer-#{answer.id}"}
               class="answer-card flex flex-col items-center justify-center rounded-xl border border-[#D5B56D] bg-[#0D3520] p-3 text-center font-semibold leading-tight text-white [overflow-wrap:anywhere]"
-              style={"font-size: #{cond do length(@wall_answers) <= 6 -> "2.1rem"; length(@wall_answers) <= 12 -> "1.8rem"; length(@wall_answers) <= 24 -> "1.5rem"; true -> "1.3rem" end}"}
+              style={"font-size: #{cond do length(@wall_answers) <= 6 -> if(@state.answers_layout == "full", do: "2.6rem", else: "2.1rem"); length(@wall_answers) <= 12 -> if(@state.answers_layout == "full", do: "2rem", else: "1.8rem"); length(@wall_answers) <= 24 -> "1.5rem"; true -> if(@state.answers_layout == "full", do: "1.15rem", else: "1.3rem") end}"}
             >
               <span
                 :for={
@@ -166,9 +184,18 @@
         text_color="#E2C07A"
         class={[
           "w-full",
-          if(@iframe,
-            do: "[--presenter-word-scale:0.8]",
-            else: "[--presenter-word-scale:1] 2xl:[--presenter-word-scale:1.5]"
+          if(@state.answers_layout == "full",
+            do:
+              if(@iframe,
+                do: "[--presenter-word-scale:1.25]",
+                else:
+                  "[--presenter-word-scale:2] 2xl:[--presenter-word-scale:3] min-[160rem]:[--presenter-word-scale:4]"
+              ),
+            else:
+              if(@iframe,
+                do: "[--presenter-word-scale:0.8]",
+                else: "[--presenter-word-scale:1] 2xl:[--presenter-word-scale:1.5]"
+              )
           )
         ]}
       />
@@ -177,10 +204,23 @@
   <div
     :if={@current_form}
     id="form-results"
-    class={"#{if Presentations.answers_visible?(@state, @current_form, @form_answers), do: "opacity-100", else: "opacity-0 pointer-events-none"} h-full w-[38%] overflow-y-auto bg-[#021A0A]/90 backdrop-blur border-l border-[#D5B56D] absolute z-30 right-0 top-0 p-5 transition-opacity text-white"}
+    class={"#{if Presentations.answers_visible?(@state, @current_form, @form_answers), do: "opacity-100", else: "opacity-0 pointer-events-none"} #{if @state.answers_layout == "full", do: "h-full w-full overflow-y-auto bg-[#021A0A] absolute z-30 left-0 top-0 p-10 transition-opacity text-white", else: "h-full w-[38%] overflow-y-auto bg-[#021A0A]/90 backdrop-blur border-l border-[#D5B56D] absolute z-30 right-0 top-0 p-5 transition-opacity text-white"}"}
   >
-    <h2 class="text-2xl font-semibold line-clamp-2 mb-5">{@current_form.title}</h2>
-    <div :for={submission <- @form_answers} class="rounded-xl bg-[#14291F] p-4 mb-3">
+    <h2 class={
+      if @state.answers_layout == "full",
+        do: "text-5xl font-semibold mb-10",
+        else: "text-2xl font-semibold line-clamp-2 mb-5"
+    }>
+      {@current_form.title}
+    </h2>
+    <div
+      :for={submission <- @form_answers}
+      class={
+        if @state.answers_layout == "full",
+          do: "rounded-xl bg-[#14291F] p-6 mb-5 text-2xl",
+          else: "rounded-xl bg-[#14291F] p-4 mb-3"
+      }
+    >
       <div :for={{question, answer} <- submission.response} class="mb-2 break-words">
         <span class="font-semibold">{question}:</span><span>{if is_binary(answer), do: answer, else: inspect(answer)}</span>
       </div>

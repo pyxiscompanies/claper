@@ -891,6 +891,21 @@ defmodule ClaperWeb.EventLive.Manage do
   @impl true
   def handle_event("toggle-answers", _, socket), do: toggle_answers(socket)
 
+  @impl true
+  def handle_event("checked", %{"key" => "answers_layout"}, socket), do: toggle_layout(socket)
+
+  @impl true
+  def handle_event("toggle-layout", _, socket), do: toggle_layout(socket)
+
+  defp toggle_layout(%{assigns: %{state: state, current_interaction: interaction}} = socket) do
+    if Presentations.answer_interaction?(interaction) do
+      {:ok, state} = Presentations.toggle_answers_layout(state)
+      {:noreply, assign(socket, :state, state)}
+    else
+      {:noreply, socket}
+    end
+  end
+
   defp toggle_answers(%{assigns: %{state: state, current_interaction: interaction}} = socket) do
     if Presentations.answer_interaction?(interaction) do
       {:ok, state} = Presentations.toggle_answers_view(state, interaction)

@@ -4230,9 +4230,26 @@ msgid "must contain at most 12 valid groups"
 msgstr ""
 
 #: lib/claper_web/live/event_live/manage.html.heex
+#, elixir-autogen
 msgid "TV: Slide"
 msgstr ""
 
 #: lib/claper_web/live/event_live/manage.html.heex
+#, elixir-autogen
 msgid "TV: Answers"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage.html.heex
+#, elixir-autogen
+msgid "Side panel"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage.html.heex
+#, elixir-autogen
+msgid "Full screen"
+msgstr ""
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen
+msgid "Full screen answers"
 msgstr ""
